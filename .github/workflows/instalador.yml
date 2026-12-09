@@ -1,0 +1,45 @@
+name: Crear instalador
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Poner la dirección de la central
+        shell: bash
+        env:
+          SERVIDOR: ${{ secrets.SERVIDOR_CANCIONES }}
+        run: |
+          if [ -n "$SERVIDOR" ]; then
+            printf "window.PN_IGLESIA = {\n  servidor: '%s'\n};\n" "$SERVIDOR" > app/iglesia.js
+          fi
+
+      - run: npm install
+
+      - name: Armar el instalador
+        run: npx electron-builder --win nsis --x64 --publish never
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: false
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Instalador Pueblo Nuevo Live
+          path: dist/*.exe
+
+      - if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*.exe
