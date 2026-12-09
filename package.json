@@ -1,7 +1,7 @@
 {
   "name": "pueblo-nuevo-live",
   "productName": "Pueblo Nuevo Live",
-  "version": "1.7.0",
+  "version": "1.7.1",
   "description": "Proyección de canciones para la iglesia Pueblo Nuevo",
   "main": "main.js",
   "author": "Pueblo Nuevo",
@@ -16,16 +16,36 @@
   "build": {
     "appId": "ar.pueblonuevo.live",
     "productName": "Pueblo Nuevo Live",
-    "files": ["main.js", "preload.js", "app/**", "build/icon.png"],
-    "directories": { "output": "dist" },
-    "win": { "target": "nsis", "icon": "build/icon.png" },
+    "files": [
+      "main.js",
+      "preload.js",
+      "app/**",
+      "build/icon.png"
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "target": "nsis",
+      "icon": "build/icon.png"
+    },
     "nsis": {
       "oneClick": false,
       "allowToChangeInstallationDirectory": true,
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true,
       "shortcutName": "Pueblo Nuevo Live",
-      "artifactName": "Instalar Pueblo Nuevo Live ${version}.exe"
-    }
+      "artifactName": "Instalar-Pueblo-Nuevo-Live-${version}.${ext}"
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "vektolab",
+        "repo": "pueblo-nuevo-live"
+      }
+    ]
+  },
+  "dependencies": {
+    "electron-updater": "^6.3.9"
   }
 }
