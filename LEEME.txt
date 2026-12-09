@@ -1,0 +1,118 @@
+PUEBLO NUEVO LIVE  -  versión 1.7
+==================================
+
+FORMA RÁPIDA (sin instalar nada)
+  Abrí "app\index.html" con Microsoft Edge o Google Chrome.
+  Funciona sin internet. Dejá "biblia-rv1960.js" en la misma carpeta que index.html. Las canciones quedan guardadas en esa computadora.
+  El proyector se abre como ventana: arrastrala al proyector y hacé clic para pantalla completa.
+
+PROGRAMA INSTALABLE (.exe)
+  1. En tu PC con internet, instalá Node.js desde https://nodejs.org (versión LTS).
+  2. Doble clic en "CREAR INSTALADOR.bat". Tarda unos minutos la primera vez.
+  3. En la carpeta "dist" aparece "Instalar Pueblo Nuevo Live 1.7.0.exe".
+  4. Copiá ese archivo a un pendrive e instalalo en la notebook de la iglesia.
+     No necesita internet para instalarse ni para funcionar.
+  Instalado, el proyector se abre solo y a pantalla completa en el segundo monitor.
+
+ATENCIÓN: las canciones de la versión "forma rápida" y las del programa instalado
+se guardan por separado. Para pasarlas: Configuración > Exportar canciones,
+y en el otro: Configuración > Importar desde archivo.
+
+TECLAS
+  Flecha derecha / Espacio / Enter / control remoto ..... siguiente pantalla
+  Flecha izquierda ....................................... pantalla anterior
+  C ...................................................... ir al coro
+  1 a 9 .................................................. ir a esa pantalla
+  B / W / L .............................................. negro / blanco / logo
+                                                           (otra vez = vuelve la letra)
+  Esc .................................................... volver a la letra
+  Ctrl + F ............................................... buscar
+  (B, W, L y C se pueden cambiar en Configuración)
+
+CÓMO ESCRIBIR UNA CANCIÓN
+  [Estrofa 1]
+  primera línea
+  segunda línea
+                    <- una línea en blanco = siguiente pantalla
+  tercera línea
+  cuarta línea
+
+  [Coro]
+  ...
+
+BIBLIA
+  Pestaña "Biblia" (arriba a la izquierda). La Reina-Valera 1960 ya viene incluida,
+  no hay que importar nada. Para sumar otras versiones: Configuración > Biblias > Importar
+  (formatos: Zefania XML, OpenSong XML, OSIS, JSON o texto). Los archivos .bib de otros
+  programas vienen cifrados y no se pueden abrir.
+  Búsqueda rápida: escribí el comienzo del libro ("gen") y apretá ESPACIO: se completa
+  "Génesis". Escribí el capítulo y ESPACIO otra vez pasa al versículo. ENTER lo proyecta.
+  Mientras escribís ya se ve el capítulo en el centro.
+  También: escribí "Juan 3:16", "jn 3 16-18", "sal 23" o palabras, y apretá Enter:
+  se muestra en el proyector con la cita abajo. Las flechas pasan al versículo siguiente
+  y al terminar el capítulo sigue con el próximo.
+  "Comparar con" muestra otra versión al lado; el botón ⇄ proyecta la otra versión.
+
+TUTORIALES
+  Botón "📖 Tutoriales" arriba: cómo se usa cada parte, paso a paso.
+
+PANELES, EN VIVO Y CLIC DERECHO
+  - Las rayitas entre las columnas se arrastran para agrandar o achicar (doble clic: tamaño original).
+  - Debajo del proyector, "En vivo" muestra toda la letra que está pasando: doble clic proyecta.
+  - Se puede arrastrar una canción, imagen o video al proyector (lo proyecta) o al centro (lo muestra).
+  - Clic derecho en canciones, pantallas, lista del culto e imágenes: proyectar, editar una pantalla,
+    duplicar, mover, borrar, agregar a la lista…
+  - Las pantallas del centro se arrastran para cambiar el orden de la canción.
+  - Todos los atajos se eligen en Configuración > Atajos de teclado (E edita la canción elegida).
+
+TRAER CANCIONES DE EASYWORSHIP
+  Botón "⇪ EasyWorship" arriba de la biblioteca (también en Configuración).
+  Funciona con EasyWorship 2009, 6 y 7. Cerrá EasyWorship, tocá "Elegir la carpeta de EasyWorship"
+  y elegí la carpeta Softouch (normalmente C:\Users\Public\Documents\Softouch).
+  El programa busca solo las canciones, te muestra cuáles son nuevas y cuáles ya tenés,
+  y las agrega. Si está conectado a la central, también se envían al encargado.
+  EasyWorship no se modifica: solo se leen sus archivos.
+
+INICIO
+  Botón "🏠 Inicio" (o clic en el nombre del programa): muestra los avisos del encargado.
+  Cuando llega un aviso nuevo, el botón muestra un número rojo.
+
+LETRAS PEGADAS DE INTERNET
+  Al pegar una letra en el editor se ordena sola: detecta los coros (lo que se repite),
+  las estrofas y arma pantallas de 3 o 4 líneas, respetando el orden. Revisala antes de guardar
+  (Ctrl+Z la vuelve como estaba). También: "✨ Ordenar automáticamente" y "📄 Desde archivo…".
+
+CANCIONES COMPARTIDAS
+  Para que todas las iglesias tengan las mismas canciones. Ver "SERVIDOR - COMO ARMARLO.txt".
+  Al guardar una canción nueva queda marcado "Enviar al encargado para que la publique".
+  Sin internet queda esperando (abajo dice "⏳ canciones esperando internet") y se envía sola.
+  El encargado usa "🛡 Administrador" para publicar, guardar para otro día, renombrar,
+  quitar publicaciones, escribir avisos y mandar el estilo de proyección a todos.
+
+MEDIA (IMÁGENES Y VIDEOS)
+  Pestaña "Media": tocá "+ Subir" o arrastrá archivos. Clic para verlo, doble clic para
+  proyectarlo. También se pueden agregar a la lista del culto con el botón +.
+  Los videos se controlan desde el centro: pausa, desde el inicio, avance, repetir y volumen.
+  El sonido sale por la ventana del proyector. Usá videos MP4.
+  Las imágenes y videos quedan guardados en esa computadora (no se exportan con las canciones).
+
+FONDO PARA CADA CANCIÓN
+  En el editor de la canción, "Fondo de esta canción": elegí una imagen o un video de Media
+  (o subí uno nuevo). Se muestra detrás de la letra; los videos de fondo van sin sonido y se repiten.
+
+MAYÚSCULAS
+  Las canciones se proyectan en MAYÚSCULAS (la Biblia se ve normal). Se cambia en Configuración.
+
+ORTOGRAFÍA
+  Las palabras que pueden estar mal escritas, o el texto que se copió mal (letras raras
+  como "Ã©"), se marcan con un cuadro rojo y letras blancas. Solo se ven en el programa,
+  nunca en el proyector. La canción muestra "⚠ N palabras para revisar".
+  En el editor, hacé clic en la palabra roja: te sugiere la correcta, o elegí
+  "Está bien así" para agregarla al diccionario (se exporta junto con las canciones).
+  Se puede apagar en Configuración.
+
+ACTUALIZAR CANCIONES
+  Con internet: en Configuración poné la dirección del archivo de canciones
+  (un .json exportado desde el programa y subido, por ejemplo, a GitHub).
+  Cada vez que la notebook tiene internet, agrega sola las nuevas.
+  Sin internet: Exportar en tu PC -> pendrive -> Importar en la iglesia.

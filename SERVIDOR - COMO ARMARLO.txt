@@ -1,0 +1,62 @@
+CANCIONES COMPARTIDAS — CÓMO ARMAR LA CENTRAL (una sola vez, la hace el encargado)
+=================================================================================
+
+¿YA LA TENÍAS ARMADA (versión 1.4 o 1.5)? Actualizala así (la 1.6 agrega envío y publicación de muchas canciones juntas):
+  Abrí la planilla > Extensiones > Apps Script > borrá todo y pegá el código nuevo de
+  "SERVIDOR - servidor-canciones.gs" (volvé a poner TU clave en la línea CLAVE) > Guardar >
+  Implementar > Gestionar implementaciones > lápiz > Versión: "Nueva versión" > Implementar.
+  La dirección /exec sigue siendo la misma. Las canciones que ya tenías no se pierden.
+
+Qué hace:
+- Cualquier persona escribe una canción en su programa. Se le guarda en su programa y se
+  envía a la central. Si no tiene internet, queda esperando y se envía sola cuando se conecta.
+- El encargado (vos) ve el botón "🛡 Administrador" (con el número de canciones nuevas):
+  · Canciones: Recibidas, Guardadas (para publicar otro día), Publicadas y Rechazadas.
+    Podés cambiar el nombre, poner el cantante o la versión, corregir la letra, ordenarla
+    automáticamente, publicar, quitar una publicación (vuelve a Guardadas) o rechazar.
+    Si dos personas mandan la misma canción, aparecen marcadas como "parecida".
+    "Publicar las N de la lista" publica todas las que se ven (usá el buscador para elegir,
+    por ejemplo, todas las que mandó una persona desde EasyWorship).
+  · Avisos del inicio: lo que escribas aparece en la pantalla de Inicio de todos los programas.
+  · Ajustes para todos: manda tu estilo de proyección (fuente, tamaño, colores, mayúsculas,
+    sombra, texto del logo) a todas las computadoras.
+- Todos los programas bajan solos las canciones publicadas cada vez que tienen internet.
+- Lo que publica el encargado desde su propio editor va directo para todos.
+
+La central es una planilla de Google tuya (gratis). Pasos:
+
+1. Entrá a https://sheets.new con tu cuenta de Google. Ponele de nombre "Pueblo Nuevo Live - Canciones".
+2. Menú Extensiones > Apps Script.
+3. Borrá todo lo que aparece y pegá el contenido del archivo "SERVIDOR - servidor-canciones.gs".
+4. En la línea  const CLAVE = 'CAMBIAR-ESTA-CLAVE';  poné una clave que solo sepas vos.
+   Ejemplo:     const CLAVE = 'alabanza-2026-xyz';
+   Guardá (ícono del disquete).
+5. Arriba a la derecha: Implementar > Nueva implementación.
+   - En el engranaje elegí "Aplicación web".
+   - Ejecutar como: Yo.
+   - Quién tiene acceso: Cualquier persona.
+   - Tocá Implementar. Google pide permiso: Autorizar acceso > elegí tu cuenta >
+     "Configuración avanzada" > "Ir a ... (no seguro)" > Permitir. (Es tu propio script.)
+6. Copiá la "URL de la aplicación web" (termina en /exec).
+
+En tu programa:
+7. Configuración > Canciones compartidas de la iglesia:
+   - Pegá la dirección en "Dirección del servidor de canciones".
+   - Poné tu clave en "Clave de administrador" y tocá "Probar". Tiene que decir "✓ Sos administrador".
+   Te aparece el botón "🛡 Administrador" arriba.
+
+Para que todos tengan el mismo programa ya conectado:
+8. Abrí "app\iglesia.js" con el Bloc de notas y pegá la dirección entre las comillas:
+       servidor: 'https://script.google.com/macros/s/..../exec'
+   Guardá y después creá el instalador ("CREAR INSTALADOR.bat"). Todas las computadoras que lo
+   instalen ya vienen conectadas. (Con la versión de un solo archivo HTML, cada uno pega la
+   dirección en Configuración.)
+
+IMPORTANTE
+- La clave de administrador NO se la des a nadie: con ella se publica para todos.
+  A los demás no les hace falta ninguna clave para enviar canciones.
+- Si en el futuro cambiás el código del script, usá Implementar > Gestionar implementaciones >
+  editar (lápiz) > Versión: nueva. Así la dirección /exec sigue siendo la misma.
+- Las canciones se corrigen desde el programa, no a mano en la planilla (si las cambiás en la
+  planilla, los demás no se enteran del cambio).
+- Las imágenes y videos de Media no se comparten: solo las letras.
