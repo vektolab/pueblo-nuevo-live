@@ -1,7 +1,7 @@
 /* Configuración de la iglesia para Pueblo Nuevo Live.
-   Pegá entre las comillas la dirección del servidor de canciones (la que termina en /exec)
-   ANTES de crear el instalador: así todas las computadoras que lo instalen ya vienen conectadas.
+   Dirección de la central de canciones (planilla de Google del encargado).
+   Todas las computadoras que instalen el programa vienen conectadas a esta central.
    Cada uno puede cambiarla después en Configuración. */
 window.PN_IGLESIA = {
-  servidor: ''
+  servidor: 'https://script.google.com/macros/s/AKfycbw0wep0yYj4SK6Zt6ZNGEPWkJScWZ4iJU9jmn3XdXB0hQHhIXDYGjK93tkcItHjpJle/exec'
 };
