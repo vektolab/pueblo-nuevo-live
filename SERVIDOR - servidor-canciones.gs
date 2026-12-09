@@ -2,17 +2,26 @@
  * Pueblo Nuevo Live — servidor de canciones compartidas
  * Va pegado en Apps Script de una planilla de Google (Extensiones > Apps Script).
  *
- * 1) Cambiá la CLAVE de abajo por una que solo sepas vos (es la clave de administrador).
+ * 1) No hace falta tocar nada de este código.
  * 2) Implementar > Nueva implementación > Aplicación web
  *    Ejecutar como: Yo   ·   Quién tiene acceso: Cualquier persona
  * 3) Copiá la dirección que termina en /exec y pegala en el programa:
  *    Configuración > Canciones compartidas.
+ * 4) En tu programa poné la clave que quieras en "Clave de administrador" y tocá "Probar".
+ *    La primera clave que llega queda guardada como la del encargado (hacelo vos antes de
+ *    repartir la dirección). Para cambiarla después: acá en Apps Script, engranaje
+ *    "Configuración del proyecto" > Propiedades de la secuencia de comandos > CLAVE.
  *
  * Si ya lo tenías instalado: pegá este código nuevo encima, guardá, y en
  * Implementar > Gestionar implementaciones > lápiz > Versión: "Nueva versión" > Implementar.
  * (Así la dirección /exec no cambia.)
  */
+// Opcional: si preferís dejar la clave escrita acá, cambiá el texto. Si no, se guarda sola (ver paso 4).
 const CLAVE = 'CAMBIAR-ESTA-CLAVE';
+
+// Si el script está creado aparte (no desde la planilla), poné acá el código de la planilla
+// (la parte de la dirección entre /d/ y /edit). Si lo creaste desde Extensiones > Apps Script, dejalo vacío.
+const PLANILLA_ID = '';
 
 const HOJA_PUB = 'Publicadas';
 const HOJA_REC = 'Recibidas';
@@ -24,14 +33,29 @@ const HOJA_AJU = 'Ajustes';
 const CAB_AJU = ['clave', 'valor'];
 
 function hoja_(nombre, cab) {
-  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const ss = PLANILLA_ID ? SpreadsheetApp.openById(PLANILLA_ID) : SpreadsheetApp.getActiveSpreadsheet();
   let h = ss.getSheetByName(nombre);
   if (!h) { h = ss.insertSheet(nombre); h.appendRow(cab); h.setFrozenRows(1); }
   return h;
 }
 function filas_(h) { const v = h.getDataRange().getValues(); v.shift(); return v; }
 function json_(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
-function esAdmin_(c) { return CLAVE && CLAVE !== 'CAMBIAR-ESTA-CLAVE' && String(c || '') === CLAVE; }
+function claveGuardada_() {
+  if (CLAVE && CLAVE !== 'CAMBIAR-ESTA-CLAVE') return CLAVE;
+  return PropertiesService.getScriptProperties().getProperty('CLAVE') || '';
+}
+function esAdmin_(c) { const k = claveGuardada_(); return !!k && String(c || '') === k; }
+// la primera clave que llega (desde "Probar" en el programa del encargado) queda guardada
+function reclamar_(c) {
+  c = String(c || '').trim();
+  if (c.length < 4 || claveGuardada_()) return false;
+  const lock = LockService.getScriptLock(); lock.waitLock(10000);
+  try {
+    if (claveGuardada_()) return false;
+    PropertiesService.getScriptProperties().setProperty('CLAVE', c);
+    return true;
+  } finally { lock.releaseLock(); }
+}
 function txt_(x, n) {
   let s = String(x == null ? '' : x).slice(0, n);
   if (/^[=+\-@]/.test(s)) s = "'" + s; // que la planilla no lo tome como fórmula
@@ -76,7 +100,7 @@ function guardarRecibida_(pid, s, estado, sender) {
 function doGet(e) {
   const p = (e && e.parameter) || {};
   const accion = p.accion || 'canciones';
-  if (accion === 'ping') return json_({ ok: true, admin: esAdmin_(p.clave) });
+  if (accion === 'ping') { const nueva = reclamar_(p.clave); return json_({ ok: true, admin: esAdmin_(p.clave), nueva: nueva }); }
   if (accion === 'recibidas') {
     if (!esAdmin_(p.clave)) return json_({ error: 'Clave incorrecta' });
     return json_({ recibidas: leerRecibidas_().filter(r => r.state === 'pendiente') });
