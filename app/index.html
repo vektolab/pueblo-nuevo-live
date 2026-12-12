@@ -418,9 +418,9 @@ body.resizing iframe,body.resizing video{pointer-events:none}
     <button class="tb" id="btnSettings" title="Configuración"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-2-1.2L14 3h-4l-.5 2.6a7 7 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.6A7 7 0 0 0 5 12c0 .4 0 .8.1 1.2l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 2 1.2L10 21h4l.5-2.6a7 7 0 0 0 2-1.2l2.4 1 2-3.4-2-1.6c.1-.4.1-.8.1-1.2z"/></svg><span>Configuración</span></button>
     <div class="spacer"></div>
     <button class="tb golive" id="btnGoLive" title="Pasar lo que está en Vista previa al proyector"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6v12l7-6z"/><path d="M12 6v12l8-6z"/></svg><span>Al aire</span></button>
-    <button class="tb modebtn" id="btnLogo" title="Mostrar el logo de la iglesia"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M7 8h10"/></svg><span>Logo <kbd data-key="logo">L</kbd></span></button>
-    <button class="tb modebtn" id="btnBlack" title="Pantalla negra"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="1.5" fill="currentColor"/></svg><span>Negro <kbd data-key="negro">B</kbd></span></button>
-    <button class="tb modebtn" id="btnWhite" title="Pantalla blanca"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="1.5"/></svg><span>Blanco <kbd data-key="blanco">W</kbd></span></button>
+    <button class="tb modebtn" id="btnLogo" title="Mostrar el logo de la iglesia"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M7 8h10"/></svg><span>Logo <kbd data-key="logo">Z</kbd></span></button>
+    <button class="tb modebtn" id="btnBlack" title="Pantalla negra"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="1.5" fill="currentColor"/></svg><span>Negro <kbd data-key="negro">X</kbd></span></button>
+    <button class="tb modebtn" id="btnWhite" title="Pantalla blanca"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="1.5"/></svg><span>Blanco <kbd data-key="blanco">C</kbd></span></button>
     <button class="tb modebtn" id="btnLetra" title="Sacar negro, blanco o logo y volver a la letra"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg><span>Letra <kbd>Esc</kbd></span></button>
   </header>
 
@@ -557,7 +557,7 @@ body.resizing iframe,body.resizing video{pointer-events:none}
     <footer>
       <button class="danger" id="edDelete">Eliminar canción</button>
       <div class="sendrow" id="edSendRow" style="display:none;margin-left:6px">
-        <label class="check" style="margin:0"><input type="checkbox" id="edSend"> <span id="edSendLbl">Enviar al encargado para que la publique para todos</span></label>
+        <span class="sendnote">📤 <span id="edSendLbl">Al guardar se envía al encargado, que la revisa y la publica para todos</span></span>
         <input type="text" id="edSender" placeholder="Tu nombre o iglesia" title="Aparece cuando enviás la canción">
       </div>
       <span class="spacer"></span>
@@ -587,7 +587,8 @@ body.resizing iframe,body.resizing video{pointer-events:none}
               <div class="field"><label>Color de la letra</label><input type="color" id="sColor"></div>
               <div class="field"><label>Color de fondo</label><input type="color" id="sBg"></div>
             </div>
-            <label class="check"><input type="checkbox" id="sUpper"> Canciones en MAYÚSCULAS (la Biblia se ve normal)</label>
+            <label class="check" style="display:none"><input type="checkbox" id="sUpper" checked disabled></label>
+            <div class="muted" style="font-size:12.5px;margin:6px 0">Las canciones siempre van en MAYÚSCULAS (la Biblia se ve normal).</div>
             <label class="check"><input type="checkbox" id="sSpell"> Marcar en rojo las palabras mal escritas o raras (solo en esta pantalla, no en el proyector)</label>
             <label class="check"><input type="checkbox" id="sShadow"> Sombra detrás de la letra (se lee mejor sobre imágenes)</label>
             <div class="field" style="margin-top:10px"><label>Imagen de fondo (opcional)</label>
@@ -818,6 +819,22 @@ body.oscuro #results .result.sel{background:#1c2636}
 #schedCol .item .t{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;font-size:13px;line-height:1.25}
 #schedCol .item .a{font-size:11px}
 .outbox .monitor{width:min(100%,calc(var(--outH,19vh) * 16 / 9))}
+
+/* canciones con faltas de ortografía: toda la fila en rojo */
+#results .result.mal,#results .result.mal:nth-child(even){background:#e5484d !important;box-shadow:none}
+#results .result.mal .t,#results .result.mal .a{color:#fff !important}
+#results .result.mal .warn{background:#fff !important;color:#c2242b !important;font-weight:800}
+#results .result.mal .snip{background:rgba(255,255,255,.92) !important}
+#results .result.mal.sel{box-shadow:0 0 0 3px #4c8dff inset !important}
+#results .result.mal .add{background:#fff;opacity:1}
+#results .result.mal mark.hit{outline-color:#fff;color:#fff}
+#results .result.mal .snip mark.hit{outline-color:#4c8dff;color:inherit}
+/* lo que coincide con la búsqueda: contorno azul */
+mark.hit{background:transparent;color:inherit;outline:2px solid #4c8dff;outline-offset:1px;border-radius:4px;font-weight:700;margin:0 2px}
+.result .snip b{font-weight:inherit;color:inherit}
+#schedCol.dropzone{box-shadow:0 0 0 2px #4c8dff inset !important}
+#schedCol .scroll{min-height:0}
+.sendnote{font-size:12.5px;color:var(--muted)}
 </style><script src="biblia-rv1960.js"></script>
 <script src="iglesia.js"></script>
 
@@ -835,7 +852,7 @@ const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2
 const DEFAULT_SETTINGS = {
   font: 'Segoe UI', maxSize: 11, color: '#ffffff', bg: '#000000', bgImage: null,
   upper: true, shadow: true, logo: null, logoText: 'Pueblo Nuevo',
-  endAction: 'logo', keys: { negro: 'b', blanco: 'w', logo: 'l', coro: 'c', letra: 'escape', editar: 'e', buscar: '/', inicio: 'h', primera: 'home', ultima: 'end', siguiente: '', anterior: '', proyector: '', sigLista: '', antLista: '' },
+  endAction: 'logo', keys: { negro: 'x', blanco: 'c', logo: 'z', coro: 'o', letra: 'escape', editar: 'v', buscar: '/', inicio: 'h', primera: 'home', ultima: 'end', siguiente: '', anterior: '', proyector: '', sigLista: '', antLista: '' },
   updateUrl: '', lastUpdate: null,
   bibleVer: null, bibleCmp: null, tab: 'songs',
   spell: true, dict: [], senderName: '', adminKey: '', adminOk: false, avisosSeen: 0, estiloVer: 0
@@ -865,12 +882,28 @@ function loadState() {
     if (!st.settings || !st.settings.mig13) { st.settings = st.settings || {}; st.settings.upper = true; st.settings.mig13 = true; }
     st.settings = Object.assign(structuredClone(DEFAULT_SETTINGS), st.settings || {});
     st.settings.keys = Object.assign({}, DEFAULT_SETTINGS.keys, st.settings.keys || {});
+    st.settings.upper = true;
+    // atajos nuevos: Z logo, X negro, C blanco, V editar
+    if (!st.settings.keys19) {
+      const k = st.settings.keys, nuevos = { logo: 'z', negro: 'x', blanco: 'c', editar: 'v' };
+      for (const a of Object.keys(k)) if (!nuevos[a] && Object.values(nuevos).includes(k[a])) k[a] = '';
+      Object.assign(k, nuevos); if (!k.coro) k.coro = 'o';
+      st.settings.keys19 = true;
+    }
     return st;
   } catch (e) { console.warn(e); return defaultState(); }
 }
 let state = loadState();
 let saveTimer = null;
+// Las letras de las canciones siempre van en MAYÚSCULAS (las marcas como [Coro] quedan como están)
+function upperLyrics(t) {
+  return String(t || '').replace(/(\[[^\]\n]*\]?)|([^\[]+)/g, (m, tag, txt) => tag ? tag : txt.toLocaleUpperCase('es'));
+}
+function upperAllSongs() {
+  for (const so of state.songs) if (so.text && !so.deleted) { const u = upperLyrics(so.text); if (u !== so.text) so.text = u; }
+}
 function save() {
+  upperAllSongs();
   clearTimeout(saveTimer);
   saveTimer = setTimeout(() => {
     try {
@@ -975,7 +1008,28 @@ function search(q) {
   }
   return out.sort((a, b) => b.score - a.score || a.song.title.localeCompare(b.song.title, 'es'));
 }
-function snippetFor(song, slideIdx, phrase) {
+// Marca con un contorno azul la parte del texto que coincide con lo que se buscó
+function hlText(text, q) {
+  text = String(text || ''); const nq = norm(q);
+  if (!nq) return esc(text);
+  // texto normalizado letra por letra, recordando de qué posición viene cada letra
+  let ns = '', map = [];
+  for (let i = 0; i < text.length; i++) {
+    let c = text[i].normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+    c = /[a-z0-9]/.test(c) ? c : ' ';
+    if (c === ' ' && ns.endsWith(' ')) continue;
+    ns += c; map.push(i);
+  }
+  const ranges = [];
+  const find = w => { let at = 0, k; while (w && (k = ns.indexOf(w, at)) >= 0) { ranges.push([map[k], map[k + w.length - 1] + 1]); at = k + w.length; } };
+  if (ns.includes(nq)) find(nq); else nq.split(' ').filter(w => w.length > 1).forEach(find);
+  if (!ranges.length) return esc(text);
+  ranges.sort((a, b) => a[0] - b[0]);
+  let out = '', at = 0;
+  for (const [a, b] of ranges) { if (a < at) continue; out += esc(text.slice(at, a)) + '<mark class="hit">' + esc(text.slice(a, b)) + '</mark>'; at = b; }
+  return out + esc(text.slice(at));
+}
+function snippetFor(song, slideIdx, phrase, q) {
   const sl = parseSong(song)[slideIdx];
   if (!sl) return '';
   const lines = sl.text.split('\n');
@@ -983,7 +1037,7 @@ function snippetFor(song, slideIdx, phrase) {
   let idx = lines.findIndex(l => norm(l).includes(phrase));
   if (idx < 0) idx = lines.findIndex(l => norm(l).includes(first));
   if (idx < 0) idx = 0;
-  const show = lines.slice(idx, idx + 2).map((l, k) => k === 0 ? '<b>' + esc(l) + '</b>' : esc(l)).join('<br>');
+  const show = lines.slice(idx, idx + 2).map(l => hlText(l, q || phrase)).join('<br>');
   return '<span class="lbl">' + esc(slideLabel(sl)) + ' · pantalla ' + (slideIdx + 1) + '</span>' + show;
 }
 
@@ -1212,7 +1266,7 @@ function goLive(songId, slide, item, keepPreview) {
 }
 function startItem(idx) {
   const it = state.setlist[idx]; if (!it) return;
-  goLive(it.songId, 0, idx);
+  itemRange(it); goLive(it.songId, itemCue(it), idx);
 }
 function next() {
   if (live.overlay) { live.overlay = null; refreshOutput(); return; }
@@ -1229,7 +1283,7 @@ function next() {
   if (ni != null && (state.setlist[ni].linked || end === 'seguir')) { startItem(ni); return; }
   if (end === 'seguir') return;
   live.pause = { nextItem: ni, look: end };
-  if (ni != null) { const it = state.setlist[ni]; live.selSong = it.songId; live.selItem = ni; live.cued = 0; renderCenter(0); markSetlist(); }
+  if (ni != null) { const it = state.setlist[ni]; live.selSong = it.songId; live.selItem = ni; live.cued = itemCue(it); renderCenter(live.cued); markSetlist(); }
   refreshOutput();
 }
 function prev() {
@@ -1271,7 +1325,7 @@ const ACCIONES = [
   ['negro', 'Pantalla negra'], ['blanco', 'Pantalla blanca'], ['logo', 'Logo de la iglesia'], ['letra', 'Volver a la letra'],
   ['coro', 'Ir al coro'], ['primera', 'Primera pantalla'], ['ultima', 'Última pantalla'],
   ['sigLista', 'Siguiente de la lista del culto'], ['antLista', 'Anterior de la lista del culto'],
-  ['editar', 'Editar la canción elegida'], ['buscar', 'Buscar'], ['inicio', 'Ir al Inicio'], ['proyector', 'Abrir el proyector']
+  ['editar', 'Editar la canción de Vista previa'], ['buscar', 'Buscar'], ['inicio', 'Ir al Inicio'], ['proyector', 'Abrir el proyector']
 ];
 function comboDe(e) {
   let k = e.key.toLowerCase(); if (k === 'esc') k = 'escape';
@@ -1343,11 +1397,11 @@ function renderResults() {
     return;
   }
   box.innerHTML = lastResults.slice(0, 300).map((r, i) => `
-    <div class="result${r.song.id === live.selSong ? ' sel' : ''}" draggable="true" data-i="${i}" data-id="${r.song.id}">
+    <div class="result${r.song.id === live.selSong ? ' sel' : ''}${songIssues(r.song).length ? ' mal' : ''}" draggable="true" data-i="${i}" data-id="${r.song.id}">
       <div class="info">
-        <div class="t">${esc(r.song.title)}${(n => n ? `<span class="warn" title="Palabras para revisar">${n}</span>` : '')(songIssues(r.song).length)}</div>
-        <div class="a">${esc(r.song.artist || '')}</div>
-        <div>${r.slide != null ? `<div class="snip">${snippetFor(r.song, r.slide, r.phrase)}</div>` : ''}</div>
+        <div class="t">${hlText(r.song.title, q)}${(n => n ? `<span class="warn" title="${n === 1 ? '1 palabra mal escrita' : n + ' palabras mal escritas'}">${n}</span>` : '')(songIssues(r.song).length)}</div>
+        <div class="a">${hlText(r.song.artist || '', q)}</div>
+        <div>${r.slide != null ? `<div class="snip">${snippetFor(r.song, r.slide, r.phrase, q)}</div>` : ''}</div>
       </div>
       <button class="add" title="Agregar a la lista del culto" data-add="${r.song.id}">+</button>
     </div>`).join('');
@@ -1396,7 +1450,7 @@ function renderCenter(scrollTo) {
   const nIss = song.virtual ? 0 : songIssues(song).length;
   $('#btnWarn').style.display = nIss ? '' : 'none';
   $('#btnWarn').textContent = '⚠ ' + nIss + (nIss === 1 ? ' palabra para revisar' : ' palabras para revisar');
-  $('#btnAddSet').style.display = vb ? 'none' : '';
+  $('#btnAddSet').style.display = '';
   $('#btnEdit').style.display = song.virtual ? 'none' : '';
   $('#btnPrevCh').style.display = $('#btnNextCh').style.display = vb ? '' : 'none';
   const m2 = vb && state.settings.bibleCmp && bibleMeta(state.settings.bibleCmp);
@@ -1407,7 +1461,7 @@ function renderCenter(scrollTo) {
   thumbVars(wrap, song);
   if (isMed) {
     const m = song.media;
-    wrap.innerHTML = `<div class="slide mediaview" data-i="0"><div class="big" style="background-image:url('${m.thumb || ''}')"><span>${m.type === 'video' ? '▶ Doble clic para proyectar el video' : 'Doble clic para proyectar la imagen'}</span></div></div>
+    wrap.innerHTML = `<div class="slide mediaview" data-i="0" draggable="true"><div class="big" style="background-image:url('${m.thumb || ''}')"><span>${m.type === 'video' ? '▶ Doble clic para proyectar el video' : 'Doble clic para proyectar la imagen'}</span></div></div>
       ${m.type === 'video' ? `<div class="mctl" id="mCtl">
         <button id="mPlay">⏯ Pausa</button><button id="mRestart">⟲ Desde el inicio</button>
         <span class="time" id="mTime">0:00 / ${fmtTime(m.dur || 0)}</span>
@@ -1419,7 +1473,7 @@ function renderCenter(scrollTo) {
     return;
   }
   wrap.innerHTML = slides.length ? slides.map((sl, i) => `
-    <div class="slide k-${sl.kind}" data-i="${i}"${song.virtual ? '' : ' draggable="true"'} title="Clic: ver en Vista previa · Doble clic: proyectar">
+    <div class="slide k-${sl.kind}" data-i="${i}" draggable="true" title="Clic: ver en Vista previa · Doble clic: proyectar">
       <div class="scr"${sl.kind === 'media' ? ` style="background-image:url('${(mediaMeta(sl.mediaId) || {}).thumb || ''}')"` : ''}><div class="txt">${sl.kind === 'media' ? '' : song.virtual ? esc(sl.text) : markText(sl.text)}</div></div>
       <div class="lab">${vb ? '' : `<span class="num">${i + 1}</span>`}<span class="chip">${esc(slideLabel(sl))}</span></div>
     </div>`).join('') : '<div class="empty">Esta canción no tiene letra todavía. Tocá <b>Editar</b>.</div>';
@@ -1465,14 +1519,19 @@ $('#lvPrev').onclick = () => prev();
 $('#lvNext').onclick = () => next();
 $('#btnEdit').onclick = () => openEditor(live.selSong);
 $('#btnWarn').onclick = () => openEditor(live.selSong);
-$('#btnAddSet').onclick = () => live.selSong && addToSetlist(live.selSong);
+$('#btnAddSet').onclick = () => {
+  const s = live.selSong && songById(live.selSong); if (!s) return;
+  const sl = parseSong(s)[live.cued], r = live.range && live.range.id === s.id ? live.range : null;
+  addToSetlist(s.id, null, s.book && sl ? { verse: r ? r.from : sl.verse, verse2: r ? r.to : null } : null);
+};
 
 /* ---------------- Lista del culto (arrastrar y enganchar) ---------------- */
-function addToSetlist(songId, at) {
+function addToSetlist(songId, at, extra) {
   const it = { uid: newId(), songId, linked: false };
+  if (extra && extra.verse) { it.verse = extra.verse; if (extra.verse2 && extra.verse2 > extra.verse) it.verse2 = extra.verse2; }
   if (at == null || at > state.setlist.length) state.setlist.push(it); else state.setlist.splice(at, 0, it);
   fixIndices(); save(); renderSetlist();
-  const s = songById(songId); if (s) toast('“' + s.title + '” agregada a la lista', 'ok');
+  const s = songById(songId); if (s) toast('“' + itemTitle(it, s) + '” agregada a la lista', 'ok');
 }
 function fixIndices() {
   // mantiene las posiciones en vivo después de mover o borrar
@@ -1484,12 +1543,24 @@ function rememberUids() {
   live._liveUid = live.item != null ? state.setlist[live.item]?.uid : null;
   live._selUid = live.selItem != null ? state.setlist[live.selItem]?.uid : null;
 }
-function setThumb(s) {
+// Título y pantalla de inicio de un elemento de la lista (los versículos guardan desde dónde empiezan)
+function itemTitle(it, s) {
+  if (!s) return '';
+  return s.book && it.verse ? s.title + ':' + it.verse + (it.verse2 ? '-' + it.verse2 : '') : s.title;
+}
+function itemCue(it) {
+  const s = it && songById(it.songId); if (!s || !it.verse) return 0;
+  const i = parseSong(s).findIndex(x => x.verse >= it.verse); return i < 0 ? 0 : i;
+}
+function itemRange(it) {
+  live.range = it && it.verse && it.verse2 ? { id: it.songId, from: it.verse, to: it.verse2 } : (it && it.verse ? null : live.range);
+}
+function setThumb(s, it) {
   if (!s) return '<div class="sth"></div>';
   const st = state.settings;
   const m = s.media ? s.media : (!s.virtual && s.bg && mediaMeta(s.bg));
   const img = (m && m.thumb) || st.bgImage;
-  const first = s.media ? '' : esc((parseSong(s)[0]?.text || '').split('\n').slice(0, 2).join(' '));
+  const first = s.media ? '' : esc((parseSong(s)[it ? itemCue(it) : 0]?.text || '').split('\n').slice(0, 2).join(' ')).slice(0, 90);
   return `<div class="sth" style="--sbgc:${esc(st.bg || '#000')};${img ? `background-image:linear-gradient(rgba(0,0,0,.3),rgba(0,0,0,.3)),url('${img}')` : ''}">${first}</div>`;
 }
 function renderSetlist() {
@@ -1500,8 +1571,8 @@ function renderSetlist() {
     const s = songById(it.songId);
     const link = i > 0 ? `<div class="link"><button class="${it.linked ? 'on' : ''}" data-link="${i}" title="Si está enganchada, al terminar la anterior pasa directo a esta sin cortar">${it.linked ? '⛓ Enganchada' : '⛓ Enganchar'}</button></div>` : '';
     return link + `<div class="item${live.item === i ? ' live' : ''}${live.selItem === i && live.item !== i ? ' sel' : ''}" draggable="true" data-i="${i}">
-      <span class="grip">⋮⋮</span><span class="n">${i + 1}</span>${setThumb(s)}
-      <div class="info"><div class="t">${s ? esc(s.title) : '<i class="muted">Canción borrada</i>'}</div>${s && s.artist ? `<div class="a">${esc(s.artist)}</div>` : ''}</div>
+      <span class="grip">⋮⋮</span><span class="n">${i + 1}</span>${setThumb(s, it)}
+      <div class="info"><div class="t">${s ? esc(itemTitle(it, s)) : '<i class="muted">Ya no está disponible</i>'}</div>${s && s.artist ? `<div class="a">${esc(s.artist)}</div>` : ''}</div>
       <button class="ghost x" data-del="${i}" title="Quitar de la lista">✕</button></div>`;
   }).join('');
 }
@@ -1517,7 +1588,7 @@ $('#setlist').addEventListener('click', e => {
   if (ln) { const it = state.setlist[+ln.dataset.link]; it.linked = !it.linked; save(); renderSetlist(); return; }
   const row = e.target.closest('.item'); if (!row) return;
   const i = +row.dataset.i, it = state.setlist[i];
-  if (songById(it.songId)) selectSong(it.songId, { item: i, cued: 0, scrollTo: 0 });
+  if (songById(it.songId)) { itemRange(it); const c = itemCue(it); selectSong(it.songId, { item: i, cued: c, scrollTo: c }); }
 });
 $('#setlist').addEventListener('dblclick', e => { const row = e.target.closest('.item'); if (row && !e.target.closest('button')) startItem(+row.dataset.i); });
 let dragUid = null;
@@ -1533,12 +1604,12 @@ function dropIndex(y) {
   for (let i = 0; i < rows.length; i++) { const r = rows[i].getBoundingClientRect(); if (y < r.top + r.height / 2) return i; }
   return rows.length;
 }
-function clearDrop() { $$('.dropmark').forEach(m => m.remove()); $('#setlist').classList.remove('dragover'); }
-$('#setlist').addEventListener('dragover', e => {
+function clearDrop() { $$('.dropmark').forEach(m => m.remove()); $('#setlist').classList.remove('dragover'); $('#schedCol').classList.remove('dropzone'); }
+$('#schedCol').addEventListener('dragover', e => {
   const types = e.dataTransfer.types;
   if (!types.includes('text/pn-song') && !types.includes('text/pn-item')) return;
-  e.preventDefault();
-  $('#setlist').classList.add('dragover');
+  e.preventDefault(); e.dataTransfer.dropEffect = types.includes('text/pn-item') ? 'move' : 'copy';
+  $('#setlist').classList.add('dragover'); $('#schedCol').classList.add('dropzone');
   const idx = dropIndex(e.clientY);
   const rows = [...$('#setlist').querySelectorAll('.item')];
   $$('.dropmark').forEach(m => m.remove());
@@ -1546,13 +1617,15 @@ $('#setlist').addEventListener('dragover', e => {
   if (rows[idx]) { const before = rows[idx].previousElementSibling?.classList.contains('link') ? rows[idx].previousElementSibling : rows[idx]; before.before(mark); }
   else if (rows.length) $('#setlist').appendChild(mark);
 });
-$('#setlist').addEventListener('dragleave', e => { if (!$('#setlist').contains(e.relatedTarget)) clearDrop(); });
-$('#setlist').addEventListener('drop', e => {
-  e.preventDefault();
+$('#schedCol').addEventListener('dragleave', e => { if (!$('#schedCol').contains(e.relatedTarget)) clearDrop(); });
+$('#schedCol').addEventListener('drop', e => {
+  if (!e.dataTransfer.types.includes('text/pn-song') && !e.dataTransfer.types.includes('text/pn-item')) return;
+  e.preventDefault(); e.stopPropagation(); e_isSlideDrag = false;
   const idx = dropIndex(e.clientY); clearDrop();
   const songId = e.dataTransfer.getData('text/pn-song');
   const uid = e.dataTransfer.getData('text/pn-item');
-  if (songId) { rememberUids(); addToSetlist(songId, idx); return; }
+  const vv = e.dataTransfer.getData('text/pn-verse');
+  if (songId) { rememberUids(); addToSetlist(songId, idx, vv ? { verse: +vv.split('-')[0], verse2: +vv.split('-')[1] || null } : null); return; }
   if (uid) {
     rememberUids();
     const from = state.setlist.findIndex(x => x.uid === uid); if (from < 0) return;
@@ -1578,19 +1651,22 @@ function openEditor(id) {
   $('#edHeading').textContent = s ? 'Editar canción' : 'Nueva canción';
   $('#edTitle').value = s ? s.title : '';
   $('#edArtist').value = s ? s.artist || '' : '';
-  $('#edText').value = s ? s.text : '';
+  $('#edText').value = s ? upperLyrics(s.text) : '';
   $('#edDelete').style.display = s ? '' : 'none';
   fillBgSelect(s ? s.bg || '' : '');
   const srv = isServer();
   $('#edSendRow').style.display = srv ? '' : 'none';
-  $('#edSend').checked = srv && !s;
-  $('#edSendLbl').textContent = isAdmin() ? 'Publicar para todos los que tienen el programa' : 'Enviar al encargado para que la publique para todos';
+  $('#edSendLbl').textContent = isAdmin() ? 'Al guardar se publica para todos los que tienen el programa' : 'Al guardar se envía al encargado, que la revisa y la publica para todos';
   $('#edSender').style.display = isAdmin() ? 'none' : '';
   $('#edSender').value = state.settings.senderName || '';
   edPreview();
   openModal('#mEditor');
   setTimeout(() => (s ? $('#edText') : $('#edTitle')).focus(), 30);
 }
+$('#edText').addEventListener('input', () => {
+  const ta = $('#edText'), v = ta.value, u = upperLyrics(v);
+  if (u !== v && u.length === v.length) { const a = ta.selectionStart, b = ta.selectionEnd; ta.value = u; ta.setSelectionRange(a, b); }
+});
 function edPreview() {
   const slides = parseSong({ id: '__ed', text: $('#edText').value });
   const iss = spellOn() ? Ortografia.check($('#edText').value) : [];
@@ -1658,10 +1734,11 @@ $('#edSave').onclick = () => {
   if (!title) { toast('Poné un título a la canción', 'err'); $('#edTitle').focus(); return; }
   const now = Date.now();
   let s = editingId && songById(editingId);
-  if (s) Object.assign(s, { title, artist: $('#edArtist').value.trim(), text: $('#edText').value, updated: now });
-  else { s = { id: newId(), title, artist: $('#edArtist').value.trim(), text: $('#edText').value, created: now, updated: now }; state.songs.push(s); }
+  const letra = upperLyrics($('#edText').value);
+  if (s) Object.assign(s, { title, artist: $('#edArtist').value.trim(), text: letra, updated: now });
+  else { s = { id: newId(), title, artist: $('#edArtist').value.trim(), text: letra, created: now, updated: now }; state.songs.push(s); }
   const bgSel = $('#edBg').value; if (bgSel) s.bg = bgSel; else delete s.bg;
-  if (isServer() && $('#edSend').checked) {
+  if (isServer()) {
     const who = $('#edSender').value.trim(); if (who !== state.settings.senderName) state.settings.senderName = who;
     if (isAdmin()) publishSong(s); else queueSong(s);
   }
@@ -1720,7 +1797,7 @@ function updateKbdHints() {
 function settingChanged() {
   const s = state.settings;
   s.font = $('#sFont').value; s.maxSize = +$('#sSize').value; s.color = $('#sColor').value; s.bg = $('#sBg').value;
-  s.upper = $('#sUpper').checked; s.shadow = $('#sShadow').checked;
+  s.upper = true; s.shadow = $('#sShadow').checked;
   const sp = $('#sSpell').checked; if (sp !== s.spell) { s.spell = sp; spellCache.clear(); renderResults(); renderCenter(); } s.logoText = $('#sLogoText').value;
   s.endAction = $('#sEnd').value; s.updateUrl = $('#sUrl').value.trim(); s.senderName = $('#sSender').value.trim();
   const ak = $('#sAdmin').value.trim(); if (ak !== s.adminKey) { s.adminKey = ak; s.adminOk = false; updateServerUI(); }
@@ -2080,6 +2157,18 @@ $('#bList').addEventListener('click', e => {
   if (t.dataset.ch) { openBible(bibleUI.book, +t.dataset.ch, 1, false); return; }
   if (t.dataset.ref) { projectBibleQuery(); return; }
   if (t.dataset.b) { openBible(+t.dataset.b, +t.dataset.c, +t.dataset.v, true); }
+});
+new MutationObserver(() => $$('#bList [data-b], #bList [data-ch], #bList .bref').forEach(el => el.draggable = true)).observe($('#bList'), { childList: true, subtree: true });
+$('#bList').addEventListener('dragstart', e => {
+  const t = e.target.closest('[data-b], [data-ch], .bref'); if (!t) return;
+  let b, c, v = null, v2 = null;
+  if (t.dataset.b) { b = +t.dataset.b; c = +t.dataset.c; v = +t.dataset.v; }
+  else if (t.dataset.ch) { b = bibleUI.book; c = +t.dataset.ch; }
+  else { const ref = parseRef($('#bSearch').value.trim()); if (!ref) return; b = ref.book; c = ref.ch; v = ref.v || null; v2 = ref.v2 || null; }
+  if (!b || !c || !songById(bibleSongId(b, c))) return;
+  e.dataTransfer.setData('text/pn-song', bibleSongId(b, c));
+  if (v) e.dataTransfer.setData('text/pn-verse', v + (v2 ? '-' + v2 : ''));
+  e.dataTransfer.effectAllowed = 'copy';
 });
 function accentRx(w) {
   return w.replace(/[.*+?^${}()|[\]\\]/g, '').replace(/a/g, '[aáàä]').replace(/e/g, '[eéèë]').replace(/i/g, '[iíìï]')
@@ -2576,7 +2665,7 @@ async function srvPost(body) {
   const d = await r.json(); if (d.error) throw new Error(d.error);
   return d;
 }
-function songPayload(s) { return { id: s.id, title: s.title, artist: s.artist || '', text: s.text || '' }; }
+function songPayload(s) { return { id: s.id, title: s.title, artist: s.artist || '', text: upperLyrics(s.text || '') }; }
 function queueSongs(list) {
   const ids = new Set(list.map(s => s.id));
   state.outbox = (state.outbox || []).filter(x => !ids.has(x.song.id));
@@ -3453,7 +3542,7 @@ function ewFooter() {
   const f = $('#ewFoot'); f.style.display = '';
   const n = ew.marcadas.size;
   f.innerHTML = `<button id="ewBack" class="ghost">← Elegir otra carpeta</button><span class="spacer"></span>
-    ${isServer() ? `<label class="check" style="margin:0"><input type="checkbox" id="ewSend" checked> ${isAdmin() ? 'Publicarlas también para todos' : 'Enviarlas también al encargado para que las publique'}</label>` : ''}
+    ${isServer() ? `<span class="muted" style="font-size:12.5px">${isAdmin() ? 'Se publican para todos' : 'Se envían al encargado para que las revise y publique'}</span>` : ''}
     <button class="primary" id="ewAdd" ${n ? '' : 'disabled'}>Agregar ${n} ${n === 1 ? 'canción' : 'canciones'}</button>`;
 }
 async function ewAgregar() {
@@ -3466,7 +3555,7 @@ async function ewAgregar() {
     state.songs.push(s); nuevas.push(s);
   }
   save(); renderAll();
-  const enviar = isServer() && $('#ewSend') && $('#ewSend').checked;
+  const enviar = isServer();
   closeModals();
   toast(nuevas.length + (nuevas.length === 1 ? ' canción agregada' : ' canciones agregadas') + ' desde EasyWorship', 'ok');
   if (enviar) {
@@ -3567,7 +3656,7 @@ const TUTORIALES = [
   ['compartir', '🌐 Canciones de la iglesia', () => `<h2>Canciones de toda la iglesia</h2>
     <p>Todos los programas de la iglesia reciben las mismas canciones. Cuando alguien escribe una canción nueva:</p>
     <ol><li>La puede usar enseguida en su programa.</li>
-      <li>Al guardar, queda marcado <b>Enviar al encargado</b>: se manda sola (si no hay internet, espera y se manda cuando vuelve).</li>
+      <li>Al guardar, la canción se manda sola al encargado (si no hay internet, espera y se manda cuando vuelve). Así todas las iglesias tienen las mismas canciones.</li>
       <li>El encargado la revisa y la publica: les llega a todos.</li></ol>
     <p>Abajo a la izquierda ves si hay canciones esperando para enviarse y cuándo fue la última actualización.</p>
     <div class="tip">Para conectarse hace falta la dirección de la iglesia en Configuración › Canciones compartidas (en el programa instalado ya viene puesta).</div>`],
@@ -3701,9 +3790,13 @@ function delSlide(songId, i) {
 // arrastrar pantallas para cambiar el orden de la canción
 $('#slides').addEventListener('dragstart', e => {
   const el = e.target.closest('.slide'); const song = songById(live.selSong);
-  if (!el || !song || song.virtual) { return; }
+  if (!el || !song) { return; }
   e_isSlideDrag = true; el.classList.add('dragging');
-  e.dataTransfer.setData('text/pn-slide', el.dataset.i); e.dataTransfer.effectAllowed = 'move';
+  e.dataTransfer.setData('text/pn-song', song.id);
+  const sl = parseSong(song)[+el.dataset.i];
+  if (song.book && sl && sl.verse) e.dataTransfer.setData('text/pn-verse', String(sl.verse));
+  if (!song.virtual) e.dataTransfer.setData('text/pn-slide', el.dataset.i);
+  e.dataTransfer.effectAllowed = 'copyMove';
 });
 $('#slides').addEventListener('dragend', () => { e_isSlideDrag = false; $$('#slides .slide').forEach(x => x.classList.remove('dragging', 'dropbefore')); });
 $('#slides').addEventListener('dragover', e => {
@@ -3717,7 +3810,7 @@ $('#slides').addEventListener('drop', e => {
   e.preventDefault(); e.stopPropagation();
   const from = +e.dataTransfer.getData('text/pn-slide'); const el = e.target.closest('.slide');
   const to = el ? +el.dataset.i : parseSong(songById(live.selSong)).length;
-  e_isSlideDrag = false; moveSlide(live.selSong, from, to);
+  e_isSlideDrag = false; if (!songById(live.selSong)?.virtual) moveSlide(live.selSong, from, to);
 });
 
 /* ---------------- Menú de clic derecho ---------------- */
