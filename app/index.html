@@ -407,38 +407,81 @@ body.resizing iframe,body.resizing video{pointer-events:none}
 </head>
 <body>
 <div id="app">
-  <header class="top">
+  <header class="top ewbar">
     <div class="brand"><div class="mark">PN</div><div>Pueblo Nuevo Live<small>PROYECCIÓN DE ALABANZA</small></div></div>
-    <div class="sep"></div>
-    <button id="btnHome" title="Pantalla de inicio con los avisos">🏠 Inicio<span class="cnt" id="homeCnt" style="display:none"></span></button>
-    <button id="btnProj" title="Abrir la ventana del proyector"><span class="dot" id="projDot"></span><span id="projLbl">Abrir proyector</span></button>
-    <div class="sep"></div>
-    <button class="modebtn" id="btnBlack" title="Pantalla negra">Negro <kbd data-key="negro">B</kbd></button>
-    <button class="modebtn" id="btnWhite" title="Pantalla blanca">Blanco <kbd data-key="blanco">W</kbd></button>
-    <button class="modebtn" id="btnLogo" title="Mostrar el logo de la iglesia">Logo <kbd data-key="logo">L</kbd></button>
-    <button class="modebtn" id="btnLetra" title="Volver a la letra">Letra <kbd>Esc</kbd></button>
+    <button class="tb" id="btnHome" title="Pantalla de inicio con los avisos"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/></svg><span>Inicio</span><span class="cnt" id="homeCnt" style="display:none"></span></button>
+    <button class="tb" id="btnNew" title="Escribir una canción nueva"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4"/><path d="M12 11v6M9 14h6"/></svg><span>Nueva</span></button>
+    <button class="tb" id="btnProj" title="Abrir la ventana del proyector"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/></svg><span><i class="dot" id="projDot"></i><b id="projLbl">Abrir proyector</b></span></button>
+    <button class="tb" id="btnTut" title="Cómo se usa cada parte del programa"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5c3-1 6-1 8 1 2-2 5-2 8-1v14c-3-1-6-1-8 1-2-2-5-2-8-1z"/><path d="M12 6v14"/></svg><span>Tutoriales</span></button>
+    <button class="tb" id="btnUpdate" title="Buscar canciones nuevas en internet"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14-5L4 8"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14 5l2-2"/><path d="M20 20v-4h-4"/></svg><span>Actualizar</span></button>
+    <button class="tb" id="btnAdmin" style="display:none" title="Panel de administrador"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v6c0 4 3 7 7 9 4-2 7-5 7-9V6z"/></svg><span>Admin</span><span class="cnt" id="admCnt" style="display:none"></span></button>
+    <button class="tb" id="btnSettings" title="Configuración"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-2-1.2L14 3h-4l-.5 2.6a7 7 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.6A7 7 0 0 0 5 12c0 .4 0 .8.1 1.2l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 2 1.2L10 21h4l.5-2.6a7 7 0 0 0 2-1.2l2.4 1 2-3.4-2-1.6c.1-.4.1-.8.1-1.2z"/></svg><span>Configuración</span></button>
     <div class="spacer"></div>
-    <button id="btnAdmin" style="display:none" title="Panel de administrador">🛡 Administrador<span class="cnt" id="admCnt" style="display:none"></span></button>
-    <button id="btnTut" class="ghost" title="Cómo se usa cada parte del programa">📖 Tutoriales</button>
-    <button id="btnUpdate" class="ghost" title="Buscar canciones nuevas en internet">⟳ Actualizar</button>
-    <button id="btnSettings" title="Configuración">⚙ Configuración</button>
+    <button class="tb golive" id="btnGoLive" title="Pasar lo que está en Vista previa al proyector"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6v12l7-6z"/><path d="M12 6v12l8-6z"/></svg><span>Al aire</span></button>
+    <button class="tb modebtn" id="btnLogo" title="Mostrar el logo de la iglesia"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M7 8h10"/></svg><span>Logo <kbd data-key="logo">L</kbd></span></button>
+    <button class="tb modebtn" id="btnBlack" title="Pantalla negra"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="1.5" fill="currentColor"/></svg><span>Negro <kbd data-key="negro">B</kbd></span></button>
+    <button class="tb modebtn" id="btnWhite" title="Pantalla blanca"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="1.5"/></svg><span>Blanco <kbd data-key="blanco">W</kbd></span></button>
+    <button class="tb modebtn" id="btnLetra" title="Sacar negro, blanco o logo y volver a la letra"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg><span>Letra <kbd>Esc</kbd></span></button>
   </header>
 
-  <main>
-    <!-- Biblioteca -->
-    <section class="col">
-      <div class="tabs"><button class="tab on" data-tab="songs">♪ Canciones <span class="muted" id="libCount"></span></button><button class="tab" data-tab="bible">✝ Biblia</button><button class="tab" data-tab="media">▶ Media</button></div>
+  <main id="ewMain">
+    <div id="topArea">
+      <!-- Lista del culto (Schedule) -->
+      <section class="col" id="schedCol">
+        <div class="colhead"><h2>Lista del culto</h2><button class="ghost" id="btnClearSet" title="Vaciar la lista">Vaciar</button></div>
+        <div class="scroll"><div class="setlist" id="setlist"></div></div>
+      </section>
+      <div class="split" data-split="L" title="Arrastrá para agrandar o achicar"></div>
+      <!-- Vista previa -->
+      <section class="col" id="center">
+        <div class="colhead pvhead"><h2>Vista previa</h2><span class="muted hint">clic elige · doble clic proyecta</span></div>
+        <div class="songhead" id="songHead" style="display:none">
+        <div class="ttl"><h1 id="songTitle"></h1><div class="sub" id="songSub"></div></div>
+        <button id="btnSwap" style="display:none" title="Proyectar la otra versión"></button>
+        <button id="btnPrevCh" style="display:none">◀ Capítulo</button>
+        <button id="btnNextCh" style="display:none">Capítulo ▶</button>
+        <button id="btnWarn" class="warnbtn" style="display:none" title="Abrir el editor para corregir"></button>
+        <button id="btnAddSet">+ Agregar a la lista</button>
+        <button id="btnEdit">✎ Editar</button>
+      </div>
+      <div class="scroll" id="slidesWrap">
+          <div class="welcome inicio" id="welcome"></div>
+          <div class="slides" id="slides"></div>
+        </div>
+        <div class="outbox">
+          <div class="outlbl"><h2>Salida de vista previa</h2></div>
+          <div class="monitor" id="pvMonitor"></div>
+          <div class="outnav"><span id="pvPos"></span><span class="spacer"></span><button id="pvPrev" title="Pantalla anterior">‹</button><button id="pvNext" title="Pantalla siguiente">›</button><button class="primary" id="pvGo" title="Proyectar esta pantalla">Al aire ▶</button></div>
+        </div>
+      </section>
+      <div class="split" data-split="R" title="Arrastrá para agrandar o achicar"></div>
+      <!-- En vivo -->
+      <section class="col" id="rightCol">
+        <div class="colhead livehead"><h2 id="liveTitle">En vivo</h2><span class="statepill" id="statePill">Vacío</span></div>
+        <div class="scroll" id="liveWrap"><div id="liveList"></div></div>
+        <div class="outbox">
+          <div class="outlbl"><h2>Salida en vivo</h2><span class="muted hint">lo que ve la iglesia</span></div>
+          <div class="monitor" id="monitor"></div>
+          <div class="outnav"><span id="lvPos"></span><span class="spacer"></span><button id="lvPrev" title="Pantalla anterior (←)">‹</button><button id="lvNext" title="Pantalla siguiente (→)">›</button></div>
+        </div>
+      </section>
+    </div>
+    <div class="hsplit" data-split="H" title="Arrastrá para agrandar o achicar"></div>
+    <!-- Recursos -->
+    <section class="col" id="resources">
+      <div class="tabs"><button class="tab on" data-tab="songs">Canciones <span class="muted" id="libCount"></span></button><button class="tab" data-tab="bible">Escrituras</button><button class="tab" data-tab="media">Media</button></div>
       <div class="pane" id="paneSongs">
-      <div class="colhead"><h2>Biblioteca</h2><button id="btnEW" title="Traer las canciones que ya están en EasyWorship">⇪ EasyWorship</button><button id="btnNew" class="primary">+ Nueva</button></div>
+        <div class="rside"><div class="colhead"><h2>Biblioteca</h2><button id="btnEW" title="Traer las canciones que ya están en EasyWorship">⇪ EasyWorship</button></div>
       <div class="searchbox">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
         <input id="search" type="search" placeholder="Nombre, cantante o una frase…" autocomplete="off" spellcheck="false">
       </div>
       <div class="searchhint">Escribí una parte de la letra y te marca la canción y dónde va. <kbd>Enter</kbd> abre la primera.</div>
-      <div class="scroll" id="results"></div>
+      </div>
+        <div class="rmain"><div class="rhead"><span>Título</span><span>Autor</span><span>Dónde aparece lo que buscaste</span></div><div class="scroll" id="results"></div></div>
       </div>
       <div class="pane" id="paneBible" hidden>
-        <div class="bctrl">
+        <div class="rside"><div class="bctrl">
           <div class="edrow">
             <div class="field"><label>Versión</label><select id="bVer"></select></div>
             <div class="field"><label>Comparar con</label><select id="bCmp"></select></div>
@@ -450,43 +493,15 @@ body.resizing iframe,body.resizing video{pointer-events:none}
           <div class="bghost" id="bGhost"></div>
         </div>
         <div class="searchhint" id="bHint">Escribí el libro, <kbd>Espacio</kbd> capítulo, <kbd>Espacio</kbd> versículo y <kbd>Enter</kbd> lo muestra en el proyector.</div>
-        <div class="scroll" id="bList"></div>
+        </div>
+        <div class="rmain"><div class="scroll" id="bList"></div></div>
       </div>
       <div class="pane" id="paneMedia" hidden>
-        <div class="colhead"><h2>Imágenes y videos</h2><button id="btnAddMedia" class="primary">+ Subir</button></div>
+        <div class="rside"><div class="colhead"><h2>Imágenes y videos</h2><button id="btnAddMedia" class="primary">+ Subir</button></div>
         <div class="mhint">Arrastrá archivos acá o tocá <b>+ Subir</b>. Clic para verlo, doble clic para proyectarlo.</div>
-        <div class="scroll" id="mScroll"><div class="mgrid" id="mList"></div></div>
+        </div>
+        <div class="rmain"><div class="scroll" id="mScroll"><div class="mgrid" id="mList"></div></div></div>
       </div>
-    </section>
-
-    <div class="split" data-split="L" title="Arrastrá para agrandar o achicar"></div>
-    <!-- Centro: canción -->
-    <section class="col" id="center">
-      <div class="songhead" id="songHead" style="display:none">
-        <div class="ttl"><h1 id="songTitle"></h1><div class="sub" id="songSub"></div></div>
-        <button id="btnSwap" style="display:none" title="Proyectar la otra versión"></button>
-        <button id="btnPrevCh" style="display:none">◀ Capítulo</button>
-        <button id="btnNextCh" style="display:none">Capítulo ▶</button>
-        <button id="btnWarn" class="warnbtn" style="display:none" title="Abrir el editor para corregir"></button>
-        <button id="btnAddSet">+ Agregar a la lista</button>
-        <button id="btnEdit">✎ Editar</button>
-      </div>
-      <div class="scroll" id="slidesWrap">
-        <div class="welcome inicio" id="welcome"></div>
-        <div class="slides" id="slides"></div>
-      </div>
-    </section>
-
-    <div class="split" data-split="R" title="Arrastrá para agrandar o achicar"></div>
-    <!-- Derecha: proyector + lista -->
-    <section class="col" id="rightCol">
-      <div class="monlabel"><h2>En el proyector</h2><span class="statepill" id="statePill">Vacío</span></div>
-      <div class="monitor" id="monitor"></div>
-      <div class="colhead livehead"><h2 id="liveTitle">En vivo</h2><span class="muted" style="font-size:11px">doble clic para proyectar</span></div>
-      <div class="scroll" id="liveWrap"><div id="liveList"></div></div>
-      <div class="hsplit" data-split="H" title="Arrastrá para agrandar o achicar"></div>
-      <div class="colhead" style="padding-top:8px"><h2>Lista del culto</h2><button class="ghost" id="btnClearSet" title="Vaciar la lista">Vaciar</button></div>
-      <div class="scroll"><div class="setlist" id="setlist"></div></div>
     </section>
   </main>
 
@@ -593,6 +608,15 @@ body.resizing iframe,body.resizing video{pointer-events:none}
         </div>
         <div>
           <div class="card">
+            <h4>Proyector y apariencia</h4>
+            <div class="field"><label>Monitor donde se proyecta</label>
+              <div class="inline"><select id="sMonitor" style="flex:1;min-width:200px"></select><button id="sMonId" title="Muestra un número grande en cada pantalla">Identificar pantallas</button></div>
+              <div class="muted" style="font-size:12px" id="sMonHint">Si el proyector se pasa solo al monitor 1, elegí acá el correcto: el programa lo recuerda y la ventana se mueve al instante.</div>
+            </div>
+            <div class="field" style="margin-bottom:0"><label>Apariencia del programa</label>
+              <select id="sTema"><option value="claro">Clara</option><option value="oscuro">Oscura (como EasyWorship)</option></select></div>
+          </div>
+          <div class="card">
             <h4>Atajos de teclado</h4>
             <div class="muted" style="font-size:12px;margin-bottom:10px">Hacé clic en la casilla y apretá la tecla (o combinación, como Ctrl+E). ✕ la quita. Las flechas, Espacio y los números del 1 al 9 siempre funcionan.</div>
             <div id="keyRows"></div>
@@ -678,7 +702,123 @@ body.resizing iframe,body.resizing video{pointer-events:none}
 <input type="file" id="fileMedia" accept="image/*,video/*" multiple hidden>
 <div id="spPop"></div>
 <div class="toastwrap" id="toasts"></div>
-<link rel="stylesheet" href="estilo.css"><script src="biblia-rv1960.js"></script>
+<link rel="stylesheet" href="estilo.css" id="estiloClaro"><style id="ewLayout">
+/* ===== Estructura tipo EasyWorship: Lista | Vista previa | En vivo arriba, Recursos abajo ===== */
+#app{grid-template-rows:64px 1fr 28px !important}
+.ewbar{gap:4px !important;padding:0 12px !important}
+.ewbar .brand{margin-right:10px}
+.tb{display:inline-flex !important;flex-direction:column;align-items:center;justify-content:center;gap:3px;height:54px !important;min-width:64px;padding:4px 9px !important;font-size:11.5px !important;font-weight:500;border-radius:12px !important;position:relative;background:transparent;border-color:transparent;box-shadow:none}
+.tb:hover{background:var(--panel3) !important;border-color:var(--line) !important}
+.tb .ic{width:22px;height:22px;flex:none}
+.tb > span{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;line-height:1}
+.tb kbd{font-size:9.5px;padding:1px 4px}
+.tb b{font-weight:500}
+.tb .dot{display:inline-block;width:8px;height:8px}
+.tb .cnt{position:absolute;top:3px;right:6px;margin:0 !important}
+.tb.golive{color:var(--green)}
+.tb.modebtn.on{background:var(--text) !important;color:var(--panel) !important;border-color:var(--text) !important}
+#btnBlack.tb.on{background:#000 !important;color:#fff !important;box-shadow:0 0 0 2px var(--live) inset}
+#btnLogo.tb.on{background:#dff2b0 !important;color:#3d5a0c !important;border-color:#c9e68a !important}
+#btnAdmin.tb{background:transparent !important;color:inherit !important}
+
+#ewMain{display:grid !important;grid-template-columns:1fr !important;grid-template-rows:minmax(220px,1fr) 6px var(--resH,300px);min-height:0;padding:0 12px 2px !important;gap:0}
+#topArea{display:grid;grid-template-columns:var(--colL,250px) 6px minmax(300px,1fr) 6px var(--colR,minmax(300px,1fr));min-height:0}
+#topArea > .col,#resources{display:flex;flex-direction:column;min-height:0;overflow:hidden;background:var(--panel);border:1px solid var(--line);border-radius:var(--radio,8px);box-shadow:var(--sombra,none);margin:0 !important}
+#ewMain > .hsplit{margin:0 40%;height:6px;background:transparent;cursor:row-resize;position:relative;border-radius:3px}
+#ewMain > .hsplit::before{content:"";position:absolute;left:0;right:0;top:2px;height:2px;border-radius:2px;background:var(--line2)}
+#ewMain > .hsplit:hover::before,#ewMain > .hsplit.drag::before{background:var(--menta2,var(--blue));height:3px}
+#topArea .colhead{padding:10px 14px 8px}
+#topArea .colhead h2{font-size:14px}
+.colhead .hint{font-size:11px;white-space:nowrap}
+.pvhead{padding-bottom:4px !important}
+#songHead{padding:6px 14px 8px;gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+#songHead h1{font-size:16px}
+#songHead .sub{font-size:12px}
+#songHead button{padding:5px 10px;font-size:12.5px}
+#slidesWrap{flex:1}
+#liveWrap{flex:1 !important;height:auto !important;border-top:0 !important;min-height:0}
+/* salidas (monitores) */
+.outbox{flex:none;border-top:1px solid var(--line);padding:6px 12px 8px;display:flex;flex-direction:column;align-items:center;gap:6px}
+.outlbl{align-self:stretch;display:flex;align-items:baseline;gap:8px}
+.outlbl h2{margin:0;font-size:12.5px;font-weight:600;color:var(--muted);letter-spacing:.2px;flex:1}
+.outbox .monitor{width:min(100%,calc(var(--outH,24vh) * 16 / 9));margin:0 !important;flex:none}
+.outnav{align-self:stretch;display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted)}
+.outnav .spacer{flex:1}
+.outnav button{padding:3px 11px;font-size:14px;line-height:1.2}
+.outnav button.primary{font-size:12.5px;padding:4px 12px}
+/* miniaturas de pantallas (vista previa y en vivo), como pantallitas */
+#slides.slides,#liveList{display:grid;grid-template-columns:repeat(auto-fill,minmax(var(--thumbW,165px),1fr));gap:12px 10px;padding:10px 12px 16px;align-content:start}
+#slides.slides.bible{--thumbW:230px}
+#slides .slide,#liveList .lslide{position:relative;padding:0 !important;margin:0;min-height:0 !important;background:transparent !important;border:2px solid transparent !important;border-radius:10px !important;overflow:hidden;box-shadow:none !important;cursor:pointer;user-select:none;transform:none}
+#slides .slide:hover,#liveList .lslide:hover{border-color:var(--line2) !important}
+.scr{aspect-ratio:16/9;position:relative;display:flex;align-items:center;justify-content:center;padding:6% 7%;overflow:hidden;border-radius:7px 7px 0 0;
+  background:var(--sbgc,#000) var(--sbg,none) center/cover no-repeat}
+.scr::before{content:"";position:absolute;inset:0;background:rgba(0,0,0,var(--sdim,0))}
+.scr .txt,.scr .tx{position:relative;color:#fff !important;font-size:10.5px !important;line-height:1.28 !important;text-align:center;font-weight:600;white-space:pre-line;text-shadow:0 1px 2px rgba(0,0,0,.9);
+  display:-webkit-box;-webkit-line-clamp:7;-webkit-box-orient:vertical;overflow:hidden;margin:0;max-width:100%}
+.bible .scr .txt{font-size:9.5px !important;-webkit-line-clamp:8}
+.scr .txt2{display:none}
+.scr .sp{font-size:inherit}
+#slides.upper .scr .txt,#liveList.upper .lslide:not(.k-biblia) .tx{text-transform:uppercase}
+.lab{display:flex;align-items:center;gap:6px;padding:3px 8px;font-size:11px;font-weight:600;background:var(--panel3);color:var(--muted);border-radius:0 0 7px 7px;min-width:0}
+.lab .num{font-variant-numeric:tabular-nums;opacity:.75;position:static !important}
+.lab .chip{position:static !important;background:transparent !important;padding:0 !important;color:inherit !important;font-size:10.5px !important;letter-spacing:.4px;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.k-coro .lab{background:#dff2b0;color:#3d5a0c}
+.k-estrofa .lab{background:#cdeee8;color:#145e55}
+.k-puente .lab{background:#f7c4c7;color:#8f2a31}
+.k-pre .lab{background:#e4dcfb;color:#4f3aa1}
+.k-biblia .lab{background:#e3efd0;color:#3d5a0c}
+#slides .slide.cued,#liveList .lslide.cued{border-color:#4c8dff !important;box-shadow:0 0 0 1px #4c8dff !important;outline:0}
+#slides .slide.live,#liveList .lslide.on{border-color:var(--live) !important;box-shadow:0 0 0 1px var(--live) !important}
+#slides .slide.live::after{content:"EN VIVO";position:absolute;top:5px;right:5px;bottom:auto;font-size:9px;font-weight:800;letter-spacing:.8px;color:#fff;background:var(--live);padding:2px 6px;border-radius:999px}
+#liveList .lslide.on .lab{background:var(--live);color:#fff}
+#slides .slide.inrange .scr{box-shadow:inset 0 0 0 2px #7ddc90}
+#slides .slide.dropbefore{box-shadow:-4px 0 0 0 #4c8dff !important}
+#slides .mediaview{grid-column:1/-1;border:0 !important}
+#slides .mediaview .big{max-height:34vh}
+#slides .mctl{grid-column:1/-1}
+#liveList .empty{grid-column:1/-1}
+/* lista del culto con miniatura */
+#schedCol .setlist{padding:2px 10px 16px}
+#schedCol .item{padding:6px 8px;gap:8px}
+.sth{width:74px;aspect-ratio:16/9;flex:none;border-radius:6px;background:var(--sbgc,#000) center/cover no-repeat;display:flex;align-items:center;justify-content:center;padding:3px;overflow:hidden;
+  color:#fff;font-size:6.5px;line-height:1.2;font-weight:700;text-align:center;text-transform:uppercase;text-shadow:0 1px 1px #000}
+#schedCol .item .n{width:20px;height:20px;font-size:10.5px}
+#schedCol .item .grip{display:none}
+/* recursos (abajo) */
+#resources .tabs{flex:none;margin:8px 10px 4px;align-self:flex-start;width:auto}
+#resources .tab{flex:none;padding:7px 18px}
+#resources .pane{flex-direction:row;min-height:0;flex:1}
+.rside{width:var(--rsideW,300px);flex:none;display:flex;flex-direction:column;min-height:0;overflow:auto;border-right:1px solid var(--line);padding-bottom:8px}
+.rmain{flex:1;min-width:0;display:flex;flex-direction:column;min-height:0}
+.rside .colhead{padding:8px 14px 8px;flex-wrap:wrap}
+.rside .colhead h2{font-size:14px}
+.rhead{display:grid;grid-template-columns:minmax(180px,1.2fr) minmax(120px,.8fr) 2fr 36px;gap:12px;padding:7px 24px 7px 24px;font-size:11.5px;font-weight:600;color:var(--muted);border-bottom:1px solid var(--line)}
+#results .result{margin:0 8px;padding:5px 12px;border-radius:8px;align-items:center}
+#results .result .info{display:grid;grid-template-columns:minmax(180px,1.2fr) minmax(120px,.8fr) 2fr;gap:12px;align-items:center}
+#results .result .a,#results .result .t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px}
+#results .result .snip{margin:0;padding:3px 8px;font-size:11.5px;max-height:38px;overflow:hidden}
+#results .result .snip .lbl{display:inline;margin-right:6px}
+#results .result:nth-child(even){background:var(--panel2)}
+#results .result.sel{background:#dbe8ff;box-shadow:inset 3px 0 0 #4c8dff}
+#results .result .add{opacity:.6}
+#bList .bgrid{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}
+#bList .cgrid{grid-template-columns:repeat(auto-fill,minmax(46px,1fr))}
+#bList .slides{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+#mList.mgrid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+body.oscuro #results .result.sel{background:#1c2636}
+
+.ewbar .tb{background:transparent !important;border-color:transparent !important;color:var(--text) !important;box-shadow:none !important}
+.ewbar .tb:hover{background:var(--panel3) !important}
+.ewbar .tb.golive{color:var(--green) !important}
+#topArea{grid-template-columns:var(--colL,270px) 6px minmax(300px,1fr) 6px var(--colR,minmax(300px,1fr))}
+#schedCol .item .n{display:none}
+#schedCol .item .x{opacity:0}
+#schedCol .item:hover .x{opacity:.6}
+#schedCol .item .t{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;font-size:13px;line-height:1.25}
+#schedCol .item .a{font-size:11px}
+.outbox .monitor{width:min(100%,calc(var(--outH,19vh) * 16 / 9))}
+</style><script src="biblia-rv1960.js"></script>
 <script src="iglesia.js"></script>
 
 <script>
@@ -939,6 +1079,38 @@ function renderStage(st, view, animate) {
 }
 
 const preview = createStage(document, $('#monitor'));
+const pvStage = createStage(document, $('#pvMonitor'));
+// variables de fondo para las miniaturas (fondo de la canción o el fondo general)
+function thumbVars(el, song) {
+  const s = state.settings, m = song && !song.virtual && song.bg && mediaMeta(song.bg);
+  const img = m ? m.thumb : s.bgImage;
+  el.style.setProperty('--sbgc', s.bg || '#000');
+  el.style.setProperty('--sbg', img ? 'url("' + img + '")' : 'none');
+  el.style.setProperty('--sdim', img ? '.35' : '0');
+}
+// Lo que se ve en "Salida de vista previa": la pantalla elegida, sin tocar el proyector
+function previewView() {
+  const s = state.settings;
+  const song = live.selSong && songById(live.selSong);
+  const sl = song && parseSong(song)[live.cued];
+  let text = '', ref = '', img = s.bgImage, bible = false, mode = sl ? 'letra' : 'vacio';
+  if (sl) {
+    if (sl.kind === 'media') img = (mediaMeta(sl.mediaId) || {}).thumb || '';
+    else {
+      text = sl.text; ref = sl.ref || ''; bible = sl.kind === 'biblia';
+      const m = !song.virtual && song.bg && mediaMeta(song.bg); if (m && m.thumb) img = m.thumb;
+    }
+  }
+  if (s.upper && !bible) text = text.toLocaleUpperCase('es');
+  return { mode, text, ref, s: Object.assign({}, s, { bgImage: img }), media: null, bgMedia: null };
+}
+function refreshPreview() {
+  try { renderStage(pvStage, previewView(), false); } catch (e) { console.warn(e); }
+  const song = live.selSong && songById(live.selSong), n = song ? parseSong(song).length : 0;
+  $('#pvPos').textContent = n ? 'Pantalla ' + (live.cued + 1) + ' de ' + n : '';
+  const ls = live.song && songById(live.song), ln = ls ? parseSong(ls).length : 0;
+  $('#lvPos').textContent = ln && live.slide >= 0 ? 'Pantalla ' + (live.slide + 1) + ' de ' + ln : '';
+}
 let proj = null; // { win, stage }
 
 function refreshOutput(animate = true) {
@@ -949,12 +1121,13 @@ function refreshOutput(animate = true) {
   const names = { letra: 'En vivo', media: 'En vivo', negro: 'Negro', blanco: 'Blanco', logo: 'Logo', vacio: 'Vacío' };
   pill.textContent = live.pause && !live.overlay ? 'Entre canciones' : names[v.mode];
   pill.className = 'statepill ' + (v.mode === 'media' ? 'letra' : v.mode);
-  syncVideoAudio(); updateMediaCtl(); markMediaList(); renderLive();
+  syncVideoAudio(); updateMediaCtl(); markMediaList(); renderLive(); refreshPreview();
   $('#btnBlack').classList.toggle('on', live.overlay === 'negro');
   $('#btnWhite').classList.toggle('on', live.overlay === 'blanco');
   $('#btnLogo').classList.toggle('on', live.overlay === 'logo');
 }
 new ResizeObserver(() => { preview.sig = ''; refreshOutput(false); }).observe($('#monitor'));
+new ResizeObserver(() => { pvStage.sig = ''; refreshPreview(); }).observe($('#pvMonitor'));
 
 /* ---------------- Ventana del proyector ---------------- */
 async function openProjector() {
@@ -964,7 +1137,7 @@ async function openProjector() {
   if (!IS_ELECTRON && 'getScreenDetails' in window) {
     try {
       const sd = await window.getScreenDetails();
-      const ext = sd.screens.find(sc => sc !== sd.currentScreen) || sd.screens.find(sc => !sc.isPrimary);
+      const ext = (state.settings.monitor != null && sd.screens[state.settings.monitor]) || sd.screens.find(sc => sc !== sd.currentScreen) || sd.screens.find(sc => !sc.isPrimary);
       if (ext) { features = `popup=yes,left=${ext.availLeft},top=${ext.availTop},width=${ext.availWidth},height=${ext.availHeight}`; placed = true; }
     } catch (e) { /* sin permiso: se abre como ventana común */ }
   }
@@ -1000,7 +1173,7 @@ async function openProjector() {
 function updateProjBtn() {
   const on = !!(proj && !proj.win.closed);
   $('#projDot').classList.toggle('on', on);
-  $('#projLbl').textContent = on ? 'Proyector abierto' : 'Abrir proyector';
+  $('#projLbl').textContent = on ? 'Proyector' : 'Abrir proyector';
 }
 setInterval(updateProjBtn, 1500);
 
@@ -1010,7 +1183,7 @@ function selectSong(id, opts = {}) {
   live.selItem = opts.item ?? null;
   live.cued = opts.cued ?? (live.song === id ? Math.max(0, live.slide) : 0);
   renderCenter(opts.scrollTo ?? live.cued);
-  markResults(); markSetlist();
+  markResults(); markSetlist(); refreshPreview();
 }
 function markResults() {
   $$('#results .result').forEach(el => el.classList.toggle('sel', el.dataset.id === live.selSong));
@@ -1024,14 +1197,17 @@ function markSetlist() {
     el.querySelector('.n').textContent = i + 1;
   });
 }
-function goLive(songId, slide, item) {
+function goLive(songId, slide, item, keepPreview) {
   const song = songById(songId); if (!song) return;
   const n = parseSong(song).length; if (!n) return;
   live.song = songId; live.item = item ?? null; live.slide = Math.max(0, Math.min(slide, n - 1));
   live.overlay = null; live.pause = null;
-  if (live.selSong !== songId) { live.selSong = songId; live.selItem = item ?? null; renderCenter(live.slide); }
-  else live.selItem = item ?? live.selItem;
-  live.cued = live.slide;
+  if (keepPreview && live.selSong && live.selSong !== songId) { /* en vivo cambia, la vista previa se queda como está */ }
+  else {
+    if (live.selSong !== songId) { live.selSong = songId; live.selItem = item ?? null; renderCenter(live.slide); }
+    else live.selItem = item ?? live.selItem;
+    live.cued = live.slide;
+  }
   markSlides(true); markSetlist(); refreshOutput();
 }
 function startItem(idx) {
@@ -1170,8 +1346,8 @@ function renderResults() {
     <div class="result${r.song.id === live.selSong ? ' sel' : ''}" draggable="true" data-i="${i}" data-id="${r.song.id}">
       <div class="info">
         <div class="t">${esc(r.song.title)}${(n => n ? `<span class="warn" title="Palabras para revisar">${n}</span>` : '')(songIssues(r.song).length)}</div>
-        ${r.song.artist ? `<div class="a">${esc(r.song.artist)}</div>` : ''}
-        ${r.slide != null ? `<div class="snip">${snippetFor(r.song, r.slide, r.phrase)}</div>` : ''}
+        <div class="a">${esc(r.song.artist || '')}</div>
+        <div>${r.slide != null ? `<div class="snip">${snippetFor(r.song, r.slide, r.phrase)}</div>` : ''}</div>
       </div>
       <button class="add" title="Agregar a la lista del culto" data-add="${r.song.id}">+</button>
     </div>`).join('');
@@ -1228,9 +1404,10 @@ function renderCenter(scrollTo) {
   if (m2) $('#btnSwap').textContent = '⇄ Proyectar ' + m2.abbr;
   wrap.classList.toggle('bible', vb);
   wrap.classList.toggle('upper', !!state.settings.upper && !vb);
+  thumbVars(wrap, song);
   if (isMed) {
     const m = song.media;
-    wrap.innerHTML = `<div class="slide mediaview" data-i="0"><div class="big" style="background-image:url('${m.thumb || ''}')"><span>${m.type === 'video' ? '▶ Clic para proyectar el video' : 'Clic para proyectar la imagen'}</span></div></div>
+    wrap.innerHTML = `<div class="slide mediaview" data-i="0"><div class="big" style="background-image:url('${m.thumb || ''}')"><span>${m.type === 'video' ? '▶ Doble clic para proyectar el video' : 'Doble clic para proyectar la imagen'}</span></div></div>
       ${m.type === 'video' ? `<div class="mctl" id="mCtl">
         <button id="mPlay">⏯ Pausa</button><button id="mRestart">⟲ Desde el inicio</button>
         <span class="time" id="mTime">0:00 / ${fmtTime(m.dur || 0)}</span>
@@ -1242,10 +1419,9 @@ function renderCenter(scrollTo) {
     return;
   }
   wrap.innerHTML = slides.length ? slides.map((sl, i) => `
-    <div class="slide k-${sl.kind}" data-i="${i}"${song.virtual ? '' : ' draggable="true"'}>
-      <span class="chip">${esc(slideLabel(sl))}</span><span class="num">${vb ? '' : i + 1}</span>
-      <div class="txt">${song.virtual ? esc(sl.text) : markText(sl.text)}</div>
-      ${sl.text2 ? `<div class="txt2"><b>${esc(sl.abbr2 || '')}</b>${esc(sl.text2)}</div>` : ''}
+    <div class="slide k-${sl.kind}" data-i="${i}"${song.virtual ? '' : ' draggable="true"'} title="Clic: ver en Vista previa · Doble clic: proyectar">
+      <div class="scr"${sl.kind === 'media' ? ` style="background-image:url('${(mediaMeta(sl.mediaId) || {}).thumb || ''}')"` : ''}><div class="txt">${sl.kind === 'media' ? '' : song.virtual ? esc(sl.text) : markText(sl.text)}</div></div>
+      <div class="lab">${vb ? '' : `<span class="num">${i + 1}</span>`}<span class="chip">${esc(slideLabel(sl))}</span></div>
     </div>`).join('') : '<div class="empty">Esta canción no tiene letra todavía. Tocá <b>Editar</b>.</div>';
   markSlides(false);
   if (scrollTo != null) { const el = wrap.children[scrollTo]; if (el) el.scrollIntoView({ block: 'nearest' }); }
@@ -1253,8 +1429,9 @@ function renderCenter(scrollTo) {
 function markSlides(scroll) {
   const wrap = $('#slides');
   [...wrap.children].forEach((el, i) => {
-    el.classList.toggle('live', live.selSong === live.song && i === live.slide && !live.pause);
-    el.classList.toggle('cued', live.selSong !== live.song && i === live.cued);
+    const isLive = live.selSong === live.song && i === live.slide && !live.pause;
+    el.classList.toggle('live', isLive);
+    el.classList.toggle('cued', !isLive && i === live.cued);
     const r = live.range, sl = r && r.id === live.selSong && parseSong(songById(live.selSong))[i];
     el.classList.toggle('inrange', !!(sl && sl.verse >= r.from && sl.verse <= r.to));
   });
@@ -1262,11 +1439,30 @@ function markSlides(scroll) {
     const i = live.selSong === live.song ? live.slide : live.cued;
     const el = wrap.children[i]; if (el) el.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
   }
+  refreshPreview();
 }
 $('#slides').addEventListener('click', e => {
-  const el = e.target.closest('.slide'); if (!el) return;
+  const el = e.target.closest('.slide'); if (!el || !live.selSong) return;
+  live.cued = +el.dataset.i; markSlides(false);
+});
+$('#slides').addEventListener('dblclick', e => {
+  const el = e.target.closest('.slide'); if (!el || !live.selSong) return;
   goLive(live.selSong, +el.dataset.i, live.selItem);
 });
+function goLivePreview() {
+  if (!live.selSong) { toast('Primero elegí algo en Vista previa'); return; }
+  goLive(live.selSong, live.cued, live.selItem);
+}
+function cueMove(d) {
+  const song = live.selSong && songById(live.selSong); if (!song) return;
+  const n = parseSong(song).length; live.cued = Math.max(0, Math.min(n - 1, live.cued + d)); markSlides(true);
+}
+$('#pvPrev').onclick = () => cueMove(-1);
+$('#pvNext').onclick = () => cueMove(1);
+$('#pvGo').onclick = goLivePreview;
+$('#btnGoLive').onclick = goLivePreview;
+$('#lvPrev').onclick = () => prev();
+$('#lvNext').onclick = () => next();
 $('#btnEdit').onclick = () => openEditor(live.selSong);
 $('#btnWarn').onclick = () => openEditor(live.selSong);
 $('#btnAddSet').onclick = () => live.selSong && addToSetlist(live.selSong);
@@ -1288,6 +1484,14 @@ function rememberUids() {
   live._liveUid = live.item != null ? state.setlist[live.item]?.uid : null;
   live._selUid = live.selItem != null ? state.setlist[live.selItem]?.uid : null;
 }
+function setThumb(s) {
+  if (!s) return '<div class="sth"></div>';
+  const st = state.settings;
+  const m = s.media ? s.media : (!s.virtual && s.bg && mediaMeta(s.bg));
+  const img = (m && m.thumb) || st.bgImage;
+  const first = s.media ? '' : esc((parseSong(s)[0]?.text || '').split('\n').slice(0, 2).join(' '));
+  return `<div class="sth" style="--sbgc:${esc(st.bg || '#000')};${img ? `background-image:linear-gradient(rgba(0,0,0,.3),rgba(0,0,0,.3)),url('${img}')` : ''}">${first}</div>`;
+}
 function renderSetlist() {
   rememberUids();
   const box = $('#setlist');
@@ -1296,7 +1500,7 @@ function renderSetlist() {
     const s = songById(it.songId);
     const link = i > 0 ? `<div class="link"><button class="${it.linked ? 'on' : ''}" data-link="${i}" title="Si está enganchada, al terminar la anterior pasa directo a esta sin cortar">${it.linked ? '⛓ Enganchada' : '⛓ Enganchar'}</button></div>` : '';
     return link + `<div class="item${live.item === i ? ' live' : ''}${live.selItem === i && live.item !== i ? ' sel' : ''}" draggable="true" data-i="${i}">
-      <span class="grip">⋮⋮</span><span class="n">${i + 1}</span>
+      <span class="grip">⋮⋮</span><span class="n">${i + 1}</span>${setThumb(s)}
       <div class="info"><div class="t">${s ? esc(s.title) : '<i class="muted">Canción borrada</i>'}</div>${s && s.artist ? `<div class="a">${esc(s.artist)}</div>` : ''}</div>
       <button class="ghost x" data-del="${i}" title="Quitar de la lista">✕</button></div>`;
   }).join('');
@@ -1562,7 +1766,45 @@ $('#sLogoClear').onclick = () => { state.settings.logo = null; save(); loadSetti
 $('#sBgImgBtn').onclick = () => $('#fileBg').click();
 $('#fileBg').onchange = e => { const f = e.target.files[0]; if (f) readImage(f, 1920, d => { state.settings.bgImage = d; save(); loadSettingsUI(); refreshOutput(false); }); e.target.value = ''; };
 $('#sBgImgClear').onclick = () => { state.settings.bgImage = null; save(); loadSettingsUI(); refreshOutput(false); };
-$('#btnSettings').onclick = () => { loadSettingsUI(); renderBibleManager(); openModal('#mSettings'); };
+$('#btnSettings').onclick = () => { loadSettingsUI(); renderBibleManager(); renderMonitores(); openModal('#mSettings'); };
+
+/* ---------------- Apariencia (clara u oscura) ---------------- */
+function aplicarTema() {
+  const osc = state.settings.tema === 'oscuro';
+  const ln = document.getElementById('estiloClaro'); if (ln) ln.disabled = osc;
+  document.body.classList.toggle('oscuro', osc);
+}
+$('#sTema').onchange = () => { state.settings.tema = $('#sTema').value; save(); aplicarTema(); };
+aplicarTema();
+
+/* ---------------- Monitor del proyector ---------------- */
+async function renderMonitores() {
+  $('#sTema').value = state.settings.tema === 'oscuro' ? 'oscuro' : 'claro';
+  const sel = $('#sMonitor'), sis = window.pnSistema;
+  if (sis && sis.pantallas) {
+    const r = await sis.pantallas();
+    sel.innerHTML = '<option value="">Automático (el primero que no sea el principal)</option>' + r.lista.map(p =>
+      `<option value="${p.id}">Monitor ${p.n}${p.principal ? ' · principal (donde está el programa)' : ''} · ${p.ancho}×${p.alto}${p.nombre ? ' · ' + esc(p.nombre) : ''}</option>`).join('');
+    sel.value = r.elegida != null && r.lista.some(p => p.id === r.elegida) ? String(r.elegida) : '';
+    $('#sMonId').style.display = '';
+    if (r.lista.length < 2) $('#sMonHint').textContent = 'Ahora hay una sola pantalla conectada. Conectá el proyector y volvé a abrir Configuración.';
+    return;
+  }
+  // versión de navegador: se usa la lista de pantallas de Chrome/Edge si da permiso
+  let lista = [];
+  try { if ('getScreenDetails' in window) lista = (await window.getScreenDetails()).screens; } catch (e) { /* sin permiso */ }
+  sel.innerHTML = '<option value="">Automático (el primero que no sea el principal)</option>' + lista.map((sc, i) =>
+    `<option value="${i}">Monitor ${i + 1}${sc.isPrimary ? ' · principal' : ''} · ${sc.width}×${sc.height}${sc.label ? ' · ' + esc(sc.label) : ''}</option>`).join('');
+  sel.value = state.settings.monitor != null && lista[state.settings.monitor] ? String(state.settings.monitor) : '';
+  $('#sMonId').style.display = 'none';
+  if (!lista.length) $('#sMonHint').textContent = 'En el navegador hay que permitir “administrar ventanas” para elegir el monitor. En el programa instalado funciona siempre.';
+}
+$('#sMonitor').onchange = async () => {
+  const v = $('#sMonitor').value;
+  if (window.pnSistema && window.pnSistema.elegirPantalla) { await window.pnSistema.elegirPantalla(v === '' ? null : Number(v)); toast('Listo: el proyector va a ese monitor', 'ok'); }
+  else { state.settings.monitor = v === '' ? null : Number(v); save(); toast('Listo: la próxima vez que abras el proyector va a ese monitor', 'ok'); }
+};
+$('#sMonId').onclick = () => window.pnSistema && window.pnSistema.identificar && window.pnSistema.identificar();
 
 /* ---------------- Mezclar canciones (actualizaciones e importación) ---------------- */
 function mergeSongs(incoming) {
@@ -3258,11 +3500,13 @@ $('#mEW').addEventListener('input', e => { if (e.target.id === 'ewQ') { ew.q = e
 const K = a => '<kbd>' + esc(keyName(state.settings.keys[a])) + '</kbd>';
 const TUTORIALES = [
   ['inicio', '👋 Primeros pasos', () => `<h2>Primeros pasos</h2>
-    <p>El programa tiene tres columnas: a la <b>izquierda</b> están las canciones, la Biblia y las imágenes y videos; en el <b>centro</b> ves la canción que elegiste, pantalla por pantalla; a la <b>derecha</b> está lo que se ve en el proyector, la letra que está pasando y la lista del culto.</p>
+    <p>El programa está armado como EasyWorship. Arriba hay tres columnas: a la <b>izquierda</b> la <b>Lista del culto</b>; en el <b>medio</b> la <b>Vista previa</b> (lo que vas a pasar, sin que lo vea la iglesia); a la <b>derecha</b> <b>En vivo</b> (lo que está en el proyector). Abajo están los <b>Recursos</b>: Canciones, Escrituras (la Biblia) y Media (imágenes y videos).</p>
+    <p>En Vista previa, <b>un clic</b> elige una pantalla y <b>doble clic</b> la proyecta (o tocá <b>Al aire</b>). En En vivo, <b>un clic</b> ya la proyecta.</p>
     <h3>Para empezar un culto</h3>
     <ol><li>Conectá el proyector a la computadora.</li>
       <li>Tocá <b>Abrir proyector</b> (arriba). En el programa instalado se abre solo a pantalla completa en el proyector. En el navegador, arrastrá la ventana al proyector y hacé clic en el cartel de pantalla completa (o apretá F11).</li>
-      <li>Buscá una canción a la izquierda y hacé clic en una pantalla del centro: ya se ve en el proyector.</li></ol>
+      <li>Si el proyector aparece en el monitor equivocado (a veces se pasa solo al 1), andá a <b>⚙ Configuración › Proyector y apariencia</b> y elegí el monitor. <b>Identificar pantallas</b> muestra un número grande en cada una para saber cuál es cuál.</li>
+      <li>Buscá una canción abajo, en Recursos: aparece en Vista previa. Hacé doble clic en una pantalla o tocá <b>Al aire</b>: ya se ve en el proyector.</li></ol>
     <div class="tip">Podés agrandar o achicar cualquier panel arrastrando las rayitas que los separan. Doble clic en una raya los vuelve al tamaño original.</div>
     <h3>Los botones de arriba</h3>
     <ul><li><b>🏠 Inicio</b>: avisos del encargado y novedades.</li>
@@ -3271,9 +3515,9 @@ const TUTORIALES = [
       <li><b>⚙ Configuración</b>: cómo se ve la letra, logo, atajos de teclado, Biblias y más.</li></ul>`],
   ['proyectar', '▶ Proyectar canciones', () => `<h2>Proyectar canciones</h2>
     <ol><li>En la pestaña <b>♪ Canciones</b> escribí el nombre, el cantante <b>o una frase de la letra</b>. Te marca la canción y en qué parte está.</li>
-      <li>Hacé clic en la canción: aparece en el centro con todas sus pantallas.</li>
+      <li>Hacé clic en la canción: aparece en Vista previa con todas sus pantallas.</li>
       <li>Hacé clic en una pantalla para proyectarla. Después pasá con ${K('siguiente') !== '<kbd>—</kbd>' ? K('siguiente') + ', ' : ''}<kbd>→</kbd> o <kbd>Espacio</kbd> (también con el control remoto) y volvé con <kbd>←</kbd>.</li></ol>
-    <h3>La columna del proyector</h3>
+    <h3>La columna En vivo</h3>
     <p>Arriba ves exactamente lo que se ve en el proyector. Debajo, en <b>En vivo</b>, está toda la letra que está pasando: <b>doble clic</b> en cualquier pantalla y se proyecta. Funciona igual con versículos, imágenes y videos.</p>
     <h3>Atajos útiles</h3>
     <ul><li>${K('coro')} va al coro · <kbd>1</kbd>…<kbd>9</kbd> van a esa pantalla · ${K('primera')} y ${K('ultima')} a la primera y la última.</li>
@@ -3281,12 +3525,12 @@ const TUTORIALES = [
     <div class="tip">Las canciones se proyectan en MAYÚSCULAS. Se cambia en Configuración.</div>`],
   ['lista', '📋 Lista del culto', () => `<h2>Lista del culto</h2>
     <p>Armá antes del culto el orden de las canciones, versículos, imágenes y videos.</p>
-    <ol><li>Arrastrá una canción desde la izquierda hasta <b>Lista del culto</b>, o tocá el <b>+</b> que aparece al pasar el mouse.</li>
+    <ol><li>Arrastrá una canción desde Recursos hasta <b>Lista del culto</b>, o tocá el <b>+</b> que aparece al pasar el mouse.</li>
       <li>Para cambiar el orden, arrastrá los elementos dentro de la lista.</li>
-      <li>Clic en un elemento lo muestra en el centro; doble clic lo proyecta.</li></ol>
+      <li>Clic en un elemento lo muestra en Vista previa; doble clic lo proyecta.</li></ol>
     <h3>Enganchar canciones</h3>
     <p>Entre dos canciones aparece el botón <b>⛓ Enganchar</b>. Si están enganchadas, al terminar una pasa directo a la siguiente sin cortar. Si no, al terminar se muestra el logo (o lo que elijas en Configuración) y la siguiente queda lista.</p>
-    <div class="tip">Podés arrastrar cualquier cosa directamente a la columna del proyector para proyectarla al instante, o al centro para verla sin proyectar.</div>`],
+    <div class="tip">Podés arrastrar cualquier cosa directamente a <b>En vivo</b> para proyectarla al instante, o a <b>Vista previa</b> para verla sin proyectar.</div>`],
   ['biblia', '✝ Biblia', () => `<h2>Biblia</h2>
     <p>La Reina-Valera 1960 ya viene incluida.</p>
     <ol><li>Abrí la pestaña <b>✝ Biblia</b>.</li>
@@ -3297,8 +3541,8 @@ const TUTORIALES = [
     <div class="tip">En <b>Comparar con</b> elegí otra versión (si importaste otra en Configuración › Biblias) para verla al lado y proyectar la que quieras.</div>`],
   ['media', '🖼 Imágenes y videos', () => `<h2>Imágenes y videos</h2>
     <ol><li>Abrí la pestaña <b>▶ Media</b> y tocá <b>+ Subir</b> (o arrastrá los archivos ahí).</li>
-      <li>Clic para verlo en el centro, doble clic para proyectarlo.</li>
-      <li>Los videos se controlan desde el centro: pausa, desde el inicio, avanzar, repetir y volumen. El sonido sale por el proyector.</li></ol>
+      <li>Clic para verlo en Vista previa, doble clic para proyectarlo.</li>
+      <li>Los videos se controlan desde Vista previa: pausa, desde el inicio, avanzar, repetir y volumen. El sonido sale por el proyector.</li></ol>
     <h3>Fondo para una canción</h3>
     <p>En el editor de la canción, en <b>Fondo de esta canción</b>, elegí una imagen o un video: se ve detrás de la letra (los videos de fondo van sin sonido y se repiten).</p>
     <div class="warn">Usá videos en formato <b>MP4</b>. Las imágenes y videos quedan guardados en esa computadora: en otra hay que subirlos de nuevo.</div>`],
@@ -3310,7 +3554,7 @@ const TUTORIALES = [
     <h3>Ortografía</h3>
     <p>Las palabras en <span class="sp">rojo</span> pueden estar mal escritas (en el proyector nunca se ven marcadas). Hacé clic en la palabra: te sugiere la correcta, o elegí <b>Está bien así</b> para que no la marque más.</p>
     <h3>Cambiar una sola pantalla</h3>
-    <p><b>Clic derecho</b> en una pantalla (en el centro o en En vivo) › <b>Editar esta pantalla</b>. También podés duplicarla, borrarla o moverla. Para cambiar el orden de la canción, <b>arrastrá las pantallas</b> en el centro.</p>
+    <p><b>Clic derecho</b> en una pantalla (en Vista previa o en En vivo) › <b>Editar esta pantalla</b>. También podés duplicarla, borrarla o moverla. Para cambiar el orden de la canción, <b>arrastrá las pantallas</b> en Vista previa.</p>
     <div class="tip">Con una canción elegida, ${K('editar')} abre el editor.</div>`],
   ['ew', '⇪ Traer de EasyWorship', () => `<h2>Traer canciones de EasyWorship</h2>
     <p>Si en tu computadora tenés EasyWorship (2009, 6 o 7), podés pasar todas sus canciones sin perder nada.</p>
@@ -3332,7 +3576,7 @@ const TUTORIALES = [
     <ul>${ACCIONES.map(([a, l]) => `<li>${esc(l)}: ${K(a)}</li>`).join('')}
       <li>Siempre: <kbd>→</kbd> <kbd>Espacio</kbd> siguiente · <kbd>←</kbd> anterior · <kbd>1</kbd>…<kbd>9</kbd> ir a esa pantalla · <kbd>Ctrl</kbd>+<kbd>F</kbd> buscar</li></ul>
     <h3>Clic derecho</h3>
-    <p>Funciona en las canciones de la biblioteca, en las pantallas del centro, en <b>En vivo</b>, en la lista del culto y en las imágenes y videos: proyectar, editar, agregar a la lista, quitar, etc.</p>`],
+    <p>Funciona en las canciones de la biblioteca, en las pantallas de Vista previa, en <b>En vivo</b>, en la lista del culto y en las imágenes y videos: proyectar, editar, agregar a la lista, quitar, etc.</p>`],
   ['admin', '🛡 Para el encargado', () => `<h2>Para el encargado</h2>
     <p>Con la clave de administrador (Configuración › Canciones compartidas) aparece el botón <b>🛡 Administrador</b>:</p>
     <ul><li><b>Canciones</b>: Recibidas, Guardadas (para publicar otro día), Publicadas y Rechazadas. Podés renombrar (por ejemplo, poner el cantante entre paréntesis), corregir, ordenar, publicar, quitar publicaciones o publicar muchas juntas. Las canciones repetidas aparecen marcadas como <b>parecida</b>.</li>
@@ -3351,7 +3595,7 @@ $('#btnTut').onclick = () => abrirTutorial();
 $('#tutNav').addEventListener('click', e => { const b = e.target.closest('[data-tut]'); if (b) { tutSel = b.dataset.tut; renderTut(); } });
 
 /* ---------------- Panel "En vivo" (debajo del proyector) ---------------- */
-let liveKey = '';
+let liveKey = null;
 function renderLive() {
   const box = $('#liveList'); if (!box) return;
   const song = live.song && songById(live.song);
@@ -3360,10 +3604,11 @@ function renderLive() {
     liveKey = key;
     $('#liveTitle').innerHTML = song ? 'En vivo · <span>' + esc(song.title) + '</span>' : 'En vivo';
     box.classList.toggle('upper', !!state.settings.upper);
-    if (!song) { box.innerHTML = '<div class="empty" style="padding:16px">Lo que está en el proyector aparece acá. Arrastrá una canción, imagen o video para proyectarlo.</div>'; return; }
+    if (!song) { box.innerHTML = '<div class="empty" style="padding:16px">Lo que está en el proyector aparece acá. Un clic en una pantalla la proyecta. También podés arrastrar una canción, imagen o video hasta acá.</div>'; return; }
+    thumbVars(box, song);
     box.innerHTML = parseSong(song).map((sl, i) => sl.kind === 'media'
-      ? `<div class="lslide" data-li="${i}"><span class="chip">${esc(slideLabel(sl))}</span><div class="th" style="background-image:url('${(mediaMeta(sl.mediaId) || {}).thumb || ''}')"></div></div>`
-      : `<div class="lslide k-${sl.kind}" data-li="${i}"><span class="chip">${esc(slideLabel(sl))}${song.book ? '' : ' · ' + (i + 1)}</span><div class="tx">${esc(sl.text)}</div></div>`).join('');
+      ? `<div class="lslide" data-li="${i}"><div class="scr" style="background-image:url('${(mediaMeta(sl.mediaId) || {}).thumb || ''}')"></div><div class="lab"><span class="chip">${esc(slideLabel(sl))}</span></div></div>`
+      : `<div class="lslide k-${sl.kind}" data-li="${i}"><div class="scr"><div class="tx">${esc(sl.text)}</div></div><div class="lab">${song.book ? '' : `<span class="num">${i + 1}</span>`}<span class="chip">${esc(slideLabel(sl))}</span></div></div>`).join('');
   }
   markLive();
 }
@@ -3372,7 +3617,8 @@ function markLive() {
   $$('#liveList .lslide').forEach(el => el.classList.toggle('on', +el.dataset.li === on));
   const cur = $('#liveList .lslide.on'); if (cur) cur.scrollIntoView({ block: 'nearest' });
 }
-$('#liveList').addEventListener('dblclick', e => { const el = e.target.closest('.lslide'); if (el && live.song) goLive(live.song, +el.dataset.li, live.item); });
+// En vivo: un clic ya proyecta esa pantalla (como en EasyWorship)
+$('#liveList').addEventListener('click', e => { const el = e.target.closest('.lslide'); if (el && live.song) goLive(live.song, +el.dataset.li, live.item, true); });
 
 /* ---------------- Arrastrar a cualquier panel ---------------- */
 function dropTarget(el, onDrop) {
@@ -3494,7 +3740,7 @@ $('#results').addEventListener('contextmenu', e => {
   const row = e.target.closest('.result'); if (!row) return; const id = row.dataset.id; const s = songById(id); if (!s) return;
   ctxMenu(e, [
     { label: '▶ Proyectar desde el principio', fn: () => goLive(id, 0, null) },
-    { label: 'Ver en el centro', fn: () => selectSong(id, { cued: 0, scrollTo: 0 }) },
+    { label: 'Ver en Vista previa', fn: () => selectSong(id, { cued: 0, scrollTo: 0 }) },
     { label: '+ Agregar a la lista del culto', fn: () => addToSetlist(id) }, '-',
     { label: '✎ Editar canción', key: kEd(), fn: () => openEditor(id) },
     { label: 'Eliminar canción…', danger: true, fn: () => { openEditor(id); setTimeout(() => $('#edDelete').click(), 50); } }
@@ -3539,25 +3785,25 @@ $('#mList').addEventListener('contextmenu', e => {
   const aplicar = () => {
     if (st.colL) root.style.setProperty('--colL', st.colL + 'px');
     if (st.colR) root.style.setProperty('--colR', st.colR + 'px');
-    if (st.liveH) root.style.setProperty('--liveH', st.liveH + 'px');
+    if (st.resH) root.style.setProperty('--resH', st.resH + 'px');
   };
   aplicar();
   $$('[data-split]').forEach(sp => sp.addEventListener('pointerdown', e => {
     e.preventDefault(); sp.setPointerCapture(e.pointerId); sp.classList.add('drag');
     const kind = sp.dataset.split; document.body.classList.add('resizing'); if (kind === 'H') document.body.classList.add('v');
     const x0 = e.clientX, y0 = e.clientY;
-    const w0 = kind === 'L' ? $('main > .col').getBoundingClientRect().width : $('#rightCol').getBoundingClientRect().width;
-    const h0 = $('#liveWrap').getBoundingClientRect().height;
+    const w0 = kind === 'L' ? $('#schedCol').getBoundingClientRect().width : $('#rightCol').getBoundingClientRect().width;
+    const h0 = $('#resources').getBoundingClientRect().height;
     const move = ev => {
-      if (kind === 'L') st.colL = Math.round(Math.max(240, Math.min(620, w0 + ev.clientX - x0)));
+      if (kind === 'L') st.colL = Math.round(Math.max(180, Math.min(520, w0 + ev.clientX - x0)));
       else if (kind === 'R') st.colR = Math.round(Math.max(280, Math.min(760, w0 - (ev.clientX - x0))));
-      else st.liveH = Math.round(Math.max(60, Math.min(innerHeight - 260, h0 + ev.clientY - y0)));
+      else st.resH = Math.round(Math.max(150, Math.min(innerHeight - 330, h0 - (ev.clientY - y0))));
       aplicar();
     };
     const up = () => { sp.classList.remove('drag'); document.body.classList.remove('resizing', 'v'); sp.removeEventListener('pointermove', move); sp.removeEventListener('pointerup', up); save(); };
     sp.addEventListener('pointermove', move); sp.addEventListener('pointerup', up);
   }));
-  $$('[data-split]').forEach(sp => sp.addEventListener('dblclick', () => { delete st.colL; delete st.colR; delete st.liveH; ['--colL', '--colR', '--liveH'].forEach(v => root.style.removeProperty(v)); save(); toast('Paneles a su tamaño original'); }));
+  $$('[data-split]').forEach(sp => sp.addEventListener('dblclick', () => { delete st.colL; delete st.colR; delete st.resH; ['--colL', '--colR', '--resH'].forEach(v => root.style.removeProperty(v)); save(); toast('Paneles a su tamaño original'); }));
 })();
 
 /* ---------------- Biblias incluidas en el programa (RVR1960) ---------------- */
