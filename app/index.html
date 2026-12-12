@@ -304,6 +304,8 @@ body.resizing iframe,body.resizing video{pointer-events:none}
 .tagp.guardada{background:rgba(76,141,255,.18);color:#8db4ff}
 .tagp.rechazada{background:rgba(229,72,77,.15);color:#ff8a8d}
 .tagp.par{background:rgba(167,139,250,.18);color:var(--purple)}
+#admText,#admCmp{width:100%}
+.tagp.copia{background:#f3e8ff;color:#7e22ce}
 #admText{width:100%;min-height:280px;resize:vertical;font:14px/1.5 Consolas,"Cascadia Mono",monospace}
 .admacts{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
 .simbox{margin-top:16px}
@@ -403,6 +405,19 @@ body.resizing iframe,body.resizing video{pointer-events:none}
 .pn-logo{background:#000}
 .pn-logo img{max-width:55%;max-height:55%;object-fit:contain}
 .pn-logotext{font-size:11cqh;font-weight:700;color:#fff;letter-spacing:.02em;text-align:center}
+.pn-aviso{background:#000;align-items:stretch;justify-content:stretch}
+.pn-aviso .pn-abg{position:absolute;inset:0;background:#000 center/cover no-repeat}
+.pn-aviso .pn-abg::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,var(--adim,.35))}
+.pn-aviso .pn-aimg{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:none}
+.pn-aviso .pn-abox{position:absolute;left:6%;right:6%;top:8%;bottom:8%;display:flex;align-items:center;justify-content:center}
+.pn-aviso .pn-atext{width:100%;white-space:pre-line;text-align:center;line-height:1.2;font-weight:700;color:#fff;text-shadow:0 .04em .14em rgba(0,0,0,.85)}
+.pn-aviso.franja{top:auto;height:18%;background:transparent}
+.pn-aviso.franja .pn-abg{background-color:rgba(0,0,0,.82)}
+.pn-aviso.franja::before{content:"";position:absolute;left:0;right:0;top:0;height:.7cqh;background:#f59e0b;z-index:1}
+.pn-aviso.franja .pn-abg::after{background:rgba(0,0,0,.35)}
+.pn-aviso.franja .pn-abox{left:3%;right:3%;top:10%;bottom:10%}
+.pn-stage.con-franja .pn-box{bottom:20%}
+.pn-stage.con-franja .pn-ref{bottom:20.5%}
 </style>
 </head>
 <body>
@@ -414,10 +429,12 @@ body.resizing iframe,body.resizing video{pointer-events:none}
     <button class="tb" id="btnProj" title="Abrir la ventana del proyector"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/></svg><span><i class="dot" id="projDot"></i><b id="projLbl">Abrir proyector</b></span></button>
     <button class="tb" id="btnTut" title="Cómo se usa cada parte del programa"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5c3-1 6-1 8 1 2-2 5-2 8-1v14c-3-1-6-1-8 1-2-2-5-2-8-1z"/><path d="M12 6v14"/></svg><span>Tutoriales</span></button>
     <button class="tb" id="btnUpdate" title="Buscar canciones nuevas en internet"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14-5L4 8"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14 5l2-2"/><path d="M20 20v-4h-4"/></svg><span>Actualizar</span></button>
-    <button class="tb" id="btnAdmin" style="display:none" title="Panel de administrador"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v6c0 4 3 7 7 9 4-2 7-5 7-9V6z"/></svg><span>Admin</span><span class="cnt" id="admCnt" style="display:none"></span></button>
+    <button class="tb oculto" id="btnAdmin" title="Panel de administrador"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v6c0 4 3 7 7 9 4-2 7-5 7-9V6z"/></svg><span>Admin</span><span class="cnt" id="admCnt" style="display:none"></span></button>
     <button class="tb" id="btnSettings" title="Configuración"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-2-1.2L14 3h-4l-.5 2.6a7 7 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.6A7 7 0 0 0 5 12c0 .4 0 .8.1 1.2l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 2 1.2L10 21h4l.5-2.6a7 7 0 0 0 2-1.2l2.4 1 2-3.4-2-1.6c.1-.4.1-.8.1-1.2z"/></svg><span>Configuración</span></button>
+    <button class="tb" id="btnSave" title="Guardar todo como está ahora: al abrir el programa vuelve así (Ctrl+S)"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h11l3 3v15H5z"/><path d="M8 3v5h7V3"/><rect x="8" y="13" width="8" height="6" rx="1"/></svg><span>Guardar</span></button>
     <div class="spacer"></div>
     <button class="tb golive" id="btnGoLive" title="Pasar lo que está en Vista previa al proyector"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6v12l7-6z"/><path d="M12 6v12l8-6z"/></svg><span>Al aire</span></button>
+    <div class="avisogrp"><button class="tb modebtn" id="btnAviso" title="Mostrar el aviso elegido en el proyector (otra vez lo saca)"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4h3l6 4V6L7 10z"/><path d="M16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11"/></svg><span>Aviso <kbd data-key="aviso">S</kbd></span></button><button class="tb avisomas" id="btnAvisoMas" title="Galería de avisos: elegir, escribir o cargar avisos"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg><span>Galería</span></button></div>
     <button class="tb modebtn" id="btnLogo" title="Mostrar el logo de la iglesia"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M7 8h10"/></svg><span>Logo <kbd data-key="logo">Z</kbd></span></button>
     <button class="tb modebtn" id="btnBlack" title="Pantalla negra"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="1.5" fill="currentColor"/></svg><span>Negro <kbd data-key="negro">X</kbd></span></button>
     <button class="tb modebtn" id="btnWhite" title="Pantalla blanca"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="1.5"/></svg><span>Blanco <kbd data-key="blanco">C</kbd></span></button>
@@ -428,19 +445,21 @@ body.resizing iframe,body.resizing video{pointer-events:none}
     <div id="topArea">
       <!-- Lista del culto (Schedule) -->
       <section class="col" id="schedCol">
-        <div class="colhead"><h2>Lista del culto</h2><button class="ghost" id="btnClearSet" title="Vaciar la lista">Vaciar</button></div>
+        <div class="colhead"><h2>Lista del culto</h2><span class="panelflecha" title="Las flechas ↑ ↓ del teclado funcionan en este panel">↑↓ acá</span><button class="ghost" id="btnClearSet" title="Vaciar la lista">Vaciar</button></div>
         <div class="scroll"><div class="setlist" id="setlist"></div></div>
       </section>
       <div class="split" data-split="L" title="Arrastrá para agrandar o achicar"></div>
       <!-- Vista previa -->
       <section class="col" id="center">
-        <div class="colhead pvhead"><h2>Vista previa</h2><span class="muted hint">clic elige · doble clic proyecta</span></div>
+        <div class="colhead pvhead"><h2>Vista previa</h2><span class="panelflecha" title="Las flechas ↑ ↓ del teclado funcionan en este panel">↑↓ acá</span><span class="muted hint">clic elige · doble clic proyecta</span></div>
         <div class="songhead" id="songHead" style="display:none">
         <div class="ttl"><h1 id="songTitle"></h1><div class="sub" id="songSub"></div></div>
         <button id="btnSwap" style="display:none" title="Proyectar la otra versión"></button>
         <button id="btnPrevCh" style="display:none">◀ Capítulo</button>
         <button id="btnNextCh" style="display:none">Capítulo ▶</button>
         <button id="btnWarn" class="warnbtn" style="display:none" title="Abrir el editor para corregir"></button>
+        <button id="btnMulti" style="display:none" title="Tocá varios versículos para pasarlos juntos en una sola pantalla">☐ Elegir varios</button>
+        <button id="btnJoinLive" class="primary" style="display:none" title="Proyectar los versículos elegidos en una sola pantalla"></button>
         <button id="btnAddSet">+ Agregar a la lista</button>
         <button id="btnEdit">✎ Editar</button>
       </div>
@@ -448,6 +467,7 @@ body.resizing iframe,body.resizing video{pointer-events:none}
           <div class="welcome inicio" id="welcome"></div>
           <div class="slides" id="slides"></div>
         </div>
+        <div class="hsplit inner" data-split="PV" title="Arrastrá para agrandar o achicar la salida"></div>
         <div class="outbox">
           <div class="outlbl"><h2>Salida de vista previa</h2></div>
           <div class="monitor" id="pvMonitor"></div>
@@ -457,8 +477,9 @@ body.resizing iframe,body.resizing video{pointer-events:none}
       <div class="split" data-split="R" title="Arrastrá para agrandar o achicar"></div>
       <!-- En vivo -->
       <section class="col" id="rightCol">
-        <div class="colhead livehead"><h2 id="liveTitle">En vivo</h2><span class="statepill" id="statePill">Vacío</span></div>
+        <div class="colhead livehead"><h2 id="liveTitle">En vivo</h2><span class="panelflecha" title="Las flechas ↑ ↓ del teclado funcionan en este panel">↑↓ acá</span><span class="statepill" id="statePill">Vacío</span></div>
         <div class="scroll" id="liveWrap"><div id="liveList"></div></div>
+        <div class="hsplit inner" data-split="LV" title="Arrastrá para agrandar o achicar la salida"></div>
         <div class="outbox">
           <div class="outlbl"><h2>Salida en vivo</h2><span class="muted hint">lo que ve la iglesia</span></div>
           <div class="monitor" id="monitor"></div>
@@ -469,7 +490,7 @@ body.resizing iframe,body.resizing video{pointer-events:none}
     <div class="hsplit" data-split="H" title="Arrastrá para agrandar o achicar"></div>
     <!-- Recursos -->
     <section class="col" id="resources">
-      <div class="tabs"><button class="tab on" data-tab="songs">Canciones <span class="muted" id="libCount"></span></button><button class="tab" data-tab="bible">Escrituras</button><button class="tab" data-tab="media">Media</button></div>
+      <div class="tabs"><button class="tab on" data-tab="songs">Canciones <span class="muted" id="libCount"></span></button><button class="tab" data-tab="bible">Escrituras</button><button class="tab" data-tab="media">Media</button><span class="panelflecha" style="align-self:center" title="Las flechas ↑ ↓ del teclado funcionan en este panel">↑↓ acá</span></div>
       <div class="pane" id="paneSongs">
         <div class="rside"><div class="colhead"><h2>Biblioteca</h2><button id="btnEW" title="Traer las canciones que ya están en EasyWorship">⇪ EasyWorship</button></div>
       <div class="searchbox">
@@ -478,6 +499,7 @@ body.resizing iframe,body.resizing video{pointer-events:none}
       </div>
       <div class="searchhint">Escribí una parte de la letra y te marca la canción y dónde va. <kbd>Enter</kbd> abre la primera.</div>
       </div>
+        <div class="split rsplit" data-split="RS" title="Arrastrá para agrandar o achicar"></div>
         <div class="rmain"><div class="rhead"><span>Título</span><span>Autor</span><span>Dónde aparece lo que buscaste</span></div><div class="scroll" id="results"></div></div>
       </div>
       <div class="pane" id="paneBible" hidden>
@@ -494,12 +516,14 @@ body.resizing iframe,body.resizing video{pointer-events:none}
         </div>
         <div class="searchhint" id="bHint">Escribí el libro, <kbd>Espacio</kbd> capítulo, <kbd>Espacio</kbd> versículo y <kbd>Enter</kbd> lo muestra en el proyector.</div>
         </div>
+        <div class="split rsplit" data-split="RS" title="Arrastrá para agrandar o achicar"></div>
         <div class="rmain"><div class="scroll" id="bList"></div></div>
       </div>
       <div class="pane" id="paneMedia" hidden>
         <div class="rside"><div class="colhead"><h2>Imágenes y videos</h2><button id="btnAddMedia" class="primary">+ Subir</button></div>
         <div class="mhint">Arrastrá archivos acá o tocá <b>+ Subir</b>. Clic para verlo, doble clic para proyectarlo.</div>
         </div>
+        <div class="split rsplit" data-split="RS" title="Arrastrá para agrandar o achicar"></div>
         <div class="rmain"><div class="scroll" id="mScroll"><div class="mgrid" id="mList"></div></div></div>
       </div>
     </section>
@@ -528,26 +552,29 @@ body.resizing iframe,body.resizing video{pointer-events:none}
             <div class="field"><label>Cantante o autor (opcional)</label><input id="edArtist" placeholder="Quién la canta"></div>
           </div>
           <div class="field"><label>Fondo de esta canción (imagen o video detrás de la letra)</label>
-            <div class="inline"><span class="bgthumb" id="edBgThumb"></span><select id="edBg" style="flex:1;min-width:200px"></select><button id="edBgUp">Subir imagen o video…</button></div>
+            <div class="inline"><span class="bgthumb" id="edBgThumb"></span><select id="edBg" style="flex:1;min-width:200px"></select><button id="edBgMore" class="primary" title="Ver todos los fondos: de fábrica, de la iglesia y los tuyos">🖼 Ver más fondos…</button><button id="edBgUp">Subir imagen o video…</button></div>
           </div>
           <div class="field">
             <label>Letra</label>
             <div class="edwrap"><div class="edback" id="edBack"></div><textarea id="edText" spellcheck="false" lang="es" placeholder="[Estrofa 1]&#10;Primera línea&#10;Segunda línea&#10;&#10;[Coro]&#10;…"></textarea></div>
           </div>
           <div class="inline">
-            <button id="edSplit">Dividir cada <select id="edSplitN" style="padding:2px 4px"><option>2</option><option>3</option><option selected>4</option><option>6</option></select> líneas</button>
+            <button id="edSplit" title="Opcional: parte las estrofas largas en pantallas más cortas. Si no lo tocás, la letra queda como la pegaste.">Dividir cada <select id="edSplitN" style="padding:2px 4px"><option>2</option><option>3</option><option selected>4</option><option>6</option></select> líneas</button>
             <button id="edAddCoro">+ [Coro]</button>
             <button id="edAddEst">+ [Estrofa]</button>
             <button id="edAddPuente">+ [Puente]</button>
             <button id="edAuto" title="Detecta coros y estrofas y arma las pantallas">✨ Ordenar automáticamente</button>
-            <button id="edFile" title="Cargar la letra desde un archivo de texto">📄 Desde archivo…</button>
+            <button id="edFile" title="Escribe la letra sola desde un archivo de texto, una o varias imágenes, o un video con la letra">📄 Desde archivo, imagen o video…</button>
           </div>
+          <div class="edopts"><label class="check"><input type="checkbox" id="edPasteAuto"> Al pegar una letra, ordenarla sola (coros y pantallas de 4 líneas)</label>
+            <span>· Si está apagado, la letra queda <b>tal cual la pegaste</b>, en el mismo orden.</span></div>
         </div>
         <div>
           <div class="edhelp">
             Escribí el nombre de cada parte entre corchetes, por ejemplo <code>[Coro]</code> o <code>[Estrofa 1]</code>.<br>
             Dejá <b>una línea en blanco</b> para pasar a la siguiente pantalla.<br>
-            Si pegás una letra copiada de internet, se <b>ordena sola</b> en coros y estrofas (también con <b>✨ Ordenar automáticamente</b>). Revisala antes de guardar.<br>Las palabras en <span class="sp">rojo</span> pueden estar mal escritas: hacé clic en la palabra para corregirla.
+            Si pegás una letra, queda <b>tal cual la pegaste</b> (mismo orden). Para partirla en pantallas usá <b>Dividir cada 4 líneas</b> o <b>✨ Ordenar automáticamente</b> (es opcional).<br>
+            Con <b>📄 Desde archivo, imagen o video</b> la letra se escribe sola desde fotos o capturas (una o varias, en orden) o desde un video que muestra la letra.<br>Las palabras en <span class="sp">rojo</span> pueden estar mal escritas: hacé clic en la palabra para corregirla.
           </div>
           <div class="field" style="margin-top:14px"><label id="edCount">Pantallas</label></div>
           <div class="edprev" id="edPrev"></div>
@@ -592,7 +619,7 @@ body.resizing iframe,body.resizing video{pointer-events:none}
             <label class="check"><input type="checkbox" id="sSpell"> Marcar en rojo las palabras mal escritas o raras (solo en esta pantalla, no en el proyector)</label>
             <label class="check"><input type="checkbox" id="sShadow"> Sombra detrás de la letra (se lee mejor sobre imágenes)</label>
             <div class="field" style="margin-top:10px"><label>Imagen de fondo (opcional)</label>
-              <div class="inline"><button id="sBgImgBtn">Elegir imagen…</button><button class="ghost" id="sBgImgClear">Quitar</button><span class="muted" id="sBgImgLbl"></span></div>
+              <div class="inline"><button id="sBgGal">🖼 Elegir de la galería…</button><button id="sBgImgBtn">Subir imagen…</button><button class="ghost" id="sBgImgClear">Quitar</button><span class="muted" id="sBgImgLbl"></span></div>
             </div>
           </div>
           <div class="card">
@@ -654,7 +681,7 @@ body.resizing iframe,body.resizing video{pointer-events:none}
         </div>
       </div>
     </div>
-    <footer><span class="muted" id="sVer"></span><span class="spacer"></span><button class="primary" data-close>Listo</button></footer>
+    <footer><button class="danger" id="sReset" title="Deja el programa como recién instalado, sin borrar las canciones">↺ Restablecer el programa…</button><span class="muted" id="sVer"></span><span class="spacer"></span><button class="primary" data-close>Listo</button></footer>
   </div>
 </div>
 
@@ -692,6 +719,21 @@ body.resizing iframe,body.resizing video{pointer-events:none}
   <div class="dialog wide">
     <header><h3>📖 Tutoriales</h3><span class="spacer" style="flex:1"></span><button class="ghost" data-close>✕</button></header>
     <div class="body"><div class="tutgrid"><div class="tutnav" id="tutNav"></div><div class="tutbody" id="tutBody"></div></div></div>
+  </div>
+</div>
+<div class="modal" id="mReset">
+  <div class="dialog" style="width:min(620px,100%)">
+    <header><h3>↺ ¿Restablecer el programa?</h3><button class="ghost" data-close>✕</button></header>
+    <div class="body" style="font-size:15px">
+      <p style="margin-top:0">El programa vuelve a quedar <b>como recién instalado</b>.</p>
+      <div class="keepbox"><b>No se borra:</b>
+        <ul class="resetlist"><li>Las <b>canciones</b> (vienen de la central de la iglesia)</li><li>La conexión con la central y el diccionario de palabras</li><li>La Reina-Valera 1960 y los fondos y avisos de la iglesia</li></ul></div>
+      <div class="lossbox"><b>Vuelve a como venía:</b>
+        <ul class="resetlist"><li>Cómo se ve la letra, el logo y la imagen de fondo general</li><li>Los atajos de teclado y el tamaño de los paneles</li><li>La lista del culto y el monitor del proyector</li><li>Los avisos que escribiste en esta computadora</li></ul></div>
+      <label class="check"><input type="checkbox" id="rsMedia"> Borrar también las imágenes y videos que subí a esta computadora</label>
+      <label class="check"><input type="checkbox" id="rsBib"> Borrar también las Biblias que importé</label>
+    </div>
+    <footer><span class="spacer"></span><button data-close>No, dejarlo como está</button><button class="primary" id="rsGo" style="background:#d63a40;border-color:#d63a40">Sí, restablecer</button></footer>
   </div>
 </div>
 <div class="ctx" id="ctx"></div>
@@ -835,12 +877,156 @@ mark.hit{background:transparent;color:inherit;outline:2px solid #4c8dff;outline-
 #schedCol.dropzone{box-shadow:0 0 0 2px #4c8dff inset !important}
 #schedCol .scroll{min-height:0}
 .sendnote{font-size:12.5px;color:var(--muted)}
+</style><style id="v18">
+/* ===================== Versión 1.8 ===================== */
+:root{--vivo:#2563eb;--vivo-claro:#e8f0ff;--vivo-borde:#9dbcfb}
+/* Lo que está EN VIVO se marca en AZUL. El rojo queda solo para las palabras mal escritas. */
+.slide.live,#slides .slide.live{border-color:var(--vivo)!important;box-shadow:0 0 0 2px var(--vivo)!important}
+.slide.live::after,#slides .slide.live::after{background:var(--vivo)!important}
+#slides .slide.live .lab{background:var(--vivo)!important;color:#fff!important}
+#liveList .lslide.on{border-color:var(--vivo)!important;box-shadow:0 0 0 2px var(--vivo)!important;background:transparent!important}
+#liveList .lslide.on .lab,#liveList .lslide.on .chip{background:var(--vivo)!important;color:#fff!important}
+.item.live,#schedCol .item.live{background:var(--vivo-claro)!important;border-color:var(--vivo)!important;box-shadow:0 0 0 1px var(--vivo)!important}
+.item.live .n{background:var(--vivo)!important;color:#fff}
+.statepill.letra{background:var(--vivo)!important;color:#fff!important}
+.mcard.live{border-color:var(--vivo)!important;box-shadow:0 0 0 2px var(--vivo)!important}
+#btnBlack.tb.on{box-shadow:0 0 0 2px var(--vivo) inset!important}
+body.oscuro .item.live{background:#14233f!important}
+/* lo elegido en Vista previa (todavía no proyectado): contorno oscuro punteado */
+#slides .slide.cued{border:2px dashed #15181c!important;box-shadow:none!important}
+body.oscuro #slides .slide.cued{border-color:#e9ebee!important}
+/* biblioteca: un pequeño espacio entre canciones (las rojas ya no se juntan) */
+#results{padding:4px 0 8px}
+#results .result{margin:3px 8px!important;border-radius:9px!important}
+/* Admin solo visible para el encargado */
+.tb.oculto{display:none!important}
+
+/* ---------- paneles: se agrandan y achican sin topes, desde cualquier parte de la barra ---------- */
+#ewMain{grid-template-rows:minmax(0,1fr) 12px var(--resH,clamp(170px,30vh,320px))!important}
+#topArea{grid-template-columns:var(--colL,270px) 12px minmax(0,1fr) 12px var(--colR,minmax(0,1fr))!important}
+#topArea > .col,#resources{min-width:0}
+#ewMain > .hsplit{margin:0!important;height:12px!important;background:transparent!important}
+#ewMain > .hsplit::before{left:0;right:0;top:5px;height:2px;background:transparent}
+#ewMain > .hsplit::after{content:"";position:absolute;left:50%;top:3px;width:60px;margin-left:-30px;height:6px;border-radius:4px;background:var(--line2)}
+#ewMain > .hsplit:hover::before,#ewMain > .hsplit.drag::before{background:var(--vivo-borde)}
+#ewMain > .hsplit:hover::after,#ewMain > .hsplit.drag::after{background:var(--vivo)}
+#topArea > .split{background:transparent!important;cursor:col-resize}
+#topArea > .split::before{content:"";position:absolute;left:5px;width:2px;top:0;bottom:0;border-radius:2px;background:transparent;opacity:1!important}
+#topArea > .split::after{content:"";position:absolute;inset:auto;left:3px;top:50%;height:60px;margin-top:-30px;width:6px;border-radius:4px;background:var(--line2)}
+#topArea > .split:hover::before,#topArea > .split.drag::before{background:var(--vivo-borde)!important}
+#topArea > .split:hover::after,#topArea > .split.drag::after{background:var(--vivo)}
+.hsplit.inner{height:10px;flex:none;margin:0!important;background:transparent!important;cursor:row-resize;position:relative;border-top:1px solid var(--line)}
+.hsplit.inner::before{content:"";position:absolute;left:50%;top:2px;width:46px;margin-left:-23px;height:5px;border-radius:4px;background:var(--line2)}
+.hsplit.inner:hover::before,.hsplit.inner.drag::before{background:var(--vivo)}
+.hsplit.inner + .outbox{border-top:0}
+#pvMonitor{width:min(100%,calc(var(--pvMonH,clamp(80px,15vh,200px)) * 16 / 9))!important}
+#monitor{width:min(100%,calc(var(--lvMonH,clamp(80px,15vh,200px)) * 16 / 9))!important}
+.rsplit{flex:none;width:10px;cursor:col-resize;position:relative;background:transparent!important}
+.rsplit::before{content:"";position:absolute;left:4px;top:0;bottom:0;width:2px;background:var(--line);opacity:1!important;border-radius:0}
+.rsplit::after{content:"";position:absolute;inset:auto;left:2px;top:50%;height:46px;margin-top:-23px;width:6px;border-radius:4px;background:var(--line2)}
+.rsplit:hover::after,.rsplit.drag::after{background:var(--vivo)}
+.rside{border-right:0!important;min-width:0}
+body.resizing.h{cursor:col-resize}
+/* el panel elegido (donde funcionan las flechas ↑ ↓) */
+#schedCol.activo,#center.activo,#rightCol.activo,#resources.activo{box-shadow:0 0 0 2px var(--vivo-borde),var(--sombra,none)!important}
+.panelflecha{font-size:10.5px;font-weight:700;color:var(--vivo);background:var(--vivo-claro);border-radius:999px;padding:1px 8px;margin-left:6px;display:none;white-space:nowrap}
+.activo .panelflecha{display:inline-block}
+
+/* ---------- varios versículos juntos ---------- */
+#slides .slide.multi{border-color:#2f9e57!important;box-shadow:0 0 0 2px #2f9e57!important}
+#slides .slide.multi::before{content:"✓";position:absolute;top:5px;left:5px;z-index:2;width:20px;height:20px;border-radius:50%;background:#2f9e57;color:#fff;font:800 12px/20px "Segoe UI",sans-serif;text-align:center}
+#btnMulti.on{background:#2f9e57!important;border-color:#2f9e57!important;color:#fff!important}
+#slides.multimode .slide{cursor:copy}
+#songHead .ttl{flex:1 1 170px;min-width:150px}
+#songHead h1{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+
+/* ---------- botón de aviso ---------- */
+.avisogrp{display:inline-flex;align-items:stretch;border-radius:12px}
+.avisogrp .avisomas{min-width:44px!important;padding:4px 4px!important}
+#btnAviso.on{background:#f59e0b!important;color:#111!important;border-color:#f59e0b!important}
+#btnAviso.on kbd{background:#fff3d6;color:#7a4b00;border-color:#f3c36b}
+.statepill.aviso{background:#f59e0b!important;color:#111!important}
+.cartgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.cart{position:relative;border:2px solid var(--line);border-radius:14px;overflow:hidden;cursor:pointer;background:#fff;user-select:none}
+.cart:hover{border-color:var(--line2)}
+.cart.sel{border-color:#f59e0b;box-shadow:0 0 0 2px #f59e0b}
+.cart .mini{aspect-ratio:16/9;position:relative;background:#000 center/cover no-repeat;display:flex;align-items:center;justify-content:center;padding:6%;color:#fff;font-weight:700;text-align:center;white-space:pre-line;font-size:13px;line-height:1.2;text-shadow:0 1px 3px #000;overflow:hidden}
+.cart .mini.img{background-size:contain}
+.cart .mini::before{content:"";position:absolute;inset:0;background:rgba(0,0,0,.3)}
+.cart .mini.img::before{display:none}
+.cart .mini span{position:relative;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+.cart .mini.franja{align-items:flex-end;padding:0}
+.cart .mini.franja span{background:rgba(0,0,0,.8);width:100%;padding:5px 6px;font-size:11px}
+.cart .nm{display:flex;align-items:center;gap:6px;padding:7px 10px;font-size:13px;font-weight:600}
+.cart .nm .tagp{margin-left:auto}
+.cart .ops{position:absolute;top:6px;right:6px;display:flex;gap:4px;opacity:0;z-index:2}
+.cart:hover .ops{opacity:1}
+.cart .ops button{padding:3px 9px;font-size:12px;background:rgba(255,255,255,.95)}
+.cart .on{position:absolute;top:6px;left:6px;z-index:2;background:#f59e0b;color:#111;font-size:10px;font-weight:800;border-radius:999px;padding:2px 8px;display:none}
+.cart.sel .on{display:block}
+.bigbtns{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.bigbtns button{padding:11px 18px;font-size:15px}
+.segs{display:inline-flex;background:var(--panel3);border-radius:999px;padding:3px;gap:3px}
+.segs button{border:0;box-shadow:none;background:transparent;padding:7px 14px}
+.segs button.on{background:var(--negro,#15181c);color:#fff}
+.avprev{aspect-ratio:16/9;border-radius:14px;overflow:hidden;position:relative;background:#000}
+
+/* ---------- galería de fondos ---------- */
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.fcard{position:relative;border:2px solid var(--line);border-radius:12px;overflow:hidden;cursor:pointer;background:#fff}
+.fcard:hover{border-color:var(--line2)}
+.fcard.sel{border-color:var(--vivo);box-shadow:0 0 0 2px var(--vivo)}
+.fcard .th{aspect-ratio:16/9;background:#000 center/cover no-repeat}
+.fcard .nm{font-size:12px;padding:5px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fcard .bd{position:absolute;top:6px;left:6px;font-size:9.5px;font-weight:800;letter-spacing:.5px;background:rgba(0,0,0,.72);color:#fff;border-radius:999px;padding:2px 7px}
+.fcard.ninguno .th{display:grid;place-items:center;color:#fff;font-size:12px;font-weight:600}
+.fhead{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.fhead .spacer{flex:1}
+
+/* ---------- leer letra de imágenes o video ---------- */
+.ocrlist{display:flex;flex-direction:column;gap:8px;max-height:52vh;overflow:auto}
+.ocrrow{display:flex;align-items:center;gap:12px;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:8px}
+.ocrrow .n{font-weight:800;font-size:18px;width:28px;text-align:center;color:var(--muted)}
+.ocrrow img{width:150px;height:84px;object-fit:contain;background:#000;border-radius:8px}
+.ocrrow .info{flex:1;min-width:0}
+.ocrrow .t{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ocrprog{height:10px;background:var(--panel3);border-radius:8px;overflow:hidden;margin:14px 0 8px}
+.ocrprog i{display:block;height:100%;width:0;background:var(--vivo);transition:width .2s}
+.edopts{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px;font-size:13px;color:var(--muted)}
+.edopts .check{margin:0}
+
+/* ---------- restablecer ---------- */
+.resetlist{margin:6px 0 14px;padding-left:20px;line-height:1.7}
+.keepbox{background:#eef8f1;border-left:4px solid #2f9e57;border-radius:12px;padding:10px 14px;margin-bottom:12px}
+.lossbox{background:#fff4f4;border-left:4px solid #d63a40;border-radius:12px;padding:10px 14px;margin-bottom:12px}
+
+/* ---------- tutorial interactivo ---------- */
+.tutpick{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.tutcard{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;white-space:normal;padding:16px 18px!important;border-radius:18px!important;font-size:15px;min-height:118px}
+.tutcard b{font-size:17px}
+.tutcard .muted{font-size:13.5px;line-height:1.4}
+.tutcard .st{margin-top:auto;font-size:12px;color:var(--vivo);font-weight:700}
+.tour-block{position:fixed;background:rgba(10,14,20,.62);z-index:300}
+.tour-ring{position:fixed;z-index:301;border-radius:12px;box-shadow:0 0 0 3px #fbbf24,0 0 0 8px rgba(251,191,36,.35);pointer-events:none;transition:all .25s ease}
+.tour-bub{position:fixed;z-index:302;background:#fff;color:#15181c;border-radius:20px;box-shadow:0 24px 60px rgba(0,0,0,.35);padding:18px 20px 16px;width:min(430px,calc(100vw - 24px));font-size:17px;line-height:1.5}
+.tour-bub .paso{font-size:12.5px;font-weight:700;color:#6b737c;letter-spacing:.5px;text-transform:uppercase;margin-bottom:4px;display:flex;align-items:center}
+.tour-bub .paso span{flex:1}
+.tour-bub h4{margin:0 0 6px;font-size:20px;letter-spacing:-.2px}
+.tour-bub p{margin:0 0 6px}
+.tour-bub .hace{background:#fff7e0;border-radius:12px;padding:8px 12px;font-size:15.5px;margin:8px 0 4px}
+.tour-bub .btns{display:flex;gap:8px;margin-top:12px;align-items:center}
+.tour-bub .btns .spacer{flex:1}
+.tour-bub .btns button{font-size:15.5px;padding:10px 18px}
+.tour-bub .x{border:0;background:transparent;box-shadow:none;font-size:13px;padding:2px 6px;color:#6b737c}
+.tour-dots{display:flex;gap:5px;margin-top:10px}
+.tour-dots i{width:8px;height:8px;border-radius:50%;background:#dce1e6}
+.tour-dots i.on{background:#15181c}
 </style><script src="biblia-rv1960.js"></script>
 <script src="iglesia.js"></script>
 
 <script>
 'use strict';
-const APP_VERSION = '1.7.0';
+const APP_VERSION = '1.8.0';
 const STORE_KEY = 'pueblonuevolive.v1';
 const IS_ELECTRON = /Electron/i.test(navigator.userAgent);
 const $ = s => document.querySelector(s);
@@ -852,7 +1038,8 @@ const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2
 const DEFAULT_SETTINGS = {
   font: 'Segoe UI', maxSize: 11, color: '#ffffff', bg: '#000000', bgImage: null,
   upper: true, shadow: true, logo: null, logoText: 'Pueblo Nuevo',
-  endAction: 'logo', keys: { negro: 'x', blanco: 'c', logo: 'z', coro: 'o', letra: 'escape', editar: 'v', buscar: '/', inicio: 'h', primera: 'home', ultima: 'end', siguiente: '', anterior: '', proyector: '', sigLista: '', antLista: '' },
+  endAction: 'logo', keys: { negro: 'x', blanco: 'c', logo: 'z', aviso: 's', coro: 'o', letra: 'escape', editar: 'v', buscar: '/', inicio: 'h', primera: 'home', ultima: 'end', siguiente: '', anterior: '', proyector: '', sigLista: '', antLista: '' },
+  pegarOrdena: false, carteActivo: null,
   updateUrl: '', lastUpdate: null,
   bibleVer: null, bibleCmp: null, tab: 'songs',
   spell: true, dict: [], senderName: '', adminKey: '', adminOk: false, avisosSeen: 0, estiloVer: 0
@@ -869,8 +1056,8 @@ function defaultState() {
   return {
     songs: DEMO_SONGS.map((s, i) => ({ id: 'demo' + i, title: s.title, artist: s.artist, text: s.text, updated: now - 1000, created: now })),
     setlist: [],
-    bibles: [], media: [], outbox: [], avisos: [],
-    settings: structuredClone(DEFAULT_SETTINGS)
+    bibles: [], media: [], outbox: [], avisos: [], carteles: [],
+    settings: Object.assign(structuredClone(DEFAULT_SETTINGS), { keys19: true, keys18: true, mig13: true })
   };
 }
 function loadState() {
@@ -878,7 +1065,7 @@ function loadState() {
     const raw = localStorage.getItem(STORE_KEY);
     if (!raw) return defaultState();
     const st = JSON.parse(raw);
-    st.songs ||= []; st.setlist ||= []; st.bibles ||= []; st.media ||= []; st.outbox ||= []; st.avisos ||= [];
+    st.songs ||= []; st.setlist ||= []; st.bibles ||= []; st.media ||= []; st.outbox ||= []; st.avisos ||= []; st.carteles ||= [];
     if (!st.settings || !st.settings.mig13) { st.settings = st.settings || {}; st.settings.upper = true; st.settings.mig13 = true; }
     st.settings = Object.assign(structuredClone(DEFAULT_SETTINGS), st.settings || {});
     st.settings.keys = Object.assign({}, DEFAULT_SETTINGS.keys, st.settings.keys || {});
@@ -889,6 +1076,12 @@ function loadState() {
       for (const a of Object.keys(k)) if (!nuevos[a] && Object.values(nuevos).includes(k[a])) k[a] = '';
       Object.assign(k, nuevos); if (!k.coro) k.coro = 'o';
       st.settings.keys19 = true;
+    }
+    // versión 1.8: tecla S para el aviso (si no la usa otra cosa)
+    if (!st.settings.keys18) {
+      const k = st.settings.keys;
+      if (!Object.entries(k).some(([a, v]) => a !== 'aviso' && v === 's')) k.aviso = 's'; else if (k.aviso === 's') k.aviso = '';
+      st.settings.keys18 = true;
     }
     return st;
   } catch (e) { console.warn(e); return defaultState(); }
@@ -915,7 +1108,7 @@ function save() {
     }
   }, 250);
 }
-const songById = id => !id ? null : id.startsWith('bib|') ? makeBibleSong(id) : id.startsWith('med|') ? makeMediaSong(id) : state.songs.find(s => s.id === id && !s.deleted);
+const songById = id => !id ? null : id.startsWith('bib|') ? makeBibleSong(id) : id.startsWith('bibj|') ? makeJoinedSong(id) : id.startsWith('med|') ? makeMediaSong(id) : state.songs.find(s => s.id === id && !s.deleted);
 const activeSongs = () => state.songs.filter(s => !s.deleted);
 
 /* ---------------- Letras: partes y pantallas ---------------- */
@@ -945,6 +1138,9 @@ function parseSong(song) {
   parseCache.set(song.id, { text: song.text, slides });
   return slides;
 }
+// "huella" de una letra: sin marcas de partes, sin tildes ni signos. Dos canciones con la misma huella son copias idénticas.
+function huellaLetra(t) { return norm(String(t || '').replace(/^\s*\[[^\]\n]*\]\s*$/gm, ' ')); }
+function copiaDe(text, exceptoId) { const h = huellaLetra(text); if (h.length < 12) return null; return activeSongs().find(x => x.id !== exceptoId && huellaLetra(x.text) === h) || null; }
 function sectionKind(label) {
   const l = norm(label);
   if (/\bpre/.test(l)) return 'pre';
@@ -1046,7 +1242,9 @@ const live = {
   selSong: null, selItem: null, cued: 0,      // lo que se ve en el centro
   song: null, item: null, slide: -1,          // lo que está en el proyector
   overlay: null,                               // 'negro' | 'blanco' | 'logo' (manual)
-  pause: null                                  // { nextItem, look } pausa entre canciones
+  pause: null,                                 // { nextItem, look } pausa entre canciones
+  multi: new Set(), multiMode: false, multiLast: null, // versículos elegidos para pasar juntos
+  franja: false                                // aviso en franja abajo, sobre la letra
 };
 function currentView() {
   const s = state.settings;
@@ -1066,7 +1264,9 @@ function currentView() {
   }
   if (mode !== 'letra' && mode !== 'media' && !live.overlay) { text = ''; ref = ''; }
   if (s.upper && !bible) text = text.toLocaleUpperCase('es');
-  return { mode, text, ref, s, media, bgMedia };
+  const c = cartelActivo();
+  const aviso = c && (live.overlay === 'aviso' || live.franja) ? c : null;
+  return { mode, text, ref, s, media, bgMedia, aviso, franja: !!(aviso && live.overlay !== 'aviso') };
 }
 
 /* ---------------- Escenario (proyector y vista previa) ---------------- */
@@ -1076,11 +1276,13 @@ function createStage(doc, host) {
   const root = doc.createElement('div'); root.className = 'pn-stage';
   root.innerHTML = '<div class="pn-bg"></div><div class="pn-bgm"></div><div class="pn-box"><div class="pn-text"></div></div><div class="pn-ref"></div><div class="pn-med"></div>' +
     '<div class="pn-layer pn-logo"><img alt=""><div class="pn-logotext"></div></div>' +
+    '<div class="pn-layer pn-aviso"><div class="pn-abg"></div><div class="pn-abgv" style="position:absolute;inset:0"></div><img class="pn-aimg" alt=""><div class="pn-abox"><div class="pn-atext"></div></div></div>' +
     '<div class="pn-layer pn-black"></div><div class="pn-layer pn-white"></div>';
   host.appendChild(root);
   const q = c => root.querySelector(c);
   return { doc, root, bgm: q('.pn-bgm'), med: q('.pn-med'), bg: q('.pn-bg'), box: q('.pn-box'), text: q('.pn-text'), ref: q('.pn-ref'), logo: q('.pn-logo'), logoImg: q('.pn-logo img'),
-    logoText: q('.pn-logotext'), black: q('.pn-black'), white: q('.pn-white'), shown: null, sig: '' };
+    logoText: q('.pn-logotext'), black: q('.pn-black'), white: q('.pn-white'), shown: null, sig: '',
+    aviso: q('.pn-aviso'), abg: q('.pn-abg'), abgv: q('.pn-abgv'), aimg: q('.pn-aimg'), abox: q('.pn-abox'), atext: q('.pn-atext'), asig: '' };
 }
 function fitText(st, maxPx) {
   const el = st.text, box = st.box;
@@ -1108,6 +1310,7 @@ function renderStage(st, view, animate) {
   setStageMedia(st, 'bgm', view.bgMedia, { loop: true, muted: true });
   setStageMedia(st, 'med', view.media, { main: true });
   st.med.classList.toggle('on', !!view.media);
+  renderAvisoStage(st, view);
   st.black.classList.toggle('on', view.mode === 'negro');
   st.white.classList.toggle('on', view.mode === 'blanco');
   st.logo.classList.toggle('on', view.mode === 'logo');
@@ -1117,7 +1320,7 @@ function renderStage(st, view, animate) {
   st.ref.style.color = s.color;
   st.ref.style.textShadow = st.text.style.textShadow;
   const maxPx = st.root.clientHeight * s.maxSize / 100;
-  const sig = text + '|' + ref + '|' + s.font + '|' + s.maxSize + '|' + s.upper + '|' + st.root.clientWidth + 'x' + st.root.clientHeight;
+  const sig = text + '|' + ref + '|' + s.font + '|' + s.maxSize + '|' + s.upper + '|' + st.root.clientWidth + 'x' + st.root.clientHeight + (view.franja ? '|F' : '');
   if (sig === st.sig) return;
   const changed = text !== st.shown || ref !== st.shownRef;
   st.sig = sig;
@@ -1172,13 +1375,14 @@ function refreshOutput(animate = true) {
   renderStage(preview, v, false);
   if (proj && !proj.win.closed) { try { renderStage(proj.stage, v, animate); } catch (e) { console.warn(e); } }
   const pill = $('#statePill');
-  const names = { letra: 'En vivo', media: 'En vivo', negro: 'Negro', blanco: 'Blanco', logo: 'Logo', vacio: 'Vacío' };
-  pill.textContent = live.pause && !live.overlay ? 'Entre canciones' : names[v.mode];
+  const names = { letra: 'En vivo', media: 'En vivo', negro: 'Negro', blanco: 'Blanco', logo: 'Logo', vacio: 'Vacío', aviso: 'Aviso' };
+  pill.textContent = live.pause && !live.overlay ? 'Entre canciones' : names[v.mode] + (v.franja ? ' + aviso' : '');
   pill.className = 'statepill ' + (v.mode === 'media' ? 'letra' : v.mode);
   syncVideoAudio(); updateMediaCtl(); markMediaList(); renderLive(); refreshPreview();
   $('#btnBlack').classList.toggle('on', live.overlay === 'negro');
   $('#btnWhite').classList.toggle('on', live.overlay === 'blanco');
   $('#btnLogo').classList.toggle('on', live.overlay === 'logo');
+  $('#btnAviso').classList.toggle('on', !!v.aviso);
 }
 new ResizeObserver(() => { preview.sig = ''; refreshOutput(false); }).observe($('#monitor'));
 new ResizeObserver(() => { pvStage.sig = ''; refreshPreview(); }).observe($('#pvMonitor'));
@@ -1233,6 +1437,7 @@ setInterval(updateProjBtn, 1500);
 
 /* ---------------- Control ---------------- */
 function selectSong(id, opts = {}) {
+  if (id !== live.selSong) { live.multi.clear(); live.multiMode = false; }
   live.selSong = id;
   live.selItem = opts.item ?? null;
   live.cued = opts.cued ?? (live.song === id ? Math.max(0, live.slide) : 0);
@@ -1318,11 +1523,52 @@ function toggleOverlay(m) {
   live.overlay = live.overlay === m ? null : m;
   refreshOutput();
 }
-function backToLyrics() { live.overlay = null; if (live.pause) live.pause = null; refreshOutput(); }
+function backToLyrics() { live.overlay = null; live.franja = false; if (live.pause) live.pause = null; refreshOutput(); }
+/* ---------------- Avisos para el proyector (tecla S) ---------------- */
+function cartelActivo() { const id = state.settings.carteActivo; return id ? (state.carteles || []).find(c => c.id === id && !c.deleted) || null : null; }
+function toggleAviso() {
+  const c = cartelActivo();
+  if (!c) { if (typeof abrirAvisos === 'function') abrirAvisos(); return; }
+  if (c.modo === 'franja') { live.franja = !live.franja; if (live.overlay === 'aviso') live.overlay = null; }
+  else { live.overlay = live.overlay === 'aviso' ? null : 'aviso'; live.franja = false; }
+  refreshOutput();
+}
+function mostrarAviso(id) { // elige un aviso y lo muestra enseguida
+  state.settings.carteActivo = id; save();
+  const c = cartelActivo(); if (!c) return;
+  if (c.modo === 'franja') { live.franja = true; if (live.overlay === 'aviso') live.overlay = null; }
+  else { live.overlay = 'aviso'; live.franja = false; }
+  refreshOutput();
+}
+function renderAvisoStage(st, view) {
+  const c = view.aviso;
+  st.aviso.classList.toggle('on', !!c);
+  st.aviso.classList.toggle('franja', !!(c && view.franja));
+  st.root.classList.toggle('con-franja', !!(c && view.franja)); // la letra se corre arriba para no quedar tapada
+  if (!c) { if (st.abgvId) setStageMedia(st, 'abgv', null, {}); st.asig = ''; return; }
+  const fm = c.fondo && mediaMeta(c.fondo), im = c.imagen && mediaMeta(c.imagen);
+  const isVid = fm && fm.type === 'video';
+  setStageMedia(st, 'abgv', isVid ? c.fondo : null, { loop: true, muted: true });
+  st.abg.style.backgroundImage = fm && !isVid && mediaUrl(c.fondo) ? 'url("' + mediaUrl(c.fondo) + '")' : (fm && fm.thumb && !isVid ? 'url("' + fm.thumb + '")' : 'none');
+  st.abg.style.backgroundColor = c.color2 || '#000';
+  st.aviso.style.setProperty('--adim', fm ? (c.oscurecer ?? .35) : 0);
+  const showImg = !!(im && mediaUrl(c.imagen));
+  st.aimg.style.display = showImg ? 'block' : 'none';
+  if (showImg && st.aimg.getAttribute('src') !== mediaUrl(c.imagen)) st.aimg.src = mediaUrl(c.imagen);
+  const txt = showImg ? '' : (c.texto || c.titulo || '');
+  st.atext.style.display = txt ? '' : 'none';
+  st.atext.style.fontFamily = '"' + view.s.font + '", "Segoe UI", Arial, sans-serif';
+  st.atext.style.color = c.color || '#ffffff';
+  const sig = txt + '|' + view.franja + '|' + view.s.font + '|' + st.root.clientWidth + 'x' + st.root.clientHeight;
+  if (sig === st.asig) return;
+  st.asig = sig; st.atext.textContent = txt;
+  const maxPx = view.franja ? st.root.clientHeight * 0.18 * 0.62 : st.root.clientHeight * 0.13;
+  fitText({ text: st.atext, box: st.abox }, maxPx);
+}
 
 const ACCIONES = [
   ['siguiente', 'Siguiente pantalla (además de → y Espacio)'], ['anterior', 'Pantalla anterior (además de ←)'],
-  ['negro', 'Pantalla negra'], ['blanco', 'Pantalla blanca'], ['logo', 'Logo de la iglesia'], ['letra', 'Volver a la letra'],
+  ['negro', 'Pantalla negra'], ['blanco', 'Pantalla blanca'], ['logo', 'Logo de la iglesia'], ['aviso', 'Mostrar u ocultar el aviso'], ['letra', 'Volver a la letra'],
   ['coro', 'Ir al coro'], ['primera', 'Primera pantalla'], ['ultima', 'Última pantalla'],
   ['sigLista', 'Siguiente de la lista del culto'], ['antLista', 'Anterior de la lista del culto'],
   ['editar', 'Editar la canción de Vista previa'], ['buscar', 'Buscar'], ['inicio', 'Ir al Inicio'], ['proyector', 'Abrir el proyector']
@@ -1338,6 +1584,7 @@ function runAction(a) {
     case 'siguiente': next(); break;
     case 'anterior': prev(); break;
     case 'negro': case 'blanco': case 'logo': toggleOverlay(a); break;
+    case 'aviso': toggleAviso(); break;
     case 'letra': backToLyrics(); break;
     case 'coro': jumpCoro(); break;
     case 'primera': jumpTo(0); break;
@@ -1364,6 +1611,11 @@ function handleKey(e, fromProjector = false) {
   const typing = !fromProjector && t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable);
   if ($('#ctx.open') && e.key === 'Escape') { closeCtx(); e.preventDefault(); return; }
   if ($('#spPop.open') && e.key === 'Escape') { closeSpellPop(); e.preventDefault(); return; }
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's' && !fromProjector) {
+    e.preventDefault();
+    if ($('#mEditor.open')) $('#edSave').click(); else if (!$('.modal.open')) guardarTodo();
+    return;
+  }
   if ($('.modal.open')) { if (e.key === 'Escape') closeModals(); return; }
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'f') { e.preventDefault(); window.focus(); const si = state.settings.tab === 'bible' ? $('#bSearch') : $('#search'); si.focus(); si.select(); return; }
   if (typing) {
@@ -1376,7 +1628,9 @@ function handleKey(e, fromProjector = false) {
   if (act) { e.preventDefault(); runAction(act); return; }
   if (e.ctrlKey || e.metaKey || e.altKey) return;
   const k = combo; let handled = true;
-  if (['arrowright', 'arrowdown', ' ', 'pagedown', 'enter'].includes(k)) next();
+  if ((k === 'arrowup' || k === 'arrowdown') && !fromProjector) flechaPanel(k === 'arrowup' ? -1 : 1);
+  else if (k === 'enter' && !fromProjector && enterPanel()) { /* hecho */ }
+  else if (['arrowright', 'arrowdown', ' ', 'pagedown', 'enter'].includes(k)) next();
   else if (['arrowleft', 'arrowup', 'pageup', 'backspace'].includes(k)) prev();
   else if (/^[1-9]$/.test(k)) jumpTo(+k - 1);
   else handled = false;
@@ -1443,7 +1697,8 @@ function renderCenter(scrollTo) {
   if (!song) { wrap.innerHTML = ''; return; }
   $('#songTitle').textContent = song.title;
   const slides = parseSong(song);
-  const vb = !!song.book, isMed = !!song.media;
+  const vb = !!song.book, isMed = !!song.media, isBib = vb || !!song.joined;
+  if (!vb) { live.multi.clear(); live.multiMode = false; }
   const bgm = !song.virtual && song.bg && mediaMeta(song.bg);
   $('#songSub').textContent = isMed ? song.artist + (song.media.dur ? ' · ' + fmtTime(song.media.dur) : '') :
     [song.artist, slides.length + (vb ? ' versículos' : ' pantallas'), bgm ? 'fondo: ' + bgm.name : ''].filter(Boolean).join(' · ');
@@ -1456,8 +1711,9 @@ function renderCenter(scrollTo) {
   const m2 = vb && state.settings.bibleCmp && bibleMeta(state.settings.bibleCmp);
   $('#btnSwap').style.display = m2 ? '' : 'none';
   if (m2) $('#btnSwap').textContent = '⇄ Proyectar ' + m2.abbr;
-  wrap.classList.toggle('bible', vb);
-  wrap.classList.toggle('upper', !!state.settings.upper && !vb);
+  wrap.classList.toggle('bible', isBib);
+  wrap.classList.toggle('upper', !!state.settings.upper && !isBib);
+  updateMultiUI();
   thumbVars(wrap, song);
   if (isMed) {
     const m = song.media;
@@ -1488,7 +1744,9 @@ function markSlides(scroll) {
     el.classList.toggle('cued', !isLive && i === live.cued);
     const r = live.range, sl = r && r.id === live.selSong && parseSong(songById(live.selSong))[i];
     el.classList.toggle('inrange', !!(sl && sl.verse >= r.from && sl.verse <= r.to));
+    el.classList.toggle('multi', live.multi.has(i));
   });
+  $('#slides').classList.toggle('multimode', !!live.multiMode);
   if (scroll) {
     const i = live.selSong === live.song ? live.slide : live.cued;
     const el = wrap.children[i]; if (el) el.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
@@ -1497,8 +1755,43 @@ function markSlides(scroll) {
 }
 $('#slides').addEventListener('click', e => {
   const el = e.target.closest('.slide'); if (!el || !live.selSong) return;
-  live.cued = +el.dataset.i; markSlides(false);
+  const i = +el.dataset.i, song = songById(live.selSong);
+  if (song && song.book && (live.multiMode || e.ctrlKey || e.metaKey || e.shiftKey)) {
+    if (!live.multiMode) { live.multiMode = true; if (live.cued !== i && !live.multi.size) live.multi.add(live.cued); }
+    if (e.shiftKey && live.multiLast != null) { const a = Math.min(live.multiLast, i), b = Math.max(live.multiLast, i); for (let k = a; k <= b; k++) live.multi.add(k); }
+    else if (live.multi.has(i)) live.multi.delete(i); else live.multi.add(i);
+    live.multiLast = i; live.cued = i; updateMultiUI(); markSlides(false); return;
+  }
+  live.cued = i; markSlides(false);
 });
+function multiVerses() {
+  const song = live.selSong && songById(live.selSong); if (!song || !song.book) return [];
+  return [...live.multi].map(i => song.slides[i]?.verse).filter(Boolean).sort((a, b) => a - b);
+}
+function multiJoinedId() {
+  const song = songById(live.selSong); const vs = multiVerses();
+  return song && vs.length ? joinedId(song.ver, song.book, song.ch, vs) : null;
+}
+function updateMultiUI() {
+  const song = live.selSong && songById(live.selSong), vb = !!(song && song.book);
+  const n = live.multi.size;
+  const bm = $('#btnMulti'); bm.style.display = vb ? '' : 'none';
+  bm.classList.toggle('on', !!live.multiMode); bm.textContent = live.multiMode ? '☑ Terminar de elegir' : '☐ Elegir varios';
+  const bj = $('#btnJoinLive'); bj.style.display = vb && live.multiMode && n ? '' : 'none';
+  bj.textContent = '▶ Proyectar ' + n + (n === 1 ? ' versículo' : ' juntos');
+  $('#btnAddSet').textContent = vb && live.multiMode && n ? '+ Agregar ' + (n === 1 ? 'el versículo' : 'los ' + n + ' juntos') + ' a la lista' : '+ Agregar a la lista';
+}
+$('#btnMulti').onclick = () => {
+  live.multiMode = !live.multiMode;
+  if (live.multiMode && !live.multi.size && live.selSong) live.multi.add(live.cued);
+  if (!live.multiMode) live.multi.clear();
+  updateMultiUI(); markSlides(false);
+  if (live.multiMode) toast('Tocá los versículos que querés pasar juntos. Quedan marcados con ✓ verde.');
+};
+$('#btnJoinLive').onclick = () => {
+  const id = multiJoinedId(); if (!id || !songById(id)) return;
+  goLive(id, 0, null, true); toast('Proyectando ' + songById(id).title + ' en una sola pantalla', 'ok');
+};
 $('#slides').addEventListener('dblclick', e => {
   const el = e.target.closest('.slide'); if (!el || !live.selSong) return;
   goLive(live.selSong, +el.dataset.i, live.selItem);
@@ -1521,6 +1814,10 @@ $('#btnEdit').onclick = () => openEditor(live.selSong);
 $('#btnWarn').onclick = () => openEditor(live.selSong);
 $('#btnAddSet').onclick = () => {
   const s = live.selSong && songById(live.selSong); if (!s) return;
+  if (s.book && live.multiMode && live.multi.size) {
+    const id = multiJoinedId(); if (!id || !songById(id)) return;
+    addToSetlist(id); live.multi.clear(); live.multiMode = false; updateMultiUI(); markSlides(false); return;
+  }
   const sl = parseSong(s)[live.cued], r = live.range && live.range.id === s.id ? live.range : null;
   addToSetlist(s.id, null, s.book && sl ? { verse: r ? r.from : sl.verse, verse2: r ? r.to : null } : null);
 };
@@ -1659,6 +1956,7 @@ function openEditor(id) {
   $('#edSendLbl').textContent = isAdmin() ? 'Al guardar se publica para todos los que tienen el programa' : 'Al guardar se envía al encargado, que la revisa y la publica para todos';
   $('#edSender').style.display = isAdmin() ? 'none' : '';
   $('#edSender').value = state.settings.senderName || '';
+  $('#edPasteAuto').checked = !!state.settings.pegarOrdena;
   edPreview();
   openModal('#mEditor');
   setTimeout(() => (s ? $('#edText') : $('#edTitle')).focus(), 30);
@@ -1735,6 +2033,9 @@ $('#edSave').onclick = () => {
   const now = Date.now();
   let s = editingId && songById(editingId);
   const letra = upperLyrics($('#edText').value);
+  const igual = copiaDe(letra, s ? s.id : null);
+  if (igual && (!s || huellaLetra(s.text) !== huellaLetra(letra)) &&
+      !confirmBox('Ya tenés “' + igual.title + '” con exactamente la misma letra.\n\n¿Guardar igual esta como otra canción?\n(Tocá Cancelar para no repetirla.)')) return;
   if (s) Object.assign(s, { title, artist: $('#edArtist').value.trim(), text: letra, updated: now });
   else { s = { id: newId(), title, artist: $('#edArtist').value.trim(), text: letra, created: now, updated: now }; state.songs.push(s); }
   const bgSel = $('#edBg').value; if (bgSel) s.bg = bgSel; else delete s.bg;
@@ -1963,7 +2264,7 @@ $('#fileImport').onchange = async e => {
     } else {
       const now = Date.now();
       const t0 = text.replace(/\r/g, '');
-      txtSongs.push({ id: newId(), title: f.name.replace(/\.[^.]+$/, ''), artist: '', text: OrdenarLetra.yaOrdenada(t0) ? t0 : OrdenarLetra.ordenar(t0).text, created: now, updated: now });
+      txtSongs.push({ id: newId(), title: f.name.replace(/\.[^.]+$/, ''), artist: '', text: state.settings.pegarOrdena && !OrdenarLetra.yaOrdenada(t0) ? OrdenarLetra.ordenar(t0).text : t0.trim(), created: now, updated: now });
     }
   }
   if (txtSongs.length) { const r = mergeSongs(txtSongs); total.added += r.added; }
@@ -2081,6 +2382,30 @@ function bibleNeighbor(song, dir) {
     b += dir; c = dir > 0 ? 1 : (m.ch[b] || 0);
   }
   return null;
+}
+/* varios versículos juntos en UNA sola pantalla: id 'bibj|versión|libro|capítulo|5,6,7' */
+const SUP = '⁰¹²³⁴⁵⁶⁷⁸⁹';
+const supNum = n => String(n).replace(/\d/g, d => SUP[d]);
+function rangoTexto(vs) { // [5,6,7,9] -> "5-7, 9"
+  const out = []; let a = null, b = null;
+  for (const v of vs) { if (a == null) { a = b = v; continue; } if (v === b + 1) { b = v; continue; } out.push(a === b ? a : a + '-' + b); a = b = v; }
+  if (a != null) out.push(a === b ? a : a + '-' + b);
+  return out.join(', ');
+}
+function joinedId(ver, book, ch, verses) { return 'bibj|' + ver + '|' + book + '|' + ch + '|' + [...new Set(verses)].sort((x, y) => x - y).join(','); }
+function makeJoinedSong(id) {
+  if (virtualSongs.has(id)) return virtualSongs.get(id);
+  const [, ver, b, c, list] = id.split('|'); const book = +b, ch = +c;
+  const d = bibleData.get(ver); if (!d) { loadBible(ver).then(r => { if (r) { renderSetlist(); renderCenter(); } }); return null; }
+  const all = d.books[book]?.chapters[ch - 1]; if (!all) return null;
+  const vs = String(list || '').split(',').map(Number).filter(v => v >= 1 && all[v - 1]);
+  if (!vs.length) return null;
+  const meta = bibleMeta(ver), bname = BOOKS[book - 1].name, rango = rangoTexto(vs);
+  const text = vs.map(v => supNum(v) + ' ' + all[v - 1]).join('\n');
+  const slides = [{ label: 'Versículos ' + rango, part: 0, text, kind: 'biblia', verse: vs[0], ref: bname + ' ' + ch + ':' + rango + (meta ? '  ·  ' + meta.abbr : '') }];
+  const song = { id, virtual: true, joined: true, title: bname + ' ' + ch + ':' + rango, artist: (meta ? meta.name : '') + ' · ' + vs.length + ' versículos juntos', slides, bver: ver, bbook: book, bch: ch, verses: vs };
+  virtualSongs.set(id, song);
+  return song;
 }
 const bibleUI = { book: null };
 async function openBible(book, ch, verse = 1, project = false, verse2 = null, quiet = false) {
@@ -2463,6 +2788,8 @@ $('#btnBlack').onclick = () => toggleOverlay('negro');
 $('#btnWhite').onclick = () => toggleOverlay('blanco');
 $('#btnLogo').onclick = () => toggleOverlay('logo');
 $('#btnLetra').onclick = backToLyrics;
+$('#btnAviso').onclick = toggleAviso;
+$('#btnAvisoMas').onclick = () => abrirAvisos();
 // los botones no se quedan con el foco, así las flechas siguen pasando pantallas
 document.addEventListener('mouseup', e => { const b = e.target.closest('button'); if (b && !b.closest('.modal')) b.blur(); });
 
@@ -2543,8 +2870,8 @@ function renderMediaList() {
   if (!state.media.length) { box.innerHTML = '<div class="drophint" style="grid-column:1/-1">Todavía no hay imágenes ni videos.<br><span style="font-size:12px">Arrastralos acá o tocá + Subir</span></div>'; return; }
   box.innerHTML = state.media.map(m => `<div class="mcard" draggable="true" data-id="${m.id}" title="${esc(m.name)}">
       <div class="th" style="background-image:url('${m.thumb || ''}')"></div>
-      <span class="bd ${m.type === 'video' ? 'v' : ''}">${m.type === 'video' ? 'VIDEO ' + fmtTime(m.dur) : 'IMAGEN'}</span>
-      <div class="ops"><button data-madd title="Agregar a la lista del culto">+</button><button data-mdel title="Borrar">✕</button></div>
+      <span class="bd ${m.type === 'video' ? 'v' : ''}">${m.type === 'video' ? 'VIDEO ' + fmtTime(m.dur) : m.origen === 'fabrica' ? 'FONDO' : m.origen === 'iglesia' ? 'IGLESIA' : 'IMAGEN'}</span>
+      <div class="ops"><button data-madd title="Agregar a la lista del culto">+</button>${m.origen ? '' : '<button data-mdel title="Borrar">✕</button>'}</div>
       <div class="nm">${esc(m.name)}</div></div>`).join('');
   markMediaList();
 }
@@ -2632,8 +2959,9 @@ $('#slides').addEventListener('input', e => {
 /* fondo por canción en el editor */
 function fillBgSelect(val) {
   const sel = $('#edBg');
+  const grp = (lbl, list) => list.length ? `<optgroup label="${esc(lbl)}">` + list.map(m => `<option value="${m.id}">${m.type === 'video' ? '🎬 ' : '🖼 '}${esc(m.name)}</option>`).join('') + '</optgroup>' : '';
   sel.innerHTML = '<option value="">Fondo general (el de Configuración)</option>' +
-    state.media.map(m => `<option value="${m.id}">${m.type === 'video' ? '🎬 ' : '🖼 '}${esc(m.name)}</option>`).join('');
+    grp('Mis imágenes y videos', state.media.filter(m => !m.origen)) + grp('Fondos de la iglesia', state.media.filter(m => m.origen === 'iglesia')) + grp('Fondos de fábrica', state.media.filter(m => m.origen === 'fabrica'));
   sel.value = mediaMeta(val) ? val : '';
   edBgThumb();
 }
@@ -2698,15 +3026,17 @@ function queueSong(s) {
 let flushing = false;
 async function flushOutbox(announce) {
   if (flushing || !isServer() || !navigator.onLine || !(state.outbox || []).length) return;
-  flushing = true; let sent = 0;
+  flushing = true; let sent = 0, repetidas = 0;
   try {
     // de a 25 por vez (si la central es vieja y no entiende "enviarLote", va de a una)
     let lote = state.outbox.length > 1 && state.settings.loteOk !== false;
     while (state.outbox.length) {
       const grupo = state.outbox.slice(0, lote ? 25 : 1);
       try {
-        if (lote) await srvPost({ accion: 'enviarLote', items: grupo.map(it => ({ pid: it.pid, song: it.song, sender: it.sender || state.settings.senderName || '' })) });
-        else await srvPost({ accion: 'enviar', pid: grupo[0].pid, song: grupo[0].song, sender: grupo[0].sender || state.settings.senderName || '' });
+        let d;
+        if (lote) d = await srvPost({ accion: 'enviarLote', items: grupo.map(it => ({ pid: it.pid, song: it.song, sender: it.sender || state.settings.senderName || '' })) });
+        else d = await srvPost({ accion: 'enviar', pid: grupo[0].pid, song: grupo[0].song, sender: grupo[0].sender || state.settings.senderName || '' });
+        if (d && d.repetidas) repetidas += d.repetidas;
         const ids = new Set(grupo.map(g => g.pid));
         state.outbox = state.outbox.filter(x => !ids.has(x.pid)); sent += grupo.length; save(); updateStatus();
       } catch (e) {
@@ -2716,6 +3046,7 @@ async function flushOutbox(announce) {
     }
   } finally { flushing = false; updateStatus(); }
   if (sent) toast(sent === 1 ? 'Canción enviada al encargado para que la publique' : sent + ' canciones enviadas al encargado', 'ok');
+  if (repetidas) toast(repetidas + (repetidas === 1 ? ' canción ya estaba' : ' canciones ya estaban') + ' en la central con la misma letra: no se repiten', 'ok');
 }
 async function publishSong(s, pid) {
   try {
@@ -2738,7 +3069,7 @@ async function testAdmin(manual) {
   updateServerUI(); refreshInbox();
 }
 function updateServerUI() {
-  $('#btnAdmin').style.display = isAdmin() ? '' : 'none';
+  $('#btnAdmin').classList.toggle('oculto', !isAdmin());
   if ($('#mSettings.open')) {
     const s = state.settings;
     $('#sAdminLbl').textContent = s.adminKey ? (s.adminOk ? '✓ Sos administrador' : 'Sin verificar') : '';
@@ -2881,22 +3212,30 @@ $('#edText').addEventListener('paste', e => {
   const t = (e.clipboardData || window.clipboardData)?.getData('text') || '';
   const ta = $('#edText');
   const todo = !ta.value.trim() || (ta.selectionStart === 0 && ta.selectionEnd === ta.value.length);
-  if (!todo || OrdenarLetra.yaOrdenada(t) || t.split('\n').filter(l => l.trim()).length < 4) return;
-  e.preventDefault();
-  ordenarEditor(t);
+  const lineas = t.split('\n').filter(l => l.trim()).length;
+  if (state.settings.pegarOrdena && todo && !OrdenarLetra.yaOrdenada(t) && lineas >= 4) { e.preventDefault(); ordenarEditor(t); return; }
+  // se pega tal cual, en el mismo orden
+  if (todo && lineas > 8 && !/\n\s*\n/.test(t.replace(/\r/g, ''))) setTimeout(() => toast('Pegada tal cual. Si querés partirla en pantallas, tocá “Dividir cada 4 líneas” (es opcional).'), 60);
 });
+$('#edPasteAuto').addEventListener('change', e => { state.settings.pegarOrdena = e.target.checked; save(); });
 $('#edAuto').onclick = () => {
   const t = $('#edText').value; if (!t.trim()) { toast('Primero pegá o escribí la letra'); return; }
   if (OrdenarLetra.yaOrdenada(t) && !confirmBox('La letra ya tiene partes marcadas. ¿Ordenarla de nuevo desde cero?')) return;
   ordenarEditor(t);
 };
 $('#edFile').onclick = () => {
-  const inp = document.createElement('input'); inp.type = 'file'; inp.accept = '.txt,text/plain';
+  const inp = document.createElement('input'); inp.type = 'file'; inp.multiple = true;
+  inp.accept = '.txt,text/plain,image/*,video/*';
   inp.onchange = async () => {
-    const f = inp.files[0]; if (!f) return;
+    const files = [...inp.files]; if (!files.length) return;
+    const imgs = files.filter(f => /^image\//.test(f.type)), vids = files.filter(f => /^video\//.test(f.type));
+    const txts = files.filter(f => !imgs.includes(f) && !vids.includes(f));
+    if (vids.length) { LeerLetra.desdeVideo(vids[0]); return; }
+    if (imgs.length) { LeerLetra.desdeImagenes(imgs); return; }
+    const f = txts[0];
     const t = (await readTextSmart(f)).replace(/\r/g, '');
     if (!$('#edTitle').value.trim()) $('#edTitle').value = f.name.replace(/\.[^.]+$/, '');
-    if (OrdenarLetra.yaOrdenada(t)) setEditorText(t); else ordenarEditor(t);
+    if (state.settings.pegarOrdena && !OrdenarLetra.yaOrdenada(t)) ordenarEditor(t); else setEditorText(t.trim());
   };
   inp.click();
 };
@@ -2955,6 +3294,7 @@ function applyEstilo(est) {
 /* ---------------- Panel de administrador ---------------- */
 const adm = { tab: 'songs', data: null, filter: 'pendiente', q: '', sel: null, aSel: null, loading: false };
 const ESTADOS = { pendiente: 'Recibidas', guardada: 'Guardadas', publicada: 'Publicadas', rechazada: 'Rechazadas' };
+const FILTROS_EXTRA = { copia: 'Copias idénticas', local: 'Solo en mi programa' };
 async function loadAdmin() {
   if (!isAdmin()) return;
   adm.loading = true;
@@ -2963,9 +3303,27 @@ async function loadAdmin() {
     const items = [];
     for (const r of d.recibidas || []) if (['pendiente', 'guardada', 'rechazada'].includes(r.state)) items.push(Object.assign({ key: r.pid }, r));
     for (const p of d.publicadas || []) if (!p.deleted) items.push(Object.assign({ key: 'pub:' + p.id, state: 'publicada', date: p.updated, sender: '' }, p));
-    // marcar parecidas
-    for (const it of items) { it._t = norm(it.title).replace(/ /g, ''); it._l = new Set(String(it.text).split('\n').map(l => norm(l)).filter(l => l.length > 6)); }
-    for (const it of items) it.similar = items.filter(o => o !== it && parecidas(it, o)).map(o => o.key);
+    // copias idénticas (misma letra): queda la publicada o la más vieja; las otras son copias
+    for (const it of items) it._h = huellaLetra(it.text);
+    const grupos = new Map();
+    for (const it of items) if (it._h.length >= 12 && it.state !== 'rechazada') { if (!grupos.has(it._h)) grupos.set(it._h, []); grupos.get(it._h).push(it); }
+    for (const g of grupos.values()) {
+      if (g.length < 2) continue;
+      g.sort((a, b) => (b.state === 'publicada') - (a.state === 'publicada') || (a.date || 0) - (b.date || 0));
+      g.forEach(x => { x.identicas = g.filter(o => o !== x).map(o => o.key); });
+      for (const x of g.slice(1)) if (x.state !== 'publicada') x.copiaDe = g[0].key;
+    }
+    // canciones que están en mi programa y no en la central
+    const pubH = new Set(items.filter(i => i.state === 'publicada').map(i => i._h)), recH = new Set(items.filter(i => i.state !== 'publicada').map(i => i._h));
+    const pubIds = new Set(items.filter(i => i.state === 'publicada').map(i => i.id));
+    for (const so of activeSongs()) {
+      const h = huellaLetra(so.text); if (h.length < 12 || pubH.has(h) || pubIds.has(so.id)) continue;
+      items.push({ key: 'loc:' + so.id, id: so.id, title: so.title, artist: so.artist || '', text: so.text, state: 'local', date: so.updated, sender: '', enviada: recH.has(h), _h: h });
+    }
+    // marcar parecidas (las de mi programa solo se comparan con las de la central, para que sea rápido)
+    for (const it of items) { it._t = norm(it.title).replace(/ /g, ''); it._l = new Set(String(it.text).split('\n').map(l => norm(l)).filter(l => l.length > 6)); it.identicas ||= []; }
+    const central = items.filter(i => i.state !== 'local');
+    for (const it of items) it.similar = (it.state === 'local' ? central : items).filter(o => o !== it && !it.identicas.includes(o.key) && o._h !== it._h && parecidas(it, o)).map(o => o.key);
     adm.data = { items, avisos: d.avisos || [], estilo: d.estilo };
     const pend = items.filter(i => i.state === 'pendiente').length;
     const c = $('#admCnt'); c.textContent = pend; c.style.display = pend ? '' : 'none';
@@ -2994,22 +3352,25 @@ function renderAdmin() {
   else if (adm.tab === 'avisos') renderAdmAvisos();
   else renderAdmAjustes();
 }
+function admEnFiltro(i, f) { return f === 'copia' ? !!i.copiaDe : i.state === f; }
 function admVisible() {
   const q = norm(adm.q);
-  return adm.data.items.filter(i => i.state === adm.filter && (!q || norm(i.title + ' ' + i.artist + ' ' + i.sender).includes(q)))
+  return adm.data.items.filter(i => admEnFiltro(i, adm.filter) && (!q || norm(i.title + ' ' + i.artist + ' ' + i.sender).includes(q)))
     .sort((a, b) => adm.filter === 'pendiente' ? a.date - b.date : a.title.localeCompare(b.title, 'es'));
 }
 function renderAdmSongs() {
   const items = adm.data.items, vis = admVisible();
-  if (!items.find(i => i.key === adm.sel) || items.find(i => i.key === adm.sel).state !== adm.filter) adm.sel = vis[0]?.key || null;
-  const cnt = st => items.filter(i => i.state === st).length;
+  if (!items.find(i => i.key === adm.sel) || !admEnFiltro(items.find(i => i.key === adm.sel), adm.filter)) adm.sel = vis[0]?.key || null;
+  const cnt = st => items.filter(i => admEnFiltro(i, st)).length;
+  const todos = Object.assign({}, ESTADOS, FILTROS_EXTRA);
   $('#admBody').innerHTML = `<div class="admgrid">
     <div class="admleft">
-      <div class="chips">${Object.entries(ESTADOS).map(([k, v]) => `<button data-f="${k}" class="${adm.filter === k ? 'on' : ''}">${v}<span class="n">${cnt(k)}</span></button>`).join('')}</div>
+      <div class="chips">${Object.entries(todos).map(([k, v]) => `<button data-f="${k}" class="${adm.filter === k ? 'on' : ''}" ${k === 'copia' ? 'title="Canciones que llegaron con exactamente la misma letra que otra"' : k === 'local' ? 'title="Canciones que tenés en tu programa y no están publicadas"' : ''}>${v}<span class="n">${cnt(k)}</span></button>`).join('')}</div>
       <input type="search" id="admQ" placeholder="Buscar por nombre, cantante o quién la envió…" value="${esc(adm.q)}">
-      ${(adm.filter === 'pendiente' || adm.filter === 'guardada') && vis.length > 1 ? `<button id="admBulk" title="Publica todas las que se ven en la lista (usá el buscador para elegir, por ejemplo, las de una persona)">✓ Publicar las ${vis.length} de la lista</button>` : ''}
+      ${(adm.filter === 'pendiente' || adm.filter === 'guardada' || adm.filter === 'local') && vis.length > 1 ? `<button id="admBulk" title="Publica todas las que se ven en la lista (usá el buscador para elegir, por ejemplo, las de una persona)">✓ Publicar las ${vis.length} de la lista</button>` : ''}
+      ${adm.filter === 'copia' && vis.length ? `<button id="admBulkCopias" class="danger" title="Las pasa a Rechazadas: la original queda como está">🗑 Descartar las ${vis.length} copias idénticas</button>` : ''}
       <div class="admlist" id="admList">${vis.length ? vis.map(i => `<div class="aitem${i.key === adm.sel ? ' sel' : ''}" data-key="${esc(i.key)}">
-        <div class="t">${esc(i.title)}${i.similar.length ? '<span class="tagp par" title="Hay canciones parecidas">parecida</span>' : ''}</div>
+        <div class="t">${esc(i.title)}${i.copiaDe ? '<span class="tagp copia" title="Tiene exactamente la misma letra que otra">copia idéntica</span>' : ''}${i.similar.length ? '<span class="tagp par" title="Hay canciones parecidas">parecida</span>' : ''}</div>
         <div class="a">${[i.artist, i.sender ? 'de ' + i.sender : '', fmtFecha(i.date)].filter(Boolean).map(esc).join(' · ')}</div></div>`).join('')
         : '<div class="empty">No hay canciones acá.</div>'}</div>
     </div>
@@ -3024,12 +3385,17 @@ function renderAdmDetail() {
     pendiente: '<button class="primary" data-act="publicar">✓ Publicar para todos</button><button data-act="guardar">Guardar para publicar otro día</button><span style="flex:1"></span><button class="danger" data-act="rechazar">Rechazar</button>',
     guardada: '<button class="primary" data-act="publicar">✓ Publicar para todos</button><button data-act="guardar">Guardar cambios</button><span style="flex:1"></span><button class="danger" data-act="eliminar">Eliminar</button>',
     publicada: '<button class="primary" data-act="republicar">✓ Guardar cambios (se actualiza para todos)</button><span style="flex:1"></span><button class="danger" data-act="despublicar">Quitar la publicación</button>',
-    rechazada: '<button data-act="guardar">Recuperar (pasa a Guardadas)</button><span style="flex:1"></span><button class="danger" data-act="eliminar">Eliminar</button>'
+    rechazada: '<button data-act="guardar">Recuperar (pasa a Guardadas)</button><span style="flex:1"></span><button class="danger" data-act="eliminar">Eliminar</button>',
+    local: '<button class="primary" data-act="publicar">✓ Publicar para todos</button>'
   }[it.state];
+  const orig = it.copiaDe && adm.data.items.find(i => i.key === it.copiaDe);
+  const ests = Object.assign({ local: 'En mi programa' }, ESTADOS);
   box.innerHTML = `
-    <div class="ibnote"><span class="tagp ${it.state}">${esc(ESTADOS[it.state].replace(/s$/, ''))}</span>
+    <div class="ibnote"><span class="tagp ${it.state}">${esc(ests[it.state].replace(/s$/, ''))}</span>
       ${it.sender ? ' Enviada por <b>' + esc(it.sender) + '</b>' : ''}${it.date ? ' · ' + esc(fmtFecha(it.date)) : ''}
-      ${it.state === 'publicada' ? ' · La tienen todos los programas.' : ''}</div>
+      ${it.state === 'publicada' ? ' · La tienen todos los programas.' : ''}${it.state === 'local' ? (it.enviada ? ' · Ya está en Recibidas o Guardadas.' : ' · Está en tu programa pero no en la central.') : ''}</div>
+    ${orig ? `<div class="ibnote" style="border-left:4px solid #a855f7"><b>📑 Copia idéntica</b> de “${esc(orig.title)}” (${esc(ests[orig.state].replace(/s$/, '').toLowerCase())}). Tiene exactamente la misma letra: no hace falta publicarla de nuevo.
+      <div class="inline" style="margin-top:8px"><button class="danger" data-act="rechazar">Descartar esta copia</button><button data-goto="${esc(orig.key)}">Ver la original</button></div></div>` : ''}
     <div class="edrow"><div class="field"><label>Nombre de la canción</label><input id="admTitle" value="${esc(it.title)}"></div>
       <div class="field"><label>Cantante o versión</label><input id="admArtist" value="${esc(it.artist || '')}" placeholder="Ej.: Oasis Ministry, versión en vivo"></div></div>
     <div class="inline" style="margin:-6px 0 10px"><button id="admAddArtist" class="ghost" title="Pone el cantante entre paréntesis en el nombre">+ Poner el cantante en el nombre</button>
@@ -3040,8 +3406,20 @@ function renderAdmDetail() {
     ${sims.length ? `<div class="simbox"><h4 style="margin:0 0 8px;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--purple)">Canciones parecidas (${sims.length})</h4>
       ${sims.map(o => `<div class="sim"><div class="info"><div class="t">${esc(o.title)} <span class="tagp ${o.state}">${esc(ESTADOS[o.state].replace(/s$/, ''))}</span></div>
         <div class="a">${[o.artist, o.sender ? 'de ' + o.sender : '', parseSong({ id: '__s', text: o.text }).length + ' pantallas'].filter(Boolean).map(esc).join(' · ')}</div></div>
-        <button data-goto="${esc(o.key)}">Ver</button></div>`).join('')}
-      <div class="muted" style="font-size:12px">Compará las dos y dejá publicada la mejor, o publicá las dos con nombres distintos.</div></div>` : ''}`;
+        <button data-cmp="${esc(o.key)}">Comparar</button><button data-goto="${esc(o.key)}">Ver</button></div>`).join('')}
+      <div class="muted" style="font-size:12px">Compará las dos y dejá publicada la mejor, o publicá las dos con nombres distintos.</div></div>` : ''}
+    <div id="admCmp"></div>`;
+}
+// muestra dos canciones una al lado de la otra; lo que está en una sola se marca
+function admComparar(a, b) {
+  const lin = t => String(t).split('\n'), n = l => norm(l);
+  const sa = new Set(lin(a.text).map(n)), sb = new Set(lin(b.text).map(n));
+  const col = (x, otro) => lin(x.text).map(l => { const k = n(l); const dif = k && !otro.has(k) && !/^\[/.test(l.trim()); return `<div style="${dif ? 'background:#fff1c2;border-radius:4px;' : ''}min-height:1.3em;padding:0 4px">${esc(l) || '&nbsp;'}</div>`; }).join('');
+  $('#admCmp').innerHTML = `<div class="card" style="margin-top:14px"><h4>Comparación lado a lado <span class="muted" style="font-weight:400;font-size:12px">· en amarillo lo que no está en la otra</span></h4>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;font:12.5px/1.45 Consolas,monospace">
+      <div><b style="font-family:inherit">${esc(a.title)}</b><div class="muted" style="font-size:11px;margin-bottom:6px">${esc(a.artist || '')}</div>${col(a, sb)}</div>
+      <div><b style="font-family:inherit">${esc(b.title)}</b><div class="muted" style="font-size:11px;margin-bottom:6px">${esc(b.artist || '')}</div>${col(b, sa)}</div></div></div>`;
+  $('#admCmp').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
 }
 function admSong(it) {
   return { id: it.id || newId(), title: $('#admTitle').value.trim() || it.title, artist: $('#admArtist').value.trim(), text: $('#admText').value };
@@ -3053,7 +3431,7 @@ async function admAction(act) {
   try {
     if (act === 'publicar' || act === 'republicar') { if (!await publishSong(song, pid)) return; adm.filter = 'publicada'; adm.sel = 'pub:' + song.id; }
     if (act === 'guardar') { await srvPost({ accion: 'guardar', clave, pid: pid || ('g-' + song.id), song }); toast('Guardada para publicar otro día', 'ok'); adm.filter = 'guardada'; adm.sel = pid || ('g-' + song.id); }
-    if (act === 'rechazar') { if (!confirmBox('¿Rechazar “' + song.title + '”? Queda en Rechazadas por si cambiás de idea.')) return; await srvPost({ accion: 'rechazar', clave, pid }); toast('Rechazada'); }
+    if (act === 'rechazar') { if (!it.copiaDe && !confirmBox('¿Rechazar “' + song.title + '”? Queda en Rechazadas por si cambiás de idea.')) return; await srvPost({ accion: 'rechazar', clave, pid }); toast(it.copiaDe ? 'Copia descartada' : 'Rechazada'); }
     if (act === 'eliminar') { if (!confirmBox('¿Eliminar “' + song.title + '” de la central? No se puede deshacer.')) return; await srvPost({ accion: 'eliminar', clave, pid }); toast('Eliminada'); }
     if (act === 'despublicar') {
       if (!confirmBox('¿Quitar “' + song.title + '” para todos? Se borra de los programas y queda en Guardadas para publicarla otro día.')) return;
@@ -3113,6 +3491,14 @@ $('#admBody').addEventListener('click', async e => {
   const f = t.closest('[data-f]'); if (f) { adm.filter = f.dataset.f; adm.sel = null; renderAdmSongs(); return; }
   const ai = t.closest('.aitem[data-key]'); if (ai) { adm.sel = ai.dataset.key; $$('#admList .aitem').forEach(x => x.classList.toggle('sel', x === ai)); renderAdmDetail(); return; }
   const go = t.closest('[data-goto]'); if (go) { const o = adm.data.items.find(i => i.key === go.dataset.goto); if (o) { adm.filter = o.state; adm.sel = o.key; adm.q = ''; renderAdmSongs(); } return; }
+  const cmp = t.closest('[data-cmp]'); if (cmp) { const a = adm.data.items.find(i => i.key === adm.sel), b = adm.data.items.find(i => i.key === cmp.dataset.cmp); if (a && b) admComparar(a, b); return; }
+  if (t.id === 'admBulkCopias') {
+    const vis = admVisible().filter(i => i.pid);
+    if (!confirmBox('¿Descartar las ' + vis.length + ' copias idénticas? Pasan a Rechazadas; las originales no se tocan.')) return;
+    t.disabled = true; let n = 0;
+    for (const i of vis) { try { await srvPost({ accion: 'rechazar', clave: state.settings.adminKey, pid: i.pid }); n++; t.textContent = 'Descartando ' + n + ' de ' + vis.length + '…'; } catch (err) { console.warn(err); } }
+    toast(n + ' copias descartadas', 'ok'); await loadAdmin(); return;
+  }
   const act = t.closest('[data-act]'); if (act) { act.disabled = true; await admAction(act.dataset.act); return; }
   if (t.id === 'admBulk') {
     const vis = admVisible();
@@ -3281,7 +3667,9 @@ const LectorParadox = (() => {
     const mb = mbBuf ? new Uint8Array(mbBuf) : null;
     const recSize = dv.getUint16(0, true), headSize = dv.getUint16(2, true), blockSize = u[5];
     const firstBlock = dv.getUint16(14, true), nf = dv.getUint16(33, true);
-    if (headSize !== 0x800 || blockSize < 1 || blockSize > 4 || nf < 1 || nf > 255 || recSize < 1) throw new Error('no reconozco el archivo Songs.DB de EasyWorship 2009');
+    // Paradox 3, 4, 5 y 7 (EasyWorship 2009, 2007 y anteriores): el encabezado mide 2, 4, 6… KB y los bloques 1 a 32 KB
+    if (headSize < 0x800 || headSize % 0x800 || headSize > 0x10000 || ![1, 2, 3, 4, 8, 16, 32].includes(blockSize) || nf < 1 || nf > 255 || recSize < 1) throw new Error('no reconozco el archivo Songs.DB de EasyWorship');
+    if (headSize > u.length) throw new Error('el archivo Songs.DB está incompleto');
     const finfo = []; for (let i = 0; i < nf; i++) finfo.push({ type: u[120 + i * 2], size: u[121 + i * 2] });
     let names = null;
     for (const tn of [261, 79]) { // el largo del nombre de tabla cambia según la versión de Paradox
@@ -3289,6 +3677,14 @@ const LectorParadox = (() => {
       if (pos >= headSize) continue;
       const n = dec.decode(u.subarray(pos, headSize)).split('\u0000').slice(0, nf);
       if (n.some(x => /^title$/i.test(x))) { names = n; break; }
+    }
+    if (!names) { // versiones viejas: se busca la lista de nombres de columnas en todo el encabezado
+      const okName = x => /^[\x20-\x7e]{1,40}$/.test(x);
+      for (let pos = 120 + nf * 2; pos < headSize && !names; pos++) {
+        if (u[pos - 1] !== 0 || !u[pos]) continue;
+        const n = dec.decode(u.subarray(pos, Math.min(headSize, pos + nf * 42))).split('\u0000').slice(0, nf);
+        if (n.length === nf && n.every(okName) && n.some(x => /^title$/i.test(x))) names = n;
+      }
     }
     if (!names) throw new Error('el archivo Songs.DB no tiene la columna Title');
     let off = 0; finfo.forEach((f, i) => { f.name = names[i] || ''; f.off = off; off += f.size; });
@@ -3453,7 +3849,7 @@ const ew = { perfiles: [], pi: 0, filtro: 'nueva', q: '', sel: null, marcadas: n
 function ewPaso1(msg) {
   $('#ewFoot').style.display = 'none';
   $('#ewBody').innerHTML = `<div class="ewsteps">
-    <p>Si en tu computadora tenés <b>EasyWorship</b> (2009, 6 o 7), el programa puede leer todas las canciones que ya están escritas ahí y agregarlas acá. EasyWorship no se toca: solo se leen sus archivos.</p>
+    <p>Si en tu computadora tenés <b>EasyWorship</b> (2009 o anteriores como 2007, o los nuevos 6 y 7), el programa puede leer todas las canciones que ya están escritas ahí y agregarlas acá. EasyWorship no se toca: solo se leen sus archivos.</p>
     <ol>
       <li>Cerrá EasyWorship si está abierto.</li>
       <li>Tocá <b>Elegir la carpeta de EasyWorship</b> y buscá la carpeta <b>Softouch</b>. Normalmente está en<br><code>C:\\Users\\Public\\Documents\\Softouch</code><br><span class="muted">(Este equipo › Disco local C: › Usuarios › Acceso público › Documentos públicos › Softouch)</span></li>
@@ -3486,11 +3882,13 @@ function ewPrepararPerfil() {
   const locales = activeSongs(); const porTitulo = new Map();
   for (const s of locales) { const k = norm(s.title); if (!porTitulo.has(k)) porTitulo.set(k, []); porTitulo.get(k).push(s); }
   const vistos = new Set(); const textoN = t => norm(t.replace(/^\s*\[[^\]]*\]\s*$/gm, ''));
+  const huellas = new Set(locales.map(s => huellaLetra(s.text)).filter(h => h.length >= 12));
   ew.lista = p.canciones.map((c, i) => {
     const k = norm(c.title), kt = textoN(c.text);
     let estado = 'nueva';
     if (vistos.has(k + '|' + kt)) estado = 'repe';
     else if (porTitulo.has(k)) estado = porTitulo.get(k).some(s => textoN(s.text) === kt) ? 'tengo' : 'distinta';
+    else if (huellas.has(huellaLetra(c.text))) estado = 'tengo'; // misma letra con otro nombre
     vistos.add(k + '|' + kt);
     return Object.assign({ i, estado }, c);
   });
@@ -3596,10 +3994,13 @@ const TUTORIALES = [
       <li>Tocá <b>Abrir proyector</b> (arriba). En el programa instalado se abre solo a pantalla completa en el proyector. En el navegador, arrastrá la ventana al proyector y hacé clic en el cartel de pantalla completa (o apretá F11).</li>
       <li>Si el proyector aparece en el monitor equivocado (a veces se pasa solo al 1), andá a <b>⚙ Configuración › Proyector y apariencia</b> y elegí el monitor. <b>Identificar pantallas</b> muestra un número grande en cada una para saber cuál es cuál.</li>
       <li>Buscá una canción abajo, en Recursos: aparece en Vista previa. Hacé doble clic en una pantalla o tocá <b>Al aire</b>: ya se ve en el proyector.</li></ol>
-    <div class="tip">Podés agrandar o achicar cualquier panel arrastrando las rayitas que los separan. Doble clic en una raya los vuelve al tamaño original.</div>
+    <div class="tip">Podés agrandar o achicar cualquier panel arrastrando las barras que los separan (desde cualquier parte de la barra, sin límite). Doble clic en una barra la vuelve al tamaño original. Las flechas ↑ ↓ funcionan en el panel donde hiciste clic.</div>
+    <div class="tip">Lo que está <b>en vivo</b> se marca en <b>azul</b>. El <b>rojo</b> marca solo las palabras que pueden estar mal escritas.</div>
     <h3>Los botones de arriba</h3>
     <ul><li><b>🏠 Inicio</b>: avisos del encargado y novedades.</li>
       <li><b>Negro</b>, <b>Blanco</b>, <b>Logo</b>: tapan la letra (para la oración, la predicación, etc.). <b>Letra</b> vuelve a mostrarla.</li>
+      <li><b>Aviso</b> (tecla ${K('aviso')}): muestra el aviso elegido. <b>Galería</b>: elegir, escribir o subir avisos.</li>
+      <li><b>💾 Guardar</b>: el programa queda como lo dejaste. En Configuración está <b>Restablecer</b>.</li>
       <li><b>⟳ Actualizar</b>: baja las canciones nuevas de la iglesia (también lo hace solo cuando hay internet).</li>
       <li><b>⚙ Configuración</b>: cómo se ve la letra, logo, atajos de teclado, Biblias y más.</li></ul>`],
   ['proyectar', '▶ Proyectar canciones', () => `<h2>Proyectar canciones</h2>
@@ -3637,7 +4038,8 @@ const TUTORIALES = [
     <div class="warn">Usá videos en formato <b>MP4</b>. Las imágenes y videos quedan guardados en esa computadora: en otra hay que subirlos de nuevo.</div>`],
   ['escribir', '✎ Escribir y editar canciones', () => `<h2>Escribir y editar canciones</h2>
     <ol><li>Tocá <b>+ Nueva</b>. Poné el nombre y, si sabés, el cantante.</li>
-      <li>Pegá o escribí la letra. Si la copiaste de internet, <b>se ordena sola</b>: detecta los coros y arma pantallas de 3 o 4 líneas. Revisala (<kbd>Ctrl</kbd>+<kbd>Z</kbd> la deja como estaba).</li>
+      <li>Pegá o escribí la letra. Queda <b>tal cual la pegaste</b>, en el mismo orden. Si querés partirla en pantallas, tocá <b>Dividir cada 4 líneas</b> o <b>✨ Ordenar automáticamente</b> (es opcional; <kbd>Ctrl</kbd>+<kbd>Z</kbd> la deja como estaba).</li>
+      <li>¿Tenés la letra en fotos o en un video con letra? Tocá <b>📄 Desde archivo, imagen o video</b>: se escribe sola, en el orden de las imágenes o del video (necesita el programa instalado en Windows).</li>
       <li>Cada parte va entre corchetes, por ejemplo <b>[Coro]</b> o <b>[Estrofa 1]</b>. Una línea en blanco pasa a la siguiente pantalla. A la derecha ves cómo queda.</li>
       <li>Tocá <b>Guardar</b>.</li></ol>
     <h3>Ortografía</h3>
@@ -3792,6 +4194,7 @@ $('#slides').addEventListener('dragstart', e => {
   const el = e.target.closest('.slide'); const song = songById(live.selSong);
   if (!el || !song) { return; }
   e_isSlideDrag = true; el.classList.add('dragging');
+  if (song.book && live.multi.size > 1 && live.multi.has(+el.dataset.i)) { e.dataTransfer.setData('text/pn-song', multiJoinedId()); e.dataTransfer.effectAllowed = 'copy'; return; }
   e.dataTransfer.setData('text/pn-song', song.id);
   const sl = parseSong(song)[+el.dataset.i];
   if (song.book && sl && sl.verse) e.dataTransfer.setData('text/pn-verse', String(sl.verse));
@@ -3872,32 +4275,111 @@ $('#mList').addEventListener('contextmenu', e => {
   ctxMenu(e, [{ label: '▶ Proyectar', fn: () => goLive('med|' + id, 0, null) }, { label: '+ Agregar a la lista del culto', fn: () => addToSetlist('med|' + id) }, '-', { label: 'Borrar…', danger: true, fn: () => deleteMedia(id) }]);
 });
 
-/* ---------------- Paneles que se agrandan o achican ---------------- */
-(function paneles() {
+/* ---------------- Paneles que se agrandan o achican ----------------
+   Se agarran desde cualquier parte de la barra y no tienen topes: un panel puede
+   quedar del tamaño que se quiera (hasta casi desaparecer). Doble clic en la barra
+   vuelve ese panel a su tamaño original. */
+const PANEL_VARS = { L: ['colL', '--colL'], R: ['colR', '--colR'], H: ['resH', '--resH'], PV: ['pvMonH', '--pvMonH'], LV: ['lvMonH', '--lvMonH'], RS: ['rsideW', '--rsideW'] };
+function aplicarPaneles() {
   const root = document.documentElement, st = state.settings;
-  const aplicar = () => {
-    if (st.colL) root.style.setProperty('--colL', st.colL + 'px');
-    if (st.colR) root.style.setProperty('--colR', st.colR + 'px');
-    if (st.resH) root.style.setProperty('--resH', st.resH + 'px');
-  };
-  aplicar();
+  for (const k in PANEL_VARS) { const [key, v] = PANEL_VARS[k]; if (st[key] != null) root.style.setProperty(v, st[key] + 'px'); else root.style.removeProperty(v); }
+}
+(function paneles() {
+  const st = state.settings;
+  aplicarPaneles();
+  const clamp = (v, a, b) => Math.round(Math.max(a, Math.min(b, v)));
   $$('[data-split]').forEach(sp => sp.addEventListener('pointerdown', e => {
+    if (e.button !== 0) return;
     e.preventDefault(); sp.setPointerCapture(e.pointerId); sp.classList.add('drag');
-    const kind = sp.dataset.split; document.body.classList.add('resizing'); if (kind === 'H') document.body.classList.add('v');
+    const kind = sp.dataset.split, vert = kind === 'H' || kind === 'PV' || kind === 'LV';
+    document.body.classList.add('resizing', vert ? 'v' : 'h');
     const x0 = e.clientX, y0 = e.clientY;
-    const w0 = kind === 'L' ? $('#schedCol').getBoundingClientRect().width : $('#rightCol').getBoundingClientRect().width;
+    const top = $('#topArea').getBoundingClientRect(), main = $('#ewMain').getBoundingClientRect();
+    const wL = $('#schedCol').getBoundingClientRect().width, wR = $('#rightCol').getBoundingClientRect().width;
     const h0 = $('#resources').getBoundingClientRect().height;
+    const pane = sp.closest('.pane'), rs = pane && pane.querySelector('.rside');
+    const rs0 = rs ? rs.getBoundingClientRect().width : 0, paneW = pane ? pane.getBoundingClientRect().width : 0;
+    const mon = kind === 'PV' ? $('#pvMonitor') : kind === 'LV' ? $('#monitor') : null;
+    const m0 = mon ? mon.getBoundingClientRect().height : 0;
+    const resto = mon ? (kind === 'PV' ? $('#slidesWrap') : $('#liveWrap')).getBoundingClientRect().height : 0; // la salida crece hasta ocupar todo el panel
+    const gaps = 24; // las dos barras del medio
     const move = ev => {
-      if (kind === 'L') st.colL = Math.round(Math.max(180, Math.min(520, w0 + ev.clientX - x0)));
-      else if (kind === 'R') st.colR = Math.round(Math.max(280, Math.min(760, w0 - (ev.clientX - x0))));
-      else st.resH = Math.round(Math.max(150, Math.min(innerHeight - 330, h0 - (ev.clientY - y0))));
-      aplicar();
+      const dx = ev.clientX - x0, dy = ev.clientY - y0;
+      if (kind === 'L') st.colL = clamp(wL + dx, 0, top.width - gaps - (st.colR != null ? st.colR : wR));
+      else if (kind === 'R') st.colR = clamp(wR - dx, 0, top.width - gaps - (st.colL != null ? st.colL : wL));
+      else if (kind === 'H') st.resH = clamp(h0 - dy, 0, main.height - 12);
+      else if (kind === 'RS') st.rsideW = clamp(rs0 + dx, 0, paneW - 10);
+      else if (mon) st[kind === 'PV' ? 'pvMonH' : 'lvMonH'] = clamp(m0 - dy, 0, m0 + resto);
+      aplicarPaneles();
     };
-    const up = () => { sp.classList.remove('drag'); document.body.classList.remove('resizing', 'v'); sp.removeEventListener('pointermove', move); sp.removeEventListener('pointerup', up); save(); };
-    sp.addEventListener('pointermove', move); sp.addEventListener('pointerup', up);
+    const up = () => {
+      sp.classList.remove('drag'); document.body.classList.remove('resizing', 'v', 'h');
+      sp.removeEventListener('pointermove', move); sp.removeEventListener('pointerup', up); sp.removeEventListener('pointercancel', up);
+      save();
+    };
+    sp.addEventListener('pointermove', move); sp.addEventListener('pointerup', up); sp.addEventListener('pointercancel', up);
   }));
-  $$('[data-split]').forEach(sp => sp.addEventListener('dblclick', () => { delete st.colL; delete st.colR; delete st.resH; ['--colL', '--colR', '--resH'].forEach(v => root.style.removeProperty(v)); save(); toast('Paneles a su tamaño original'); }));
+  $$('[data-split]').forEach(sp => sp.addEventListener('dblclick', () => {
+    const k = sp.dataset.split, keys = k === 'L' || k === 'R' ? ['colL', 'colR'] : [PANEL_VARS[k][0]];
+    keys.forEach(x => delete st[x]); aplicarPaneles(); save(); toast('Ese panel volvió a su tamaño original');
+  }));
+  // si la ventana se achica, que los paneles laterales no tapen todo
+  window.addEventListener('resize', () => {
+    const w = $('#topArea').getBoundingClientRect().width;
+    if (st.colL != null && st.colR != null && st.colL + st.colR > w - 24) {
+      const f = Math.max(0, w - 24) / (st.colL + st.colR); st.colL = Math.round(st.colL * f); st.colR = Math.round(st.colR * f); aplicarPaneles();
+    }
+  });
 })();
+
+/* ---------------- Panel elegido: las flechas ↑ ↓ funcionan en el panel donde hiciste clic ---------------- */
+const PANELES = { schedCol: 'lista', center: 'previa', rightCol: 'vivo', resources: 'recursos' };
+let panelActivo = 'vivo';
+function marcarPanel(p) {
+  panelActivo = p;
+  for (const id in PANELES) $('#' + id).classList.toggle('activo', PANELES[id] === p);
+}
+document.addEventListener('pointerdown', e => {
+  if (e.target.closest('.modal, .ctx, #spPop, .tour-bub, [data-split]')) return;
+  for (const id in PANELES) if (e.target.closest('#' + id)) { marcarPanel(PANELES[id]); return; }
+}, true);
+function flechaPanel(d) { // d = -1 (arriba) o +1 (abajo)
+  if (panelActivo === 'lista') {
+    const n = state.setlist.length; if (!n) return;
+    const cur = live.selItem ?? live.item ?? (d > 0 ? -1 : n);
+    const i = Math.max(0, Math.min(n - 1, cur + d)), it = state.setlist[i];
+    if (it && songById(it.songId)) { itemRange(it); const c = itemCue(it); selectSong(it.songId, { item: i, cued: c, scrollTo: c }); }
+    const row = $(`#setlist .item[data-i="${i}"]`); if (row) row.scrollIntoView({ block: 'nearest' });
+    return;
+  }
+  if (panelActivo === 'previa') { cueMove(d); return; }
+  if (panelActivo === 'recursos') {
+    const tab = state.settings.tab;
+    if (tab === 'songs') {
+      if (!lastResults.length) return;
+      let i = lastResults.findIndex(r => r.song.id === live.selSong);
+      i = i < 0 ? (d > 0 ? 0 : lastResults.length - 1) : Math.max(0, Math.min(lastResults.length - 1, i + d));
+      const r = lastResults[i]; selectSong(r.song.id, { cued: r.slide ?? 0, scrollTo: r.slide ?? 0 });
+      const row = $(`#results .result[data-i="${i}"]`); if (row) row.scrollIntoView({ block: 'nearest' });
+      return;
+    }
+    if (tab === 'media') {
+      const ms = state.media; if (!ms.length) return;
+      let i = ms.findIndex(m => 'med|' + m.id === live.selSong);
+      i = i < 0 ? 0 : Math.max(0, Math.min(ms.length - 1, i + d));
+      selectSong('med|' + ms[i].id, { cued: 0 }); markMediaList();
+      const c = $(`#mList .mcard[data-id="${ms[i].id}"]`); if (c) c.scrollIntoView({ block: 'nearest' });
+      return;
+    }
+    cueMove(d); return; // Biblia: pasa de versículo en Vista previa
+  }
+  if (d > 0) next(); else prev(); // En vivo
+}
+function enterPanel() {
+  if (panelActivo === 'lista') { const i = live.selItem; if (i != null && state.setlist[i]) { startItem(i); return true; } return false; }
+  if (panelActivo === 'previa') { if (live.selSong) { goLivePreview(); return true; } return false; }
+  return false;
+}
 
 /* ---------------- Biblias incluidas en el programa (RVR1960) ---------------- */
 function registerBuiltinBibles() {
@@ -4286,16 +4768,65 @@ setTimeout(() => { Ortografia.build(); Ortografia.sysProbe(); spellCache.clear()
 // el diccionario de Windows puede tardar unos segundos en cargarse
 if (window.pnSistema) { let n = 0; const iv = setInterval(() => { if (Ortografia.sysProbe()) { clearInterval(iv); spellCache.clear(); renderResults(); renderCenter(); } else if (++n > 20) clearInterval(iv); }, 3000); }
 
+/* ---------------- Guardar y restablecer ---------------- */
+function guardarSesion() {
+  state.session = { selSong: live.selSong && songById(live.selSong) ? live.selSong : null, cued: live.cued, selItem: live.selItem, tab: state.settings.tab, panel: panelActivo, fecha: Date.now() };
+}
+function guardarYa() {
+  guardarSesion(); upperAllSongs(); clearTimeout(saveTimer);
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); $('#stSaved').textContent = 'Guardado ' + new Date().toLocaleTimeString('es-AR', { hour: '2-digit', minute: '2-digit' }); return true; }
+  catch (e) { toast('No se pudo guardar. Probá con un logo o fondo más liviano.', 'err'); return false; }
+}
+function guardarTodo() { if (guardarYa()) toast('✓ Guardado. Cuando vuelvas a abrir el programa, queda así.', 'ok'); }
+$('#btnSave').onclick = guardarTodo;
+function restaurarSesion() {
+  const ss = state.session; if (!ss) return;
+  if (ss.selSong && songById(ss.selSong)) {
+    const n = parseSong(songById(ss.selSong)).length;
+    const item = ss.selItem != null && state.setlist[ss.selItem] && state.setlist[ss.selItem].songId === ss.selSong ? ss.selItem : null;
+    selectSong(ss.selSong, { item, cued: Math.max(0, Math.min(n - 1, ss.cued || 0)), scrollTo: ss.cued || 0 });
+  }
+  if (ss.panel) marcarPanel(ss.panel);
+}
+$('#sReset').onclick = () => { $('#rsMedia').checked = false; $('#rsBib').checked = false; closeModals(); openModal('#mReset'); };
+$('#rsGo').onclick = async () => {
+  const s0 = state.settings, ns = structuredClone(DEFAULT_SETTINGS);
+  for (const k of ['updateUrl', 'adminKey', 'adminOk', 'senderName', 'dict', 'lastUpdate', 'loteOk', 'recursosSha']) if (s0[k] !== undefined) ns[k] = s0[k];
+  ns.mig13 = true; ns.keys19 = true; ns.keys18 = true; ns.estiloVer = 0; // vuelve a tomar el estilo que manda la iglesia
+  const delMedia = $('#rsMedia').checked, delBib = $('#rsBib').checked;
+  if (delMedia) {
+    for (const m of state.media.filter(m => !m.origen)) { try { await idbDo('readwrite', st => st.delete(m.id), 'media'); } catch (e) { /* nada */ } }
+    const quedan = new Set(state.media.filter(m => m.origen).map(m => m.id));
+    state.media = state.media.filter(m => quedan.has(m.id));
+    state.songs.forEach(so => { if (so.bg && !quedan.has(so.bg)) delete so.bg; });
+  }
+  if (delBib) {
+    for (const b of state.bibles.filter(b => !b.builtin && !b.origen)) { try { await idbDel(b.id); } catch (e) { /* nada */ } }
+    state.bibles = state.bibles.filter(b => b.builtin || b.origen);
+  }
+  state.settings = ns; state.setlist = []; state.session = null;
+  state.carteles = (state.carteles || []).filter(c => c.origen === 'iglesia');
+  try { if (window.pnSistema && window.pnSistema.elegirPantalla) await window.pnSistema.elegirPantalla(null); } catch (e) { /* nada */ }
+  clearTimeout(saveTimer);
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) { /* nada */ }
+  restableciendo = true; location.reload();
+};
+let restableciendo = false;
+
 function renderAll() { renderResults(); renderCenter(); renderSetlist(); updateStatus(); updateKbdHints(); }
 renderAll();
 setTab(state.settings.tab || 'songs');
+marcarPanel('vivo');
+restaurarSesion();
 loadMediaUrls();
 renderLive();
 bibleGhost();
 refreshOutput(false);
-window.addEventListener('beforeunload', () => { try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {} });
+window.addEventListener('beforeunload', () => { if (restableciendo) return; guardarSesion(); try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {} });
 setTimeout(() => { flushOutbox(); checkUpdates(false); testAdmin(false); }, 1500);
 updateServerUI();
 </script>
+<script src="extras.js"></script>
+<script src="tutorial.js"></script>
 </body>
 </html>

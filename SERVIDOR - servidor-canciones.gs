@@ -67,6 +67,19 @@ function buscar_(h, col, valor) {
   for (let i = 1; i < v.length; i++) if (String(v[i][0]) === String(valor)) return i + 1;
   return -1;
 }
+// "huella" de una letra: sin [Coro], tildes ni signos. Misma huella = copia idéntica.
+function huella_(t) {
+  return String(t || '').replace(/^\s*\[[^\]\n]*\]\s*$/gm, ' ').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9\s]/g, ' ').replace(/\s+/g, ' ').trim();
+}
+// huellas de lo que ya está en la central (publicadas, recibidas y guardadas)
+function huellasCentral_() {
+  const set = new Set();
+  leerPublicadas_().forEach(p => { if (!p.deleted) set.add(huella_(p.text)); });
+  leerRecibidas_().forEach(r => { if (r.state === 'pendiente' || r.state === 'guardada' || r.state === 'publicada') set.add(huella_(r.text)); });
+  set.delete('');
+  return set;
+}
 function estado_(pid, est) {
   const h = hoja_(HOJA_REC, CAB_REC); const f = buscar_(h, 1, pid);
   if (f > 0) h.getRange(f, 8).setValue(est);
@@ -123,6 +136,8 @@ function doPost(e) {
       if (!String(s.title || '').trim() || !String(s.text || '').trim()) return json_({ error: 'Falta el título o la letra' });
       const h = hoja_(HOJA_REC, CAB_REC);
       if (d.pid && buscar_(h, 1, d.pid) > 0) return json_({ ok: true, repetida: true });
+      const hu = huella_(s.text);
+      if (hu.length >= 12 && huellasCentral_().has(hu)) return json_({ ok: true, repetidas: 1 }); // ya está con la misma letra
       h.appendRow([txt_(d.pid || Utilities.getUuid(), 80), txt_(s.id, 80), txt_(s.title, 200), txt_(s.artist, 200),
         txt_(s.text, 20000), txt_(d.sender || 'Sin nombre', 100), Date.now(), 'pendiente']);
       return json_({ ok: true });
@@ -131,15 +146,19 @@ function doPost(e) {
     if (d.accion === 'enviarLote') { // muchas canciones juntas (por ejemplo, traídas de EasyWorship)
       const h = hoja_(HOJA_REC, CAB_REC);
       const ya = new Set(h.getRange(1, 1, Math.max(1, h.getLastRow()), 1).getValues().map(r => String(r[0])));
-      const nuevas = [];
+      const huellas = huellasCentral_();
+      const nuevas = []; let repetidas = 0;
       for (const it of (d.items || []).slice(0, 200)) {
         const c = it.song || {};
         if (!String(c.title || '').trim() || !String(c.text || '').trim() || ya.has(String(it.pid))) continue;
+        const hu = huella_(c.text);
+        if (hu.length >= 12 && huellas.has(hu)) { repetidas++; continue; } // copia idéntica: no se repite
+        huellas.add(hu);
         ya.add(String(it.pid));
         nuevas.push([txt_(it.pid, 80), txt_(c.id, 80), txt_(c.title, 200), txt_(c.artist, 200), txt_(c.text, 20000), txt_(it.sender || d.sender || 'Sin nombre', 100), Date.now(), 'pendiente']);
       }
       if (nuevas.length) h.getRange(h.getLastRow() + 1, 1, nuevas.length, 8).setValues(nuevas);
-      return json_({ ok: true, n: nuevas.length });
+      return json_({ ok: true, n: nuevas.length, repetidas: repetidas });
     }
 
     if (!esAdmin_(d.clave)) return json_({ error: 'Clave incorrecta' });

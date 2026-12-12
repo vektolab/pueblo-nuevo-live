@@ -39,14 +39,77 @@ ipcMain.handle('pn-identificar', () => {
   return true;
 });
 
+// ---------------- Leer texto de imágenes (para escribir letras desde fotos o videos) ----------------
+// Usa el reconocimiento de texto que trae Windows 10/11 (Windows.Media.Ocr): funciona sin internet.
+const OCR_PS1 = String.raw`param([string]$Lista)
+$ErrorActionPreference = 'Stop'
+[Console]::OutputEncoding = [System.Text.Encoding]::UTF8
+Add-Type -AssemblyName System.Runtime.WindowsRuntime
+$null = [Windows.Storage.StorageFile, Windows.Storage, ContentType = WindowsRuntime]
+$null = [Windows.Media.Ocr.OcrEngine, Windows.Foundation, ContentType = WindowsRuntime]
+$null = [Windows.Graphics.Imaging.BitmapDecoder, Windows.Graphics, ContentType = WindowsRuntime]
+$null = [Windows.Globalization.Language, Windows.Globalization, ContentType = WindowsRuntime]
+$asTask = ([System.WindowsRuntimeSystemExtensions].GetMethods() | Where-Object { $_.Name -eq 'AsTask' -and $_.GetParameters().Count -eq 1 -and $_.GetParameters()[0].ParameterType.Name -eq 'IAsyncOperation` + '`' + String.raw`1' })[0]
+function Esperar($op, [Type]$tipo) { $t = $asTask.MakeGenericMethod($tipo).Invoke($null, @($op)); $t.Wait(-1) | Out-Null; $t.Result }
+$motor = $null
+foreach ($l in @('es-AR', 'es-ES', 'es-MX', 'es-US', 'es')) {
+  try { $lang = New-Object Windows.Globalization.Language $l; if ([Windows.Media.Ocr.OcrEngine]::IsLanguageSupported($lang)) { $motor = [Windows.Media.Ocr.OcrEngine]::TryCreateFromLanguage($lang); break } } catch { }
+}
+if (-not $motor) { $motor = [Windows.Media.Ocr.OcrEngine]::TryCreateFromUserProfileLanguages() }
+if (-not $motor) { Write-Output '{"error":"Windows no tiene instalado el reconocimiento de texto en español"}'; exit }
+$salida = New-Object System.Collections.ArrayList
+foreach ($ruta in (Get-Content -LiteralPath $Lista -Encoding UTF8)) {
+  if (-not $ruta) { continue }
+  try {
+    $f = Esperar ([Windows.Storage.StorageFile]::GetFileFromPathAsync($ruta)) ([Windows.Storage.StorageFile])
+    $s = Esperar ($f.OpenAsync([Windows.Storage.FileAccessMode]::Read)) ([Windows.Storage.Streams.IRandomAccessStream])
+    $d = Esperar ([Windows.Graphics.Imaging.BitmapDecoder]::CreateAsync($s)) ([Windows.Graphics.Imaging.BitmapDecoder])
+    $b = Esperar ($d.GetSoftwareBitmapAsync()) ([Windows.Graphics.Imaging.SoftwareBitmap])
+    $r = Esperar ($motor.RecognizeAsync($b)) ([Windows.Media.Ocr.OcrResult])
+    $lineas = New-Object System.Collections.ArrayList
+    foreach ($ln in $r.Lines) {
+      $x1 = 1e9; $y1 = 1e9; $x2 = 0; $y2 = 0
+      foreach ($w in $ln.Words) { $q = $w.BoundingRect; if ($q.X -lt $x1) { $x1 = $q.X }; if ($q.Y -lt $y1) { $y1 = $q.Y }; if ($q.X + $q.Width -gt $x2) { $x2 = $q.X + $q.Width }; if ($q.Y + $q.Height -gt $y2) { $y2 = $q.Y + $q.Height } }
+      [void]$lineas.Add([ordered]@{ t = $ln.Text; x = [int]$x1; y = [int]$y1; w = [int]($x2 - $x1); h = [int]($y2 - $y1) })
+    }
+    [void]$salida.Add([ordered]@{ ancho = [int]$d.PixelWidth; alto = [int]$d.PixelHeight; lineas = @($lineas) })
+    $s.Dispose()
+  } catch { [void]$salida.Add([ordered]@{ error = $_.Exception.Message; lineas = @() }) }
+}
+ConvertTo-Json -InputObject @($salida) -Depth 6 -Compress
+`;
+ipcMain.handle('pn-leer-texto', async (e, imagenes) => {
+  if (process.platform !== 'win32') return { error: 'El reconocimiento de texto necesita Windows 10 u 11' };
+  const os = require('os'); const { execFile } = require('child_process');
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'pn-ocr-'));
+  try {
+    const rutas = (imagenes || []).map((u, i) => {
+      const p = path.join(dir, 'img' + String(i).padStart(3, '0') + '.png');
+      fs.writeFileSync(p, Buffer.from(String(u).replace(/^data:[^,]*,/, ''), 'base64'));
+      return p;
+    });
+    const lista = path.join(dir, 'lista.txt'); fs.writeFileSync(lista, '\ufeff' + rutas.join('\r\n'), 'utf8');
+    const ps1 = path.join(dir, 'ocr.ps1'); fs.writeFileSync(ps1, '\ufeff' + OCR_PS1, 'utf8');
+    const ps = path.join(process.env.SystemRoot || 'C:\\Windows', 'System32', 'WindowsPowerShell', 'v1.0', 'powershell.exe');
+    const out = await new Promise((ok, mal) => execFile(ps, ['-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'Bypass', '-File', ps1, '-Lista', lista],
+      { windowsHide: true, maxBuffer: 64 * 1024 * 1024, timeout: 10 * 60 * 1000, encoding: 'utf8' }, (err, so, se) => err && !so ? mal(new Error(String(se || err.message).slice(0, 300))) : ok(so)));
+    const txt = String(out).replace(/^\ufeff/, '').trim();
+    const d = JSON.parse(txt.slice(txt.search(/[[{]/)));
+    if (d && d.error) return { error: d.error };
+    return Array.isArray(d) ? d : [d];
+  } catch (err) {
+    return { error: 'No se pudo leer el texto (' + err.message + ')' };
+  } finally { try { fs.rmSync(dir, { recursive: true, force: true }); } catch (e2) { /* nada */ } }
+});
+
 let mainWin = null;
 
 function createMain() {
   mainWin = new BrowserWindow({
     width: 1440,
     height: 900,
-    minWidth: 1100,
-    minHeight: 680,
+    minWidth: 400,   // la ventana se puede achicar casi sin límite
+    minHeight: 300,
     title: 'Pueblo Nuevo Live',
     backgroundColor: '#111317',
     icon: path.join(__dirname, 'build', 'icon.png'),

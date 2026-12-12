@@ -80,7 +80,8 @@ jobs:
           SERVIDOR: ${{ secrets.SERVIDOR_CANCIONES }}
         run: |
           if [ -n "$SERVIDOR" ]; then
-            printf "window.PN_IGLESIA = {\n  servidor: '%s'\n};\n" "$SERVIDOR" > app/iglesia.js
+            # cambia solo la dirección de la central (deja el repositorio de los recursos como está)
+            node -e "const fs=require('fs');const p='app/iglesia.js';fs.writeFileSync(p,fs.readFileSync(p,'utf8').replace(/servidor: '[^']*'/,'servidor: '+JSON.stringify(process.env.SERVIDOR).replace(/\"/g,\"'\")))"
           fi
 
       - run: npm install
