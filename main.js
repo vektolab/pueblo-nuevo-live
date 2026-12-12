@@ -1,6 +1,43 @@
 // Pueblo Nuevo Live — programa de escritorio
-const { app, BrowserWindow, screen, shell, dialog } = require('electron');
+const { app, BrowserWindow, screen, shell, dialog, ipcMain } = require('electron');
 const path = require('path');
+const fs = require('fs');
+
+// ---------------- Monitor del proyector (se elige en Configuración) ----------------
+const pantallaFile = () => path.join(app.getPath('userData'), 'pantalla.json');
+function pantallaGuardada() { try { return JSON.parse(fs.readFileSync(pantallaFile(), 'utf8')).id ?? null; } catch (e) { return null; } }
+function pantallasLista() {
+  const primary = screen.getPrimaryDisplay();
+  return screen.getAllDisplays().map((d, i) => ({ id: d.id, n: i + 1, principal: d.id === primary.id, interna: !!d.internal,
+    ancho: d.size.width, alto: d.size.height, nombre: d.label || '' }));
+}
+// El monitor del proyector: el elegido (si está conectado); si no, el primero que no sea el principal
+function pantallaProyector() {
+  const all = screen.getAllDisplays(), primary = screen.getPrimaryDisplay();
+  const elegida = pantallaGuardada();
+  const d = (elegida != null && all.find(x => x.id === elegida)) || all.find(x => x.id !== primary.id) || null;
+  return d;
+}
+ipcMain.handle('pn-pantallas', () => ({ lista: pantallasLista(), elegida: pantallaGuardada(), actual: (pantallaProyector() || {}).id ?? null }));
+ipcMain.handle('pn-elegir-pantalla', (e, id) => {
+  try { fs.writeFileSync(pantallaFile(), JSON.stringify({ id: id == null ? null : Number(id) })); } catch (err) { /* nada */ }
+  placeProjector(true);
+  return true;
+});
+// Muestra un número grande en cada monitor durante 2,5 segundos
+ipcMain.handle('pn-identificar', () => {
+  pantallasLista().forEach((p, i) => {
+    const d = screen.getAllDisplays()[i]; const b = d.bounds;
+    const w = new BrowserWindow({ x: b.x + Math.round(b.width / 2) - 160, y: b.y + Math.round(b.height / 2) - 160, width: 320, height: 320,
+      frame: false, alwaysOnTop: true, skipTaskbar: true, focusable: false, resizable: false, backgroundColor: '#15181c', show: false });
+    const html = '<body style="margin:0;height:100vh;display:grid;place-items:center;background:#15181c;color:#fff;font:700 170px Segoe UI,Arial">' + p.n +
+      '<div style="position:fixed;bottom:18px;width:100%;text-align:center;font:600 20px Segoe UI,Arial;color:#9aa3ad">' + (p.principal ? 'Principal' : 'Monitor ' + p.n) + '</div></body>';
+    w.loadURL('data:text/html;charset=utf-8,' + encodeURIComponent(html));
+    w.once('ready-to-show', () => w.showInactive());
+    setTimeout(() => { if (!w.isDestroyed()) w.close(); }, 2500);
+  });
+  return true;
+});
 
 let mainWin = null;
 
@@ -29,9 +66,8 @@ function createMain() {
   // La ventana del proyector se abre sola, a pantalla completa, en el segundo monitor
   mainWin.webContents.setWindowOpenHandler(({ frameName, url }) => {
     if (frameName === 'pnlive-proyector') {
-      const primary = screen.getPrimaryDisplay();
-      const ext = screen.getAllDisplays().find(d => d.id !== primary.id);
-      const b = (ext || primary).bounds;
+      const ext = pantallaProyector();
+      const b = (ext || screen.getPrimaryDisplay()).bounds;
       return {
         action: 'allow',
         overrideBrowserWindowOptions: {
@@ -52,11 +88,11 @@ function createMain() {
 
 // Si se conecta o desconecta el proyector con el programa abierto, reubica la ventana
 function placeProjector() {
-  const proj = BrowserWindow.getAllWindows().find(w => w !== mainWin);
+  const proj = BrowserWindow.getAllWindows().find(w => w !== mainWin && w.getTitle().includes('Proyector'));
   if (!proj) return;
-  const primary = screen.getPrimaryDisplay();
-  const ext = screen.getAllDisplays().find(d => d.id !== primary.id);
+  const ext = pantallaProyector();
   if (ext) { proj.setFullScreen(false); proj.setBounds(ext.bounds); proj.setFullScreen(true); }
+  else { proj.setFullScreen(false); proj.setBounds({ ...screen.getPrimaryDisplay().workArea, width: 960, height: 540 }); }
 }
 
 // ---------------- Actualizaciones automáticas del programa ----------------
