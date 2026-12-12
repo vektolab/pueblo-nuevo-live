@@ -1,0 +1,7 @@
+# Lo que se descarga o se arma solo: no se sube a GitHub
+node_modules/
+dist/
+*.log
+# Por si alguien deja una copia del código de la central con la clave puesta
+*clave*
+*CLAVE*

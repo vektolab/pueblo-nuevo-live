@@ -1,10 +1,39 @@
-PUEBLO NUEVO LIVE  -  versión 1.7
+PUEBLO NUEVO LIVE  -  versión 1.8
 ==================================
+
+NOVEDADES DE LA 1.8
+  - Lo que está EN VIVO se marca en AZUL. El rojo queda solo para palabras mal escritas.
+  - En la biblioteca hay un pequeño espacio entre canciones (las rojas ya no se ven pegadas).
+  - Paneles: se agrandan o achican sin límite, agarrando la barra en cualquier parte.
+    También se puede cambiar el tamaño de las dos salidas (vista previa y en vivo) y de la
+    columna izquierda de Canciones/Escrituras/Media. Doble clic en una barra = tamaño original.
+  - Flechas ↑ ↓: funcionan en el panel donde hiciste clic (dice "↑↓ acá").
+    ← → Espacio y el control remoto siempre pasan las pantallas del proyector.
+  - Biblia: "☐ Elegir varios" para pasar varios versículos juntos en UNA pantalla,
+    o agregarlos juntos a la lista del culto.
+  - 💾 Guardar (Ctrl+S): al volver a abrir, el programa queda como lo dejaste.
+    Configuración › ↺ Restablecer el programa: lo deja como recién instalado (pregunta antes
+    y NUNCA borra las canciones).
+  - Nueva canción: al pegar, la letra queda TAL CUAL (mismo orden). "Dividir cada 4 líneas"
+    es opcional. "📄 Desde archivo, imagen o video": la letra se escribe sola desde una o varias
+    fotos/capturas (en orden) o desde un video que muestra la letra (programa instalado en Windows).
+  - Fondos: "🖼 Ver más fondos…" con fondos de fábrica, de la iglesia y los tuyos.
+    Los fondos, avisos y Biblias que el encargado sube a GitHub (carpeta recursos) llegan solos.
+  - Avisos para el proyector: botón "Aviso" (tecla S, se puede cambiar) y "Galería" para elegir,
+    escribir o subir avisos, con fondo, a pantalla completa o en franja abajo sobre la letra.
+  - EasyWorship 2009 y anteriores: lector más tolerante. Las canciones con la misma letra que
+    una que ya tenés se marcan "Ya la tenés" aunque tengan otro nombre.
+  - Copias idénticas: el editor avisa si ya existe una canción con la misma letra; la central no
+    guarda copias repetidas y el encargado tiene "Copias idénticas", "Solo en mi programa"
+    y "Comparar" lado a lado en 🛡 Administrador.
+  - Tutorial interactivo: Tutoriales › elegí qué querés aprender y el programa te muestra
+    paso a paso dónde tocar.
 
 FORMA RÁPIDA (sin instalar nada)
   Abrí "app\index.html" con Microsoft Edge o Google Chrome.
   Funciona sin internet. Dejá "biblia-rv1960.js" en la misma carpeta que index.html. Las canciones quedan guardadas en esa computadora.
   El proyector se abre como ventana: arrastrala al proyector y hacé clic para pantalla completa.
+  (Leer letras de imágenes o videos necesita el programa instalado en Windows.)
 
 PROGRAMA INSTALABLE (.exe)
   1. En tu PC con internet, instalá Node.js desde https://nodejs.org (versión LTS).
@@ -13,6 +42,8 @@ PROGRAMA INSTALABLE (.exe)
   4. Copiá ese archivo a un pendrive e instalalo en la notebook de la iglesia.
      No necesita internet para instalarse ni para funcionar.
   Instalado, el proyector se abre solo y a pantalla completa en el segundo monitor.
+  Proyector por VGA o HDMI: si muestra lo mismo que la computadora, apretá Windows + P › Extender.
+  Si el proyector sale en el monitor equivocado: Configuración › Monitor donde se proyecta.
 
 ATENCIÓN: las canciones de la versión "forma rápida" y las del programa instalado
 se guardan por separado. Para pasarlas: Configuración > Exportar canciones,
@@ -21,13 +52,16 @@ y en el otro: Configuración > Importar desde archivo.
 TECLAS
   Flecha derecha / Espacio / Enter / control remoto ..... siguiente pantalla
   Flecha izquierda ....................................... pantalla anterior
-  C ...................................................... ir al coro
+  O ...................................................... ir al coro
   1 a 9 .................................................. ir a esa pantalla
-  B / W / L .............................................. negro / blanco / logo
+  X / C / Z .............................................. negro / blanco / logo
                                                            (otra vez = vuelve la letra)
+  S ...................................................... mostrar / sacar el aviso elegido
+  ↑ ↓ .................................................... en el panel donde hiciste clic
+  Ctrl + S ............................................... guardar
   Esc .................................................... volver a la letra
   Ctrl + F ............................................... buscar
-  (B, W, L y C se pueden cambiar en Configuración)
+  (todas se pueden cambiar en Configuración › Atajos de teclado)
 
 CÓMO ESCRIBIR UNA CANCIÓN
   [Estrofa 1]
@@ -67,20 +101,39 @@ PANELES, EN VIVO Y CLIC DERECHO
 
 TRAER CANCIONES DE EASYWORSHIP
   Botón "⇪ EasyWorship" arriba de la biblioteca (también en Configuración).
-  Funciona con EasyWorship 2009, 6 y 7. Cerrá EasyWorship, tocá "Elegir la carpeta de EasyWorship"
+  Funciona con EasyWorship 2009 (y versiones anteriores con el mismo formato, como 2007), 6 y 7. Cerrá EasyWorship, tocá "Elegir la carpeta de EasyWorship"
   y elegí la carpeta Softouch (normalmente C:\Users\Public\Documents\Softouch).
   El programa busca solo las canciones, te muestra cuáles son nuevas y cuáles ya tenés,
   y las agrega. Si está conectado a la central, también se envían al encargado.
   EasyWorship no se modifica: solo se leen sus archivos.
 
+AVISOS PARA EL PROYECTOR
+  Botón "Galería" (arriba, al lado de Al aire): tocá un aviso para elegirlo; "Aviso" o la tecla S
+  lo muestra y otra vez lo saca. "Escribir un aviso" (texto, fondo, color, pantalla completa o
+  franja abajo) o "Subir una imagen como aviso". Los de la iglesia llegan solos.
+
+GUARDAR Y RESTABLECER
+  "💾 Guardar" (o Ctrl+S) guarda todo como está. Al cerrar también se guarda solo.
+  Configuración › "↺ Restablecer el programa…": vuelve a como venía (apariencia, atajos, paneles,
+  lista del culto, monitor). Pregunta antes. Las canciones no se borran.
+
 INICIO
   Botón "🏠 Inicio" (o clic en el nombre del programa): muestra los avisos del encargado.
   Cuando llega un aviso nuevo, el botón muestra un número rojo.
 
-LETRAS PEGADAS DE INTERNET
-  Al pegar una letra en el editor se ordena sola: detecta los coros (lo que se repite),
-  las estrofas y arma pantallas de 3 o 4 líneas, respetando el orden. Revisala antes de guardar
-  (Ctrl+Z la vuelve como estaba). También: "✨ Ordenar automáticamente" y "📄 Desde archivo…".
+LETRAS PEGADAS, DESDE FOTOS O DESDE VIDEO
+  Al pegar una letra en el editor queda tal cual la pegaste, en el mismo orden.
+  Si querés partirla en pantallas: "Dividir cada 4 líneas" o "✨ Ordenar automáticamente"
+  (opcionales; Ctrl+Z la vuelve como estaba). Si preferís que se ordene sola al pegar, marcá
+  "Al pegar una letra, ordenarla sola" debajo de la letra.
+  "📄 Desde archivo, imagen o video":
+    - un .txt: se carga tal cual;
+    - una o varias imágenes (capturas, fotos de la hoja): se leen en orden (se puede cambiar
+      con las flechas) y cada estrofa queda en su pantalla;
+    - un video con la letra en pantalla: el programa lo mira de principio a fin y escribe la letra
+      en el mismo orden (las marcas de agua del canal se sacan solas).
+  Para leer imágenes y videos usa el reconocimiento de texto que trae Windows 10/11 (sin internet).
+  Si no anda: Configuración de Windows › Hora e idioma › Idioma › que esté instalado Español.
 
 CANCIONES COMPARTIDAS
   Para que todas las iglesias tengan las mismas canciones. Ver "SERVIDOR - COMO ARMARLO.txt".

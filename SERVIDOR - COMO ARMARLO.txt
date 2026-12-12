@@ -1,6 +1,10 @@
 CANCIONES COMPARTIDAS — CÓMO ARMAR LA CENTRAL (una sola vez, la hace el encargado)
 =================================================================================
 
+VERSIÓN 1.8: actualizá el código de la central igual que abajo. La central nueva no guarda
+copias idénticas (canciones con exactamente la misma letra que una que ya está publicada,
+recibida o guardada) y le avisa al programa cuántas se salteó.
+
 ¿YA LA TENÍAS ARMADA (versión 1.4 o 1.5)? Actualizala así (la 1.6 agrega envío y publicación de muchas canciones juntas):
   Abrí la planilla > Extensiones > Apps Script > borrá todo y pegá el código nuevo de
   "SERVIDOR - servidor-canciones.gs" (volvé a poner TU clave en la línea CLAVE) > Guardar >
