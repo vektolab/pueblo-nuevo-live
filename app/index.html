@@ -404,6 +404,8 @@ body.resizing iframe,body.resizing video{pointer-events:none}
 .pn-white{background:#fff}
 .pn-logo{background:#000}
 .pn-logo img{max-width:55%;max-height:55%;object-fit:contain}
+.pn-logo.fabrica{background:#fdfdfd}
+.pn-logo img.completo{max-width:100%;max-height:100%;width:100%;height:100%;object-fit:contain}
 .pn-logotext{font-size:11cqh;font-weight:700;color:#fff;letter-spacing:.02em;text-align:center}
 .pn-aviso{background:#000;align-items:stretch;justify-content:stretch}
 .pn-aviso .pn-abg{position:absolute;inset:0;background:#000 center/cover no-repeat}
@@ -423,7 +425,7 @@ body.resizing iframe,body.resizing video{pointer-events:none}
 <body>
 <div id="app">
   <header class="top ewbar">
-    <div class="brand"><div class="mark">PN</div><div>Pueblo Nuevo Live<small>PROYECCIÓN DE ALABANZA</small></div></div>
+    <div class="brand"><img class="mark" src="icono.png" alt="PN" style="background:none;object-fit:contain"><div>Pueblo Nuevo Live<small>PROYECCIÓN DE ALABANZA</small></div></div>
     <button class="tb" id="btnHome" title="Pantalla de inicio con los avisos"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/></svg><span>Inicio</span><span class="cnt" id="homeCnt" style="display:none"></span></button>
     <button class="tb" id="btnNew" title="Escribir una canción nueva"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4"/><path d="M12 11v6M9 14h6"/></svg><span>Nueva</span></button>
     <button class="tb" id="btnProj" title="Abrir la ventana del proyector"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/></svg><span><i class="dot" id="projDot"></i><b id="projLbl">Abrir proyector</b></span></button>
@@ -554,6 +556,10 @@ body.resizing iframe,body.resizing video{pointer-events:none}
           <div class="field"><label>Fondo de esta canción (imagen o video detrás de la letra)</label>
             <div class="inline"><span class="bgthumb" id="edBgThumb"></span><select id="edBg" style="flex:1;min-width:200px"></select><button id="edBgMore" class="primary" title="Ver todos los fondos: de fábrica, de la iglesia y los tuyos">🖼 Ver más fondos…</button><button id="edBgUp">Subir imagen o video…</button></div>
           </div>
+          <div class="field"><label>Tamaño y lugar de la letra en esta canción</label>
+            <div class="inline"><div class="tam"><button id="edEscMenos">A−</button><output id="edEscVal">100%</output><button id="edEscMas">A+</button></div>
+              <div class="alin" id="edAlin"><button data-al="" title="Como en Configuración">Igual que todas</button><button data-al="left">⯇</button><button data-al="center">≡</button><button data-al="right">⯈</button></div>
+              <div class="alin" id="edValin"><button data-va="">Medio</button><button data-va="top">⤒</button><button data-va="bottom">⤓</button></div></div></div>
           <div class="field">
             <label>Letra</label>
             <div class="edwrap"><div class="edback" id="edBack"></div><textarea id="edText" spellcheck="false" lang="es" placeholder="[Estrofa 1]&#10;Primera línea&#10;Segunda línea&#10;&#10;[Coro]&#10;…"></textarea></div>
@@ -608,15 +614,23 @@ body.resizing iframe,body.resizing video{pointer-events:none}
                 <select id="sFont">
                   <option>Segoe UI</option><option>Arial</option><option>Calibri</option><option>Bahnschrift</option><option>Verdana</option><option>Tahoma</option><option>Trebuchet MS</option><option>Georgia</option><option>Cambria</option><option>Impact</option>
                 </select></div>
-              <div class="field"><label>Tamaño máximo</label><input type="range" id="sSize" min="6" max="18" step="0.5"></div>
+              <div class="field" style="display:none"><label>Tamaño máximo</label><input type="range" id="sSize" min="6" max="18" step="0.5"></div>
             </div>
+            <div class="field"><label>Tamaño de la letra (todas las canciones)</label>
+              <div class="tam"><button id="sEscMenos" title="Letra más chica">A−</button><output id="sEscVal">100%</output><button id="sEscMas" title="Letra más grande">A+</button>
+                <input type="range" id="sEsc" min="50" max="200" step="5" style="flex:1;min-width:120px"><button class="ghost" id="sEscReset">Normal</button></div></div>
+            <div class="field"><label>Dónde va la letra</label>
+              <div class="inline"><div class="alin" id="sAlin"><button data-al="left" title="A la izquierda">⯇ Izq.</button><button data-al="center" title="Centrada">≡ Centro</button><button data-al="right" title="A la derecha">Der. ⯈</button></div>
+                <div class="alin" id="sValin"><button data-va="top" title="Arriba">⤒ Arriba</button><button data-va="center" title="En el medio">↕ Medio</button><button data-va="bottom" title="Abajo">⤓ Abajo</button></div></div></div>
             <div class="edrow">
               <div class="field"><label>Color de la letra</label><input type="color" id="sColor"></div>
               <div class="field"><label>Color de fondo</label><input type="color" id="sBg"></div>
             </div>
             <label class="check" style="display:none"><input type="checkbox" id="sUpper" checked disabled></label>
-            <div class="muted" style="font-size:12.5px;margin:6px 0">Las canciones siempre van en MAYÚSCULAS (la Biblia se ve normal).</div>
+            <div class="muted" style="font-size:12.5px;margin:6px 0">Las canciones siempre van en MAYÚSCULAS.</div>
+            <label class="check"><input type="checkbox" id="sBibMay"> La Biblia también en MAYÚSCULAS (todo el texto de los versículos)</label>
             <label class="check"><input type="checkbox" id="sSpell"> Marcar en rojo las palabras mal escritas o raras (solo en esta pantalla, no en el proyector)</label>
+            <div class="inline" style="margin:4px 0 8px"><button id="sDicc">📖 Ver el diccionario (agregar o quitar palabras)</button></div>
             <label class="check"><input type="checkbox" id="sShadow"> Sombra detrás de la letra (se lee mejor sobre imágenes)</label>
             <div class="field" style="margin-top:10px"><label>Imagen de fondo (opcional)</label>
               <div class="inline"><button id="sBgGal">🖼 Elegir de la galería…</button><button id="sBgImgBtn">Subir imagen…</button><button class="ghost" id="sBgImgClear">Quitar</button><span class="muted" id="sBgImgLbl"></span></div>
@@ -627,7 +641,8 @@ body.resizing iframe,body.resizing video{pointer-events:none}
             <div class="inline">
               <div class="logoprev" id="sLogoPrev"></div>
               <div style="display:flex;flex-direction:column;gap:8px">
-                <button id="sLogoBtn">Cargar logo…</button>
+                <button id="sLogoBtn">Cargar otro logo…</button>
+                <button id="sLogoDef" title="El logo de Pueblo Nuevo que viene con el programa">Logo de Pueblo Nuevo</button>
                 <button class="ghost" id="sLogoClear">Usar texto</button>
               </div>
             </div>
@@ -637,6 +652,12 @@ body.resizing iframe,body.resizing video{pointer-events:none}
         <div>
           <div class="card">
             <h4>Proyector y apariencia</h4>
+            <div class="field"><label>Forma de la pantalla del proyector</label>
+              <div class="inline"><select id="sFormato" style="min-width:220px">
+                <option value="1:1">Cuadrada (1:1) — como venía</option><option value="4:3">4:3 (proyector común)</option><option value="16:10">16:10</option><option value="16:9">16:9 (pantalla ancha / TV)</option><option value="pers">Medida personalizada…</option></select>
+                <span id="sFmtPers" class="inline" style="gap:6px"><input type="number" id="sFmtW" min="1" max="9999" style="width:80px"> × <input type="number" id="sFmtH" min="1" max="9999" style="width:80px"></span>
+                <span class="fmtprev" id="sFmtPrev"></span></div>
+              <div class="muted" style="font-size:12px;margin-top:4px">Lo que sobra a los costados queda en negro. Podés poner la medida exacta en píxeles (por ejemplo 1024 × 768).</div></div>
             <div class="field"><label>Monitor donde se proyecta</label>
               <div class="inline"><select id="sMonitor" style="flex:1;min-width:200px"></select><button id="sMonId" title="Muestra un número grande en cada pantalla">Identificar pantallas</button></div>
               <div class="muted" style="font-size:12px" id="sMonHint">Si el proyector se pasa solo al monitor 1, elegí acá el correcto: el programa lo recuerda y la ventana se mueve al instante.</div>
@@ -688,7 +709,7 @@ body.resizing iframe,body.resizing video{pointer-events:none}
 <div class="modal" id="mAdmin">
   <div class="dialog wide">
     <header><h3>🛡 Administrador</h3>
-      <div class="admtabs"><button class="tab on" data-atab="songs">Canciones</button><button class="tab" data-atab="avisos">Avisos del inicio</button><button class="tab" data-atab="ajustes">Ajustes para todos</button></div>
+      <div class="admtabs"><button class="tab on" data-atab="songs">Canciones</button><button class="tab" data-atab="avisos">Avisos del inicio</button><button class="tab" data-atab="recursos">Fondos, avisos y Biblias</button><button class="tab" data-atab="ajustes">Ajustes para todos</button></div>
       <button id="admRefresh" class="ghost" title="Volver a cargar desde la central">⟳ Actualizar</button><button class="ghost" data-close>✕</button></header>
     <div class="body" id="admBody"></div>
   </div>
@@ -1021,12 +1042,54 @@ body.resizing.h{cursor:col-resize}
 .tour-dots{display:flex;gap:5px;margin-top:10px}
 .tour-dots i{width:8px;height:8px;border-radius:50%;background:#dce1e6}
 .tour-dots i.on{background:#15181c}
-</style><script src="biblia-rv1960.js"></script>
+</style><style id="v19">
+/* ===================== Versión 1.9 ===================== */
+:root{--ar:1 / 1;--arn:1}
+/* todas las pantallas chicas copian el formato del proyector (cuadrado, 4:3, 16:9…) */
+.monitor,.scr,.lslide .th,.avprev,.cart .mini:not(.img),.sth{aspect-ratio:var(--ar)!important}
+#pvMonitor{width:min(100%,calc(var(--pvMonH,clamp(80px,15vh,200px)) * var(--arn)))!important}
+#monitor{width:min(100%,calc(var(--lvMonH,clamp(80px,15vh,200px)) * var(--arn)))!important}
+.sth{width:auto!important;height:46px}
+.scr .txt{text-align:var(--txal,center)!important}
+.scr{justify-content:var(--txjust,center)!important}
+/* pantalla con palabras para revisar: recuadro rojo (como el azul de en vivo) */
+#slides .slide.mal,#liveList .lslide.mal{border-color:#e5484d!important;box-shadow:0 0 0 2px #e5484d!important}
+#slides .slide.mal .lab,#liveList .lslide.mal .lab{background:#fde4e4!important}
+#slides .slide.mal .lab::after,#liveList .lslide.mal .lab::after{content:"⚠ revisar";margin-left:auto;font-size:9.5px;font-weight:800;color:#c2242b;letter-spacing:.3px}
+#slides .slide.mal.live,#liveList .lslide.mal.on{box-shadow:0 0 0 2px var(--vivo),0 0 0 5px #e5484d!important}
+#slides .slide.mal.cued{border:2px dashed #e5484d!important}
+#slides.bibupper .scr .txt,#liveList.bibupper .k-biblia .tx{text-transform:uppercase!important}
+#setlist .item.mal{border-color:#e5484d!important;box-shadow:0 0 0 1px #e5484d}
+#setlist .item.mal .t::after{content:" ⚠";color:#e5484d}
+/* herramientas de alineación y tamaño */
+.alin{display:inline-flex;gap:4px;background:var(--panel3);border-radius:10px;padding:3px}
+.alin button{border:0;box-shadow:none;background:transparent;padding:6px 10px;min-width:38px;font-size:15px}
+.alin button.on{background:var(--negro,#15181c);color:#fff}
+.tam{display:inline-flex;align-items:center;gap:6px}
+.tam button{min-width:40px;font-weight:800}
+.tam output{min-width:54px;text-align:center;font-weight:800;font-size:16px}
+.fmtprev{display:inline-block;background:#000;border:2px solid var(--line2);border-radius:4px;vertical-align:middle;margin-left:8px}
+/* diccionario */
+.dicgrid{display:flex;flex-wrap:wrap;gap:6px;max-height:46vh;overflow:auto;padding:4px}
+.dicw{display:inline-flex;align-items:center;gap:4px;background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:3px 4px 3px 12px;font-size:14px}
+.dicw button{border:0;box-shadow:none;background:transparent;padding:0 7px;font-size:13px;color:#c2242b}
+/* recursos del encargado */
+.rcsgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
+.rcs{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;position:relative}
+.rcs .th{aspect-ratio:16/9;background:#20242a center/cover no-repeat;display:grid;place-items:center;color:#fff;font-size:12px;text-align:center;padding:6px}
+.rcs .nm{padding:6px 9px;font-size:12.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rcs .sub{padding:0 9px 7px;font-size:11px;color:var(--muted)}
+.rcs .del{position:absolute;top:6px;right:6px;padding:2px 8px;font-size:12px;background:rgba(255,255,255,.95)}
+.upbtns{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin:10px 0}
+.upbtns button{padding:14px;font-size:15px;text-align:left;white-space:normal;border-radius:14px}
+.upbtns button small{display:block;font-size:12px;color:var(--muted);font-weight:400;margin-top:3px}
+</style>
+<script src="logos.js"></script><script src="biblia-rv1960.js"></script>
 <script src="iglesia.js"></script>
 
 <script>
 'use strict';
-const APP_VERSION = '1.8.0';
+const APP_VERSION = '1.9.0';
 const STORE_KEY = 'pueblonuevolive.v1';
 const IS_ELECTRON = /Electron/i.test(navigator.userAgent);
 const $ = s => document.querySelector(s);
@@ -1040,6 +1103,7 @@ const DEFAULT_SETTINGS = {
   upper: true, shadow: true, logo: null, logoText: 'Pueblo Nuevo',
   endAction: 'logo', keys: { negro: 'x', blanco: 'c', logo: 'z', aviso: 's', coro: 'o', letra: 'escape', editar: 'v', buscar: '/', inicio: 'h', primera: 'home', ultima: 'end', siguiente: '', anterior: '', proyector: '', sigLista: '', antLista: '' },
   pegarOrdena: false, carteActivo: null,
+  bibliaMayus: true, escala: 100, alinear: 'center', valign: 'center', formato: '1:1', formatoW: 1, formatoH: 1,
   updateUrl: '', lastUpdate: null,
   bibleVer: null, bibleCmp: null, tab: 'songs',
   spell: true, dict: [], senderName: '', adminKey: '', adminOk: false, avisosSeen: 0, estiloVer: 0
@@ -1263,10 +1327,10 @@ function currentView() {
     }
   }
   if (mode !== 'letra' && mode !== 'media' && !live.overlay) { text = ''; ref = ''; }
-  if (s.upper && !bible) text = text.toLocaleUpperCase('es');
+  if ((s.upper && !bible) || (bible && s.bibliaMayus !== false)) text = text.toLocaleUpperCase('es');
   const c = cartelActivo();
   const aviso = c && (live.overlay === 'aviso' || live.franja) ? c : null;
-  return { mode, text, ref, s, media, bgMedia, aviso, franja: !!(aviso && live.overlay !== 'aviso') };
+  return { mode, text, ref, s, media, bgMedia, aviso, franja: !!(aviso && live.overlay !== 'aviso'), fmt: formatoCancion(song) };
 }
 
 /* ---------------- Escenario (proyector y vista previa) ---------------- */
@@ -1298,14 +1362,37 @@ function fitText(st, maxPx) {
   }
   el.style.fontSize = lo + 'px';
 }
+/* formato de cada canción (alineación y tamaño propios) */
+function formatoCancion(song) { return song && !song.virtual ? { align: song.alinear || '', valign: song.valign || '', escala: song.escala || 100 } : {}; }
+/* formato del proyector: cuadrado (por defecto), 4:3, 16:9, 16:10 o una medida propia */
+const FORMATOS = { '1:1': [1, 1], '4:3': [4, 3], '16:9': [16, 9], '16:10': [16, 10] };
+function formatoWH() { const s = state.settings; const f = FORMATOS[s.formato]; return f || [Math.max(1, +s.formatoW || 1), Math.max(1, +s.formatoH || 1)]; }
+function formatoNum() { const [w, h] = formatoWH(); return w / h; }
+function aplicarFormato() {
+  const [w, h] = formatoWH(), r = document.documentElement.style;
+  r.setProperty('--ar', w + ' / ' + h); r.setProperty('--arn', String(w / h));
+  try { preview.sig = ''; pvStage.sig = ''; if (proj && proj.stage) proj.stage.sig = ''; } catch (e) { /* todavía no existen */ }
+}
+// en el proyector, el formato elegido queda centrado y lo que sobra, en negro
+function encuadrar(st) {
+  const host = st.root.parentElement; if (!host) return;
+  const W = host.clientWidth, H = host.clientHeight, a = formatoNum(); if (!W || !H) return;
+  let w = W, h = W / a; if (h > H) { h = H; w = H * a; }
+  Object.assign(st.root.style, { inset: 'auto', left: Math.round((W - w) / 2) + 'px', top: Math.round((H - h) / 2) + 'px', width: Math.round(w) + 'px', height: Math.round(h) + 'px' });
+}
+const LOGO_ANCHO = (window.PN_LOGOS || {}).ancho || '', LOGO_CUAD = (window.PN_LOGOS || {}).cuadrado || LOGO_ANCHO;
+function logoDe(s) { if (s.logo) return s.logo; if (s.logo === '') return ''; return formatoNum() < 1.25 ? LOGO_CUAD : LOGO_ANCHO; }
 function renderStage(st, view, animate) {
   const s = view.s;
+  if (st.letterbox) encuadrar(st);
   st.bg.style.backgroundColor = s.bg;
   st.bg.style.backgroundImage = s.bgImage ? 'url("' + s.bgImage + '")' : 'none';
   st.text.style.fontFamily = '"' + s.font + '", "Segoe UI", Arial, sans-serif';
   st.text.style.color = s.color;
   st.text.style.textShadow = s.shadow ? '0 0.04em 0.12em rgba(0,0,0,.85), 0 0 0.5em rgba(0,0,0,.5)' : 'none';
-  if (s.logo) { st.logoImg.src = s.logo; st.logoImg.style.display = ''; st.logoText.style.display = 'none'; }
+  const lg = logoDe(s), deFabrica = !!lg && !s.logo;
+  st.logo.classList.toggle('fabrica', deFabrica); st.logoImg.classList.toggle('completo', deFabrica);
+  if (lg) { if (st.logoImg.getAttribute('src') !== lg) st.logoImg.src = lg; st.logoImg.style.display = ''; st.logoText.style.display = 'none'; }
   else { st.logoImg.style.display = 'none'; st.logoText.style.display = ''; st.logoText.textContent = s.logoText || ''; st.logoText.style.fontFamily = st.text.style.fontFamily; }
   setStageMedia(st, 'bgm', view.bgMedia, { loop: true, muted: true });
   setStageMedia(st, 'med', view.media, { main: true });
@@ -1319,8 +1406,12 @@ function renderStage(st, view, animate) {
   st.ref.style.fontFamily = st.text.style.fontFamily;
   st.ref.style.color = s.color;
   st.ref.style.textShadow = st.text.style.textShadow;
-  const maxPx = st.root.clientHeight * s.maxSize / 100;
-  const sig = text + '|' + ref + '|' + s.font + '|' + s.maxSize + '|' + s.upper + '|' + st.root.clientWidth + 'x' + st.root.clientHeight + (view.franja ? '|F' : '');
+  const fmt = view.fmt || {}, al = fmt.align || s.alinear || 'center', va = fmt.valign || s.valign || 'center';
+  const escala = ((s.escala || 100) / 100) * ((fmt.escala || 100) / 100);
+  st.text.style.textAlign = al; st.ref.style.textAlign = al;
+  st.box.style.alignItems = va === 'top' ? 'flex-start' : va === 'bottom' ? 'flex-end' : 'center';
+  const maxPx = st.root.clientHeight * s.maxSize / 100 * escala;
+  const sig = text + '|' + ref + '|' + s.font + '|' + s.maxSize + '|' + s.upper + '|' + st.root.clientWidth + 'x' + st.root.clientHeight + (view.franja ? '|F' : '') + '|' + al + va + escala;
   if (sig === st.sig) return;
   const changed = text !== st.shown || ref !== st.shownRef;
   st.sig = sig;
@@ -1358,8 +1449,8 @@ function previewView() {
       const m = !song.virtual && song.bg && mediaMeta(song.bg); if (m && m.thumb) img = m.thumb;
     }
   }
-  if (s.upper && !bible) text = text.toLocaleUpperCase('es');
-  return { mode, text, ref, s: Object.assign({}, s, { bgImage: img }), media: null, bgMedia: null };
+  if ((s.upper && !bible) || (bible && s.bibliaMayus !== false)) text = text.toLocaleUpperCase('es');
+  return { mode, text, ref, s: Object.assign({}, s, { bgImage: img }), media: null, bgMedia: null, fmt: formatoCancion(song) };
 }
 function refreshPreview() {
   try { renderStage(pvStage, previewView(), false); } catch (e) { console.warn(e); }
@@ -1413,6 +1504,7 @@ async function openProjector() {
   <div id="fs">Hacé clic acá para pantalla completa<small>${placed ? 'La ventana ya está en el proyector.' : 'Si no está en el proyector, arrastrala primero hasta esa pantalla.'} También podés apretar F11.</small></div></body></html>`);
   d.close();
   const stage = createStage(d, d.getElementById('host'));
+  stage.letterbox = true; // el formato elegido (cuadrado, 4:3…) queda centrado
   proj = { win, stage };
   const fs = d.getElementById('fs');
   if (IS_ELECTRON) fs.remove();
@@ -1628,6 +1720,13 @@ function handleKey(e, fromProjector = false) {
   if (act) { e.preventDefault(); runAction(act); return; }
   if (e.ctrlKey || e.metaKey || e.altKey) return;
   const k = combo; let handled = true;
+  // en Vista previa las flechas solo mueven la selección (como un juego); nunca proyectan. Se proyecta con doble clic.
+  if (panelActivo === 'previa' && !fromProjector && ['arrowup', 'arrowdown', 'arrowleft', 'arrowright', ' ', 'enter'].includes(k)) {
+    e.preventDefault();
+    if (k === 'arrowleft') cueMove(-1); else if (k === 'arrowright') cueMove(1);
+    else if (k === 'arrowup') cueMove(-columnasPrevia()); else if (k === 'arrowdown') cueMove(columnasPrevia());
+    return;
+  }
   if ((k === 'arrowup' || k === 'arrowdown') && !fromProjector) flechaPanel(k === 'arrowup' ? -1 : 1);
   else if (k === 'enter' && !fromProjector && enterPanel()) { /* hecho */ }
   else if (['arrowright', 'arrowdown', ' ', 'pagedown', 'enter'].includes(k)) next();
@@ -1713,8 +1812,11 @@ function renderCenter(scrollTo) {
   if (m2) $('#btnSwap').textContent = '⇄ Proyectar ' + m2.abbr;
   wrap.classList.toggle('bible', isBib);
   wrap.classList.toggle('upper', !!state.settings.upper && !isBib);
+  wrap.classList.toggle('bibupper', isBib && state.settings.bibliaMayus !== false);
   updateMultiUI();
   thumbVars(wrap, song);
+  const fm = formatoCancion(song), alT = fm.align || state.settings.alinear || 'center';
+  wrap.style.setProperty('--txal', alT); wrap.style.setProperty('--txjust', alT === 'left' ? 'flex-start' : alT === 'right' ? 'flex-end' : 'center');
   if (isMed) {
     const m = song.media;
     wrap.innerHTML = `<div class="slide mediaview" data-i="0" draggable="true"><div class="big" style="background-image:url('${m.thumb || ''}')"><span>${m.type === 'video' ? '▶ Doble clic para proyectar el video' : 'Doble clic para proyectar la imagen'}</span></div></div>
@@ -1729,7 +1831,7 @@ function renderCenter(scrollTo) {
     return;
   }
   wrap.innerHTML = slides.length ? slides.map((sl, i) => `
-    <div class="slide k-${sl.kind}" data-i="${i}" draggable="true" title="Clic: ver en Vista previa · Doble clic: proyectar">
+    <div class="slide k-${sl.kind}${!song.virtual && sl.kind !== 'media' && spellOn() && Ortografia.check(sl.text).length ? ' mal' : ''}" data-i="${i}" draggable="true" title="Clic: elegir · Flechas: moverse · Doble clic: proyectar">
       <div class="scr"${sl.kind === 'media' ? ` style="background-image:url('${(mediaMeta(sl.mediaId) || {}).thumb || ''}')"` : ''}><div class="txt">${sl.kind === 'media' ? '' : song.virtual ? esc(sl.text) : markText(sl.text)}</div></div>
       <div class="lab">${vb ? '' : `<span class="num">${i + 1}</span>`}<span class="chip">${esc(slideLabel(sl))}</span></div>
     </div>`).join('') : '<div class="empty">Esta canción no tiene letra todavía. Tocá <b>Editar</b>.</div>';
@@ -1867,7 +1969,7 @@ function renderSetlist() {
   box.innerHTML = state.setlist.map((it, i) => {
     const s = songById(it.songId);
     const link = i > 0 ? `<div class="link"><button class="${it.linked ? 'on' : ''}" data-link="${i}" title="Si está enganchada, al terminar la anterior pasa directo a esta sin cortar">${it.linked ? '⛓ Enganchada' : '⛓ Enganchar'}</button></div>` : '';
-    return link + `<div class="item${live.item === i ? ' live' : ''}${live.selItem === i && live.item !== i ? ' sel' : ''}" draggable="true" data-i="${i}">
+    return link + `<div class="item${s && !s.virtual && songIssues(s).length ? ' mal' : ''}${live.item === i ? ' live' : ''}${live.selItem === i && live.item !== i ? ' sel' : ''}" draggable="true" data-i="${i}">
       <span class="grip">⋮⋮</span><span class="n">${i + 1}</span>${setThumb(s, it)}
       <div class="info"><div class="t">${s ? esc(itemTitle(it, s)) : '<i class="muted">Ya no está disponible</i>'}</div>${s && s.artist ? `<div class="a">${esc(s.artist)}</div>` : ''}</div>
       <button class="ghost x" data-del="${i}" title="Quitar de la lista">✕</button></div>`;
@@ -1957,6 +2059,7 @@ function openEditor(id) {
   $('#edSender').style.display = isAdmin() ? 'none' : '';
   $('#edSender').value = state.settings.senderName || '';
   $('#edPasteAuto').checked = !!state.settings.pegarOrdena;
+  edFmt = { escala: s && s.escala || 100, alinear: s && s.alinear || '', valign: s && s.valign || '' }; pintarEdFmt();
   edPreview();
   openModal('#mEditor');
   setTimeout(() => (s ? $('#edText') : $('#edTitle')).focus(), 30);
@@ -1965,6 +2068,16 @@ $('#edText').addEventListener('input', () => {
   const ta = $('#edText'), v = ta.value, u = upperLyrics(v);
   if (u !== v && u.length === v.length) { const a = ta.selectionStart, b = ta.selectionEnd; ta.value = u; ta.setSelectionRange(a, b); }
 });
+let edFmt = { escala: 100, alinear: '', valign: '' };
+function pintarEdFmt() {
+  $('#edEscVal').textContent = edFmt.escala + '%';
+  $$('#edAlin [data-al]').forEach(b => b.classList.toggle('on', b.dataset.al === edFmt.alinear));
+  $$('#edValin [data-va]').forEach(b => b.classList.toggle('on', b.dataset.va === edFmt.valign));
+}
+$('#edEscMas').onclick = () => { edFmt.escala = Math.min(200, edFmt.escala + 10); pintarEdFmt(); };
+$('#edEscMenos').onclick = () => { edFmt.escala = Math.max(50, edFmt.escala - 10); pintarEdFmt(); };
+$('#edAlin').addEventListener('click', e => { const b = e.target.closest('[data-al]'); if (b) { edFmt.alinear = b.dataset.al; pintarEdFmt(); } });
+$('#edValin').addEventListener('click', e => { const b = e.target.closest('[data-va]'); if (b) { edFmt.valign = b.dataset.va; pintarEdFmt(); } });
 function edPreview() {
   const slides = parseSong({ id: '__ed', text: $('#edText').value });
   const iss = spellOn() ? Ortografia.check($('#edText').value) : [];
@@ -2039,6 +2152,9 @@ $('#edSave').onclick = () => {
   if (s) Object.assign(s, { title, artist: $('#edArtist').value.trim(), text: letra, updated: now });
   else { s = { id: newId(), title, artist: $('#edArtist').value.trim(), text: letra, created: now, updated: now }; state.songs.push(s); }
   const bgSel = $('#edBg').value; if (bgSel) s.bg = bgSel; else delete s.bg;
+  if (edFmt.escala !== 100) s.escala = edFmt.escala; else delete s.escala;
+  if (edFmt.alinear) s.alinear = edFmt.alinear; else delete s.alinear;
+  if (edFmt.valign) s.valign = edFmt.valign; else delete s.valign;
   if (isServer()) {
     const who = $('#edSender').value.trim(); if (who !== state.settings.senderName) state.settings.senderName = who;
     if (isAdmin()) publishSong(s); else queueSong(s);
@@ -2075,11 +2191,20 @@ $$('.modal').forEach(m => m.addEventListener('mousedown', e => { if (e.target ==
 function loadSettingsUI() {
   const s = state.settings;
   $('#sFont').value = s.font; $('#sSize').value = s.maxSize; $('#sColor').value = s.color; $('#sBg').value = s.bg;
-  $('#sUpper').checked = s.upper; $('#sSpell').checked = s.spell; $('#sShadow').checked = s.shadow; $('#sLogoText').value = s.logoText;
+  $('#sUpper').checked = s.upper; $('#sBibMay').checked = s.bibliaMayus !== false; $('#sSpell').checked = s.spell; $('#sShadow').checked = s.shadow; $('#sLogoText').value = s.logoText;
   $('#sEnd').value = s.endAction; $('#sUrl').value = s.updateUrl; $('#sSender').value = s.senderName || ''; $('#sAdmin').value = s.adminKey || '';
   $('#sAdminLbl').textContent = s.adminKey ? (s.adminOk ? '✓ Sos administrador' : '') : ''; $('#sAdminLbl').className = s.adminOk ? 'adminok' : 'muted';
   $('#sBgImgLbl').textContent = s.bgImage ? 'Imagen cargada' : 'Sin imagen';
-  $('#sLogoPrev').innerHTML = s.logo ? `<img src="${s.logo}" alt="">` : esc(s.logoText || 'Sin logo');
+  const lg = logoDe(s);
+  $('#sLogoPrev').innerHTML = lg ? `<img src="${lg}" alt="" style="max-width:100%;max-height:100%">` : esc(s.logoText || 'Sin logo');
+  $('#sLogoPrev').style.background = lg && !s.logo ? '#fdfdfd' : '';
+  $('#sEsc').value = s.escala || 100; $('#sEscVal').textContent = (s.escala || 100) + '%';
+  $$('#sAlin [data-al]').forEach(b => b.classList.toggle('on', b.dataset.al === (s.alinear || 'center')));
+  $$('#sValin [data-va]').forEach(b => b.classList.toggle('on', b.dataset.va === (s.valign || 'center')));
+  $('#sFormato').value = FORMATOS[s.formato] ? s.formato : 'pers';
+  $('#sFmtW').value = formatoWH()[0]; $('#sFmtH').value = formatoWH()[1];
+  $('#sFmtPers').style.display = $('#sFormato').value === 'pers' ? '' : 'none';
+  const a = formatoNum(); $('#sFmtPrev').style.width = Math.round(a >= 1 ? 40 : 40 * a) + 'px'; $('#sFmtPrev').style.height = Math.round(a >= 1 ? 40 / a : 40) + 'px';
   renderKeyRows();
   $('#sVer').textContent = 'Pueblo Nuevo Live v' + APP_VERSION + (IS_ELECTRON ? ' (programa instalado)' : '');
 }
@@ -2102,10 +2227,11 @@ function settingChanged() {
   const sp = $('#sSpell').checked; if (sp !== s.spell) { s.spell = sp; spellCache.clear(); renderResults(); renderCenter(); } s.logoText = $('#sLogoText').value;
   s.endAction = $('#sEnd').value; s.updateUrl = $('#sUrl').value.trim(); s.senderName = $('#sSender').value.trim();
   const ak = $('#sAdmin').value.trim(); if (ak !== s.adminKey) { s.adminKey = ak; s.adminOk = false; updateServerUI(); }
-  if (!s.logo) $('#sLogoPrev').textContent = s.logoText || 'Sin logo';
+  if (s.logo === '') $('#sLogoPrev').textContent = s.logoText || 'Sin logo';
   $('#slides').classList.toggle('upper', s.upper && !$('#slides').classList.contains('bible'));
   save(); refreshOutput(false);
 }
+$('#sBibMay').addEventListener('change', e => { state.settings.bibliaMayus = e.target.checked; save(); liveKey = ''; renderCenter(); renderLive(); refreshOutput(false); });
 ['#sFont', '#sSize', '#sColor', '#sBg', '#sUpper', '#sSpell', '#sShadow', '#sLogoText', '#sEnd', '#sUrl', '#sSender', '#sAdmin'].forEach(id => $(id).addEventListener('input', settingChanged));
 const RESERVED = ['arrowright', 'arrowleft', 'arrowup', 'arrowdown', ' ', 'enter', 'pagedown', 'pageup', 'backspace', 'tab', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'ctrl+f'];
 $('#keyRows').addEventListener('keydown', e => {
@@ -2140,7 +2266,26 @@ function readImage(file, maxSide, cb) {
 }
 $('#sLogoBtn').onclick = () => $('#fileLogo').click();
 $('#fileLogo').onchange = e => { const f = e.target.files[0]; if (f) readImage(f, 900, d => { state.settings.logo = d; save(); loadSettingsUI(); refreshOutput(false); }); e.target.value = ''; };
-$('#sLogoClear').onclick = () => { state.settings.logo = null; save(); loadSettingsUI(); refreshOutput(false); };
+$('#sLogoClear').onclick = () => { state.settings.logo = ''; save(); loadSettingsUI(); refreshOutput(false); };
+$('#sLogoDef').onclick = () => { state.settings.logo = null; save(); loadSettingsUI(); refreshOutput(false); toast('Logo de Pueblo Nuevo puesto', 'ok'); };
+/* tamaño general de la letra, alineación y forma de la pantalla */
+function cambiarAjusteLetra() { save(); loadSettingsUI(); renderCenter(); refreshOutput(false); }
+const setEsc = v => { state.settings.escala = Math.max(50, Math.min(200, Math.round(v / 5) * 5)); cambiarAjusteLetra(); };
+$('#sEsc').addEventListener('input', e => setEsc(+e.target.value));
+$('#sEscMas').onclick = () => setEsc((state.settings.escala || 100) + 10);
+$('#sEscMenos').onclick = () => setEsc((state.settings.escala || 100) - 10);
+$('#sEscReset').onclick = () => setEsc(100);
+$('#sAlin').addEventListener('click', e => { const b = e.target.closest('[data-al]'); if (!b) return; state.settings.alinear = b.dataset.al; cambiarAjusteLetra(); });
+$('#sValin').addEventListener('click', e => { const b = e.target.closest('[data-va]'); if (!b) return; state.settings.valign = b.dataset.va; cambiarAjusteLetra(); });
+function cambiarFormato() {
+  const s = state.settings, f = $('#sFormato').value;
+  if (f === 'pers') { s.formato = 'pers'; s.formatoW = Math.max(1, +$('#sFmtW').value || 1); s.formatoH = Math.max(1, +$('#sFmtH').value || 1); }
+  else s.formato = f;
+  aplicarFormato(); save(); loadSettingsUI(); renderCenter(); renderSetlist(); refreshOutput(false);
+}
+$('#sFormato').addEventListener('change', () => { if ($('#sFormato').value === 'pers') { const [w, h] = formatoWH(); $('#sFmtW').value = w; $('#sFmtH').value = h; } cambiarFormato(); });
+['#sFmtW', '#sFmtH'].forEach(id => $(id).addEventListener('change', cambiarFormato));
+aplicarFormato();
 $('#sBgImgBtn').onclick = () => $('#fileBg').click();
 $('#fileBg').onchange = e => { const f = e.target.files[0]; if (f) readImage(f, 1920, d => { state.settings.bgImage = d; save(); loadSettingsUI(); refreshOutput(false); }); e.target.value = ''; };
 $('#sBgImgClear').onclick = () => { state.settings.bgImage = null; save(); loadSettingsUI(); refreshOutput(false); };
@@ -2229,6 +2374,8 @@ async function checkUpdates(manual) {
     if (data && data.estilo) applyEstilo(data.estilo);
     const r = mergeSongs(Array.isArray(data) ? data : data.songs);
     state.settings.lastUpdate = Date.now(); save(); updateStatus();
+    if (typeof respaldoCanciones === 'function') respaldoCanciones(Array.isArray(data) ? data : data.songs || []);
+    if (typeof sincronizarCentral === 'function') sincronizarCentral(manual);
     if (manual || r.added || r.changed || r.removed) toast(mergeMsg(r), 'ok');
   } catch (e) {
     console.warn(e);
@@ -3324,7 +3471,7 @@ async function loadAdmin() {
     for (const it of items) { it._t = norm(it.title).replace(/ /g, ''); it._l = new Set(String(it.text).split('\n').map(l => norm(l)).filter(l => l.length > 6)); it.identicas ||= []; }
     const central = items.filter(i => i.state !== 'local');
     for (const it of items) it.similar = (it.state === 'local' ? central : items).filter(o => o !== it && !it.identicas.includes(o.key) && o._h !== it._h && parecidas(it, o)).map(o => o.key);
-    adm.data = { items, avisos: d.avisos || [], estilo: d.estilo };
+    adm.data = { items, avisos: d.avisos || [], estilo: d.estilo, autoPublicar: !!d.autoPublicar, dict: d.dict || [] };
     const pend = items.filter(i => i.state === 'pendiente').length;
     const c = $('#admCnt'); c.textContent = pend; c.style.display = pend ? '' : 'none';
   } catch (e) { toast('No se pudo cargar el panel: ' + e.message, 'err'); }
@@ -3350,6 +3497,7 @@ function renderAdmin() {
   if (!adm.data) { body.innerHTML = `<div class="empty">${adm.loading ? 'Cargando desde la central…' : 'No se pudo conectar con la central.'}</div>`; return; }
   if (adm.tab === 'songs') renderAdmSongs();
   else if (adm.tab === 'avisos') renderAdmAvisos();
+  else if (adm.tab === 'recursos') renderAdmRecursos();
   else renderAdmAjustes();
 }
 function admEnFiltro(i, f) { return f === 'copia' ? !!i.copiaDe : i.state === f; }
@@ -4090,16 +4238,19 @@ let liveKey = null;
 function renderLive() {
   const box = $('#liveList'); if (!box) return;
   const song = live.song && songById(live.song);
-  const key = song ? song.id + '|' + (song.text != null ? song.text.length + ':' + (song.updated || 0) : (song.slides || []).length) + '|' + state.settings.upper : '';
+  const key = song ? state.settings.bibliaMayus + '|' + song.id + '|' + (song.text != null ? song.text.length + ':' + (song.updated || 0) : (song.slides || []).length) + '|' + state.settings.upper + '|' + state.settings.alinear + '|' + (song.alinear || '') + '|' + spellCache.size : '';
   if (key !== liveKey) {
     liveKey = key;
     $('#liveTitle').innerHTML = song ? 'En vivo · <span>' + esc(song.title) + '</span>' : 'En vivo';
     box.classList.toggle('upper', !!state.settings.upper);
+    box.classList.toggle('bibupper', state.settings.bibliaMayus !== false);
     if (!song) { box.innerHTML = '<div class="empty" style="padding:16px">Lo que está en el proyector aparece acá. Un clic en una pantalla la proyecta. También podés arrastrar una canción, imagen o video hasta acá.</div>'; return; }
     thumbVars(box, song);
+    const alT = formatoCancion(song).align || state.settings.alinear || 'center';
+    box.style.setProperty('--txal', alT); box.style.setProperty('--txjust', alT === 'left' ? 'flex-start' : alT === 'right' ? 'flex-end' : 'center');
     box.innerHTML = parseSong(song).map((sl, i) => sl.kind === 'media'
       ? `<div class="lslide" data-li="${i}"><div class="scr" style="background-image:url('${(mediaMeta(sl.mediaId) || {}).thumb || ''}')"></div><div class="lab"><span class="chip">${esc(slideLabel(sl))}</span></div></div>`
-      : `<div class="lslide k-${sl.kind}" data-li="${i}"><div class="scr"><div class="tx">${esc(sl.text)}</div></div><div class="lab">${song.book ? '' : `<span class="num">${i + 1}</span>`}<span class="chip">${esc(slideLabel(sl))}</span></div></div>`).join('');
+      : `<div class="lslide k-${sl.kind}${!song.virtual && spellOn() && Ortografia.check(sl.text).length ? ' mal' : ''}" data-li="${i}"><div class="scr"><div class="tx">${esc(sl.text)}</div></div><div class="lab">${song.book ? '' : `<span class="num">${i + 1}</span>`}<span class="chip">${esc(slideLabel(sl))}</span></div></div>`).join('');
   }
   markLive();
 }
@@ -4352,7 +4503,7 @@ function flechaPanel(d) { // d = -1 (arriba) o +1 (abajo)
     const row = $(`#setlist .item[data-i="${i}"]`); if (row) row.scrollIntoView({ block: 'nearest' });
     return;
   }
-  if (panelActivo === 'previa') { cueMove(d); return; }
+  if (panelActivo === 'previa') { cueMove(d * columnasPrevia()); return; }
   if (panelActivo === 'recursos') {
     const tab = state.settings.tab;
     if (tab === 'songs') {
@@ -4377,8 +4528,14 @@ function flechaPanel(d) { // d = -1 (arriba) o +1 (abajo)
 }
 function enterPanel() {
   if (panelActivo === 'lista') { const i = live.selItem; if (i != null && state.setlist[i]) { startItem(i); return true; } return false; }
-  if (panelActivo === 'previa') { if (live.selSong) { goLivePreview(); return true; } return false; }
-  return false;
+  return false; // en Vista previa Enter no proyecta (solo doble clic)
+}
+// cuántas pantallas entran por fila en Vista previa (para mover con ↑ ↓)
+function columnasPrevia() {
+  const els = [...$('#slides').children].filter(x => x.classList.contains('slide'));
+  if (els.length < 2) return 1;
+  const top = els[0].offsetTop; let n = 0; for (const el of els) { if (el.offsetTop !== top) break; n++; }
+  return Math.max(1, n);
 }
 
 /* ---------------- Biblias incluidas en el programa (RVR1960) ---------------- */
@@ -4480,6 +4637,36 @@ uno dos tres cuatro cinco seis siete ocho nueve diez once doce trece catorce qui
 coros alabanzas adoraciones ministerio ministerios pastora pastores líderes ujier ujieres diácono diáconos congregación congregaciones culto cultos célula células retiro campamento ensayo ensayos sonidista proyección proyector micrófono parlante parlantes consola batería bajista guitarrista tecladista baterista cantante cantantes salmista salmistas evangelismo misionero misioneros discipulado bautismo bautismos santa cena diezmo ofrenda ofrendas intercesión intercesor ayuno vigilia
 hey yeh uh oh wow ok okay amén aleluya hosanna maranata shalom selah
 emocionar arrodillar entusiasmar maravillar asombrar conmover estremecer
+
+génesis éxodo levítico números deuteronomio josué jueces rut samuel reyes crónicas esdras nehemías ester job salmo salmos proverbios eclesiastés cantares isaías jeremías lamentaciones ezequiel daniel oseas joel amós abdías jonás miqueas nahúm habacuc sofonías hageo zacarías malaquías
+mateo marcos lucas juan hechos romanos corintios gálatas efesios filipenses colosenses tesalonicenses timoteo tito filemón hebreos santiago pedro judas apocalipsis
+jehová jesús cristo dios señor espíritu trinidad padre hijo emmanuel emanuel mesías rabí rabino maestro abraham isaac jacob israel moisés aarón josué david salomón elías eliseo samuel saúl jonatán goliat noé adán eva caín abel set enoc matusalén lot sara rebeca raquel lea josé benjamín judá leví efraín manasés gedeón sansón débora rut noemí booz ana elí natán absalón betsabé
+pablo saulo bernabé silas timoteo tito lucas marcos tomás felipe bartolomé andrés mateo zaqueo nicodemo lázaro marta maría magdalena juan el bautista elisabet zacarías simeón ana herodes pilato caifás barrabás
+jerusalén sion sión belén nazaret galilea judea samaria jericó jordán egipto babilonia canaán betania capernaúm getsemaní gólgota calvario edén sinaí horeb carmelo moriah moriáh patmos antioquía éfeso corinto roma macedonia
+evangelio evangelios evangelismo evangelista evangelizar apóstol apóstoles discípulo discípulos profeta profetas profecía profético profética sacerdote sacerdotes levitas fariseo fariseos saduceo saduceos escriba escribas gentil gentiles
+bautismo bautismos bautizar bautizado bautizada bautizados bautista bautistas santa cena comunión eucaristía ofrenda ofrendas diezmo diezmos primicias ayuno ayunos oración oraciones intercesión intercesor intercesora vigilia
+predicación predicar predicador predicadora sermón sermones prédica estudio bíblico bíblica bíblicos devocional devocionales culto cultos alabanza adoración liturgia doxología himno himnos himnario coro coros salmista
+pastor pastora pastores anciano ancianos diácono diaconisa diáconos obispo misionero misionera misioneros misión misiones evangelístico congregación hermandad comunidad membresía miembro miembros
+salvación salvo salva salvos regeneración santificación justificación redención reconciliación expiación propiciación arrepentimiento arrepentirse arrepiéntete conversión convertido nacer renacer renacido
+gracia misericordia fidelidad bondad benignidad mansedumbre templanza paciencia longanimidad humildad obediencia santidad pureza integridad justicia juicio verdad sabiduría entendimiento
+pecado pecados pecador pecadora pecadores transgresión transgresiones iniquidad iniquidades maldad tentación tentaciones carne mundo diablo satanás satán demonio demonios infierno abismo tinieblas
+cielo cielos paraíso gloria eternidad eterno eterna eternos vida eterna resurrección ascensión segunda venida arrebatamiento milenio tribulación juicio final nueva jerusalén
+bendición bendiciones bendito bendita benditos bendecir bendice bendíceme bendigo bienaventurado bienaventurados bienaventuranza bienaventuranzas
+alabad alabadle bendecid exaltad cantad aclamad venid adorad postraos glorificad magnificad engrandeced
+altísimo todopoderoso omnipotente omnisciente omnipresente soberano soberanía creador sustentador pastor redentor salvador mediador abogado consolador paracleto cordero león de judá estrella resplandeciente alfa omega
+unigénito primogénito ungido unción ungir ungido derramamiento avivamiento llenura plenitud bautismo del espíritu dones don talentos fruto frutos carisma carismas lenguas sanidades milagros prodigios señales
+tabernáculo templo arca pacto altar altares holocausto holocaustos sacrificio sacrificios incienso candelero propiciatorio velo santuario lugar santísimo querubín querubines serafín serafines ángel ángeles arcángel
+mandamiento mandamientos ley leyes estatuto estatutos precepto preceptos testimonio testimonios palabra escritura escrituras versículo versículos capítulo capítulos testamento antiguo nuevo
+yugo cruz corona espinas clavos sangre vino pan maná agua viva fuente manantial roca piedra angular vid pámpano pámpanos olivo olivos higuera trigo cizaña sembrador semilla cosecha siega mies obreros
+oveja ovejas rebaño redil pastor buen pastor cordero corderos paloma águila león leones serpiente
+hosanna aleluya amén selah maranata shalom abba hallelujah hallelu yah
+sublime santísimo bendito excelso glorioso majestuoso victorioso invencible incomparable inigualable inmutable inconmovible inquebrantable
+adorarte alabarte bendecirte exaltarte glorificarte buscarte seguirte servirte amarte conocerte escucharte encontrarte abrazarte cantarte
+alabarle adorarle bendecirle exaltarle glorificarle servirle seguirle
+ministrar ministración ministro ministros servicio servidor servidora siervo sierva siervos
+interceder clamar clamor clamo clamamos clamé gemir gemido quebrantado quebrantada contrito contrita humillado humillada
+rendición rendirse entrega consagración consagrar consagrado consagrada dedicación dedicar presentación
+iglesia bautista evangélica evangélico pentecostal reformada asamblea cuerpo novia esposa del cordero
 `;
   const IRREG_IMPER = 'di dí haz ve ven pon sal sé ten da dé mira oye ve ven sé dime dame hazme ponme vente'.split(' ');
   const CLITIC = /(me|te|se|nos|os|lo|la|los|las|le|les)$/;
@@ -4693,9 +4880,17 @@ emocionar arrodillar entusiasmar maravillar asombrar conmover estremecer
       allUp ? w.toLocaleUpperCase('es') : up ? w[0].toLocaleUpperCase('es') + w.slice(1) : w);
   }
 
-  function setCustom(list) { custom = new Set((list || []).map(lower)); if (lex) for (const w of custom) addWord(w, 100); }
-  function learn(word) { const w = lower(word.replace(/['’]/g, '')); custom.add(w); if (lex) addWord(w, 100); return w; }
-  return { check, suggest, setCustom, learn, wordOk, isReady: () => !!lex, build: ready, sysProbe, sysOk: () => sys.ok };
+  const agregadas = new Set(); // palabras que entraron al diccionario solo porque las agregó el usuario
+  function addCustom(w) { if (lex && !lex.has(w)) agregadas.add(w); if (lex) addWord(w, 100); }
+  function setCustom(list) { custom = new Set((list || []).map(lower)); for (const w of custom) addCustom(w); }
+  function learn(word) { const w = lower(word.replace(/['’]/g, '')); custom.add(w); addCustom(w); return w; }
+  // quitar una palabra que había agregado el usuario (vuelve a marcarse en rojo)
+  function forget(word) {
+    const w = lower(word); custom.delete(w);
+    if (lex && agregadas.has(w)) { lex.delete(w); agregadas.delete(w); const p = plain(w), arr = byPlain.get(p); if (arr) { const i = arr.indexOf(w); if (i >= 0) arr.splice(i, 1); if (!arr.length) byPlain.delete(p); } }
+  }
+  const esDeFabrica = word => { ready(); const w = lower(word); return lex.has(w) && !agregadas.has(w); };
+  return { check, suggest, setCustom, learn, forget, esDeFabrica, wordOk, isReady: () => !!lex, build: ready, sysProbe, sysOk: () => sys.ok };
 })();
 
 const spellOn = () => state.settings.spell !== false && Ortografia.isReady();
@@ -4791,7 +4986,7 @@ function restaurarSesion() {
 $('#sReset').onclick = () => { $('#rsMedia').checked = false; $('#rsBib').checked = false; closeModals(); openModal('#mReset'); };
 $('#rsGo').onclick = async () => {
   const s0 = state.settings, ns = structuredClone(DEFAULT_SETTINGS);
-  for (const k of ['updateUrl', 'adminKey', 'adminOk', 'senderName', 'dict', 'lastUpdate', 'loteOk', 'recursosSha']) if (s0[k] !== undefined) ns[k] = s0[k];
+  for (const k of ['updateUrl', 'adminKey', 'adminOk', 'senderName', 'dict', 'lastUpdate', 'loteOk', 'recursosSha', 'centralRec', 'respaldoH']) if (s0[k] !== undefined) ns[k] = s0[k];
   ns.mig13 = true; ns.keys19 = true; ns.keys18 = true; ns.estiloVer = 0; // vuelve a tomar el estilo que manda la iglesia
   const delMedia = $('#rsMedia').checked, delBib = $('#rsBib').checked;
   if (delMedia) {
@@ -4828,5 +5023,6 @@ updateServerUI();
 </script>
 <script src="extras.js"></script>
 <script src="tutorial.js"></script>
+<script src="central.js"></script>
 </body>
 </html>

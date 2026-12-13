@@ -1,7 +1,7 @@
 {
   "name": "pueblo-nuevo-live",
   "productName": "Pueblo Nuevo Live",
-  "version": "1.8.0",
+  "version": "1.9.0",
   "description": "Proyección de canciones para la iglesia Pueblo Nuevo",
   "main": "main.js",
   "author": "Pueblo Nuevo",

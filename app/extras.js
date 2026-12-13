@@ -513,7 +513,7 @@ async function sincronizarRecursos(manual) {
       if (!usado) { state.media = state.media.filter(x => x.id !== m.id); try { await idbDo('readwrite', st => st.delete(m.id), 'media'); } catch (e) { /* nada */ } delete sha[m.ruta]; }
     }
     const idsAv = new Set([...porNombre.keys()].map(k => 'gh-av-' + hashId(k)));
-    state.carteles = state.carteles.filter(c => c.origen !== 'iglesia' || idsAv.has(c.id));
+    state.carteles = state.carteles.filter(c => c.origen !== 'iglesia' || c.central || idsAv.has(c.id));
     save(); renderBibleSelectors?.(); if (state.settings.tab === 'media') renderMediaList();
     if ($('#mAvisos.open')) pintarAvisos();
     const partes = [];

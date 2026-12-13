@@ -12,6 +12,9 @@
  *    repartir la dirección). Para cambiarla después: acá en Apps Script, engranaje
  *    "Configuración del proyecto" > Propiedades de la secuencia de comandos > CLAVE.
  *
+ * Versión 1.9: guarda en Google Drive (carpeta "Pueblo Nuevo Live - Recursos") los fondos, avisos y
+ * Biblias que sube el encargado. La primera vez Google pide permiso para usar Drive: aceptalo.
+ *
  * Si ya lo tenías instalado: pegá este código nuevo encima, guardá, y en
  * Implementar > Gestionar implementaciones > lápiz > Versión: "Nueva versión" > Implementar.
  * (Así la dirección /exec no cambia.)
@@ -31,6 +34,9 @@ const HOJA_AVI = 'Avisos';
 const CAB_AVI = ['id', 'titulo', 'texto', 'fecha', 'importante', 'borrado'];
 const HOJA_AJU = 'Ajustes';
 const CAB_AJU = ['clave', 'valor'];
+// Fondos, avisos y Biblias que el encargado sube desde el programa (los archivos quedan en Google Drive)
+const HOJA_RCS = 'Recursos';
+const CAB_RCS = ['id', 'tipo', 'nombre', 'categoria', 'archivo', 'mime', 'tamano', 'fecha', 'borrado', 'extra'];
 
 function hoja_(nombre, cab) {
   const ss = PLANILLA_ID ? SpreadsheetApp.openById(PLANILLA_ID) : SpreadsheetApp.getActiveSpreadsheet();
@@ -80,6 +86,34 @@ function huellasCentral_() {
   set.delete('');
   return set;
 }
+// ---------- ajustes guardados en la hoja "Ajustes" ----------
+function ajuste_(k) { const h = hoja_(HOJA_AJU, CAB_AJU); const f = buscar_(h, 1, k); return f > 0 ? h.getRange(f, 2).getValue() : ''; }
+function ponerAjuste_(k, v) { const h = hoja_(HOJA_AJU, CAB_AJU); const f = buscar_(h, 1, k); if (f > 0) h.getRange(f, 2).setValue(v); else h.appendRow([k, v]); }
+function autoPublicar_() { const v = ajuste_('autoPublicar'); return v === true || v === 'si' || v === 'true'; }
+function leerDict_() { try { const v = JSON.parse(ajuste_('diccionario') || '[]'); return Array.isArray(v) ? v : []; } catch (e) { return []; } }
+// publica directo (cuando el encargado activó "Publicar solas las canciones que llegan")
+function publicarDirecto_(c) {
+  const h = hoja_(HOJA_PUB, CAB_PUB); const id = String(c.id || Utilities.getUuid());
+  const fila = [txt_(id, 80), txt_(c.title, 200), txt_(c.artist, 200), txt_(c.text, 20000), Date.now(), false];
+  const f = buscar_(h, 1, id);
+  if (f > 0) h.getRange(f, 1, 1, 6).setValues([fila]); else h.appendRow(fila);
+}
+// ---------- archivos en Google Drive ----------
+function carpeta_(sub) {
+  const pr = PropertiesService.getScriptProperties();
+  let f = null; const id = pr.getProperty('CARPETA');
+  if (id) { try { f = DriveApp.getFolderById(id); } catch (e) { f = null; } }
+  if (!f) { f = DriveApp.createFolder('Pueblo Nuevo Live - Recursos'); pr.setProperty('CARPETA', f.getId()); }
+  if (!sub) return f;
+  const it = f.getFoldersByName(sub); return it.hasNext() ? it.next() : f.createFolder(sub);
+}
+function leerRecursos_() {
+  return filas_(hoja_(HOJA_RCS, CAB_RCS)).filter(r => r[0] !== '').map(r => {
+    let ex = {}; try { ex = JSON.parse(r[9] || '{}'); } catch (e) { ex = {}; }
+    return { id: String(r[0]), tipo: String(r[1]), nombre: String(r[2]), cat: String(r[3]), partes: r[4] ? String(r[4]).split(',').length : 0,
+      mime: String(r[5]), tam: +r[6] || 0, fecha: +r[7] || 0, borrado: r[8] === true || r[8] === 'si', extra: ex };
+  });
+}
 function estado_(pid, est) {
   const h = hoja_(HOJA_REC, CAB_REC); const f = buscar_(h, 1, pid);
   if (f > 0) h.getRange(f, 8).setValue(est);
@@ -120,9 +154,17 @@ function doGet(e) {
   }
   if (accion === 'admin') {
     if (!esAdmin_(p.clave)) return json_({ error: 'Clave incorrecta' });
-    return json_({ recibidas: leerRecibidas_(), publicadas: leerPublicadas_(), avisos: leerAvisos_(false), estilo: leerEstilo_() });
+    return json_({ recibidas: leerRecibidas_(), publicadas: leerPublicadas_(), avisos: leerAvisos_(false), estilo: leerEstilo_(), autoPublicar: autoPublicar_(), dict: leerDict_() });
   }
-  return json_({ app: 'Pueblo Nuevo Live', songs: leerPublicadas_(), avisos: leerAvisos_(false), estilo: leerEstilo_() });
+  if (accion === 'recursos') return json_({ recursos: leerRecursos_() });
+  if (accion === 'archivo') { // un pedazo del archivo, en texto base64 (los programas lo bajan de a partes)
+    const h = hoja_(HOJA_RCS, CAB_RCS); const f = buscar_(h, 1, p.id);
+    if (f < 0) return json_({ error: 'No existe' });
+    const ids = String(h.getRange(f, 5).getValue() || '').split(',').filter(String);
+    const n = +p.n || 0; if (n < 0 || n >= ids.length) return json_({ error: 'Parte inexistente' });
+    return json_({ datos: DriveApp.getFileById(ids[n]).getBlob().getDataAsString(), partes: ids.length, mime: String(h.getRange(f, 6).getValue()) });
+  }
+  return json_({ app: 'Pueblo Nuevo Live', songs: leerPublicadas_(), avisos: leerAvisos_(false), estilo: leerEstilo_(), dict: leerDict_() });
 }
 
 function doPost(e) {
@@ -138,15 +180,17 @@ function doPost(e) {
       if (d.pid && buscar_(h, 1, d.pid) > 0) return json_({ ok: true, repetida: true });
       const hu = huella_(s.text);
       if (hu.length >= 12 && huellasCentral_().has(hu)) return json_({ ok: true, repetidas: 1 }); // ya está con la misma letra
+      const auto = autoPublicar_();
       h.appendRow([txt_(d.pid || Utilities.getUuid(), 80), txt_(s.id, 80), txt_(s.title, 200), txt_(s.artist, 200),
-        txt_(s.text, 20000), txt_(d.sender || 'Sin nombre', 100), Date.now(), 'pendiente']);
-      return json_({ ok: true });
+        txt_(s.text, 20000), txt_(d.sender || 'Sin nombre', 100), Date.now(), auto ? 'publicada' : 'pendiente']);
+      if (auto) publicarDirecto_(s);
+      return json_({ ok: true, publicada: auto });
     }
 
     if (d.accion === 'enviarLote') { // muchas canciones juntas (por ejemplo, traídas de EasyWorship)
       const h = hoja_(HOJA_REC, CAB_REC);
       const ya = new Set(h.getRange(1, 1, Math.max(1, h.getLastRow()), 1).getValues().map(r => String(r[0])));
-      const huellas = huellasCentral_();
+      const huellas = huellasCentral_(), auto = autoPublicar_();
       const nuevas = []; let repetidas = 0;
       for (const it of (d.items || []).slice(0, 200)) {
         const c = it.song || {};
@@ -155,13 +199,37 @@ function doPost(e) {
         if (hu.length >= 12 && huellas.has(hu)) { repetidas++; continue; } // copia idéntica: no se repite
         huellas.add(hu);
         ya.add(String(it.pid));
-        nuevas.push([txt_(it.pid, 80), txt_(c.id, 80), txt_(c.title, 200), txt_(c.artist, 200), txt_(c.text, 20000), txt_(it.sender || d.sender || 'Sin nombre', 100), Date.now(), 'pendiente']);
+        nuevas.push([txt_(it.pid, 80), txt_(c.id, 80), txt_(c.title, 200), txt_(c.artist, 200), txt_(c.text, 20000), txt_(it.sender || d.sender || 'Sin nombre', 100), Date.now(), auto ? 'publicada' : 'pendiente']);
+        if (auto) publicarDirecto_(c);
       }
       if (nuevas.length) h.getRange(h.getLastRow() + 1, 1, nuevas.length, 8).setValues(nuevas);
       return json_({ ok: true, n: nuevas.length, repetidas: repetidas });
     }
 
     if (!esAdmin_(d.clave)) return json_({ error: 'Clave incorrecta' });
+
+    if (d.accion === 'subirParte') { // un pedazo de un archivo (texto base64) que sube el encargado
+      const f = carpeta_('partes').createFile(String(d.upId || 'x') + '.' + (+d.n || 0) + '.b64', String(d.datos || ''), MimeType.PLAIN_TEXT);
+      return json_({ ok: true, id: f.getId() });
+    }
+    if (d.accion === 'recurso') { // agrega o cambia un fondo, aviso o Biblia
+      const r = d.recurso || {}; const h = hoja_(HOJA_RCS, CAB_RCS);
+      const id = String(r.id || Utilities.getUuid()); const f = buscar_(h, 1, id);
+      const archivo = r.partes ? r.partes.join(',') : (f > 0 ? h.getRange(f, 5).getValue() : '');
+      const fila = [txt_(id, 80), txt_(r.tipo, 20), txt_(r.nombre, 200), txt_(r.cat || '', 100), archivo, txt_(r.mime || '', 100), +r.tam || 0, Date.now(), false, JSON.stringify(r.extra || {}).slice(0, 20000)];
+      if (f > 0) h.getRange(f, 1, 1, fila.length).setValues([fila]); else h.appendRow(fila);
+      return json_({ ok: true, id: id });
+    }
+    if (d.accion === 'borrarRecurso') {
+      const h = hoja_(HOJA_RCS, CAB_RCS); const f = buscar_(h, 1, d.id);
+      if (f > 0) {
+        String(h.getRange(f, 5).getValue() || '').split(',').filter(String).forEach(fid => { try { DriveApp.getFileById(fid).setTrashed(true); } catch (e) { } });
+        h.getRange(f, 5).setValue(''); h.getRange(f, 8).setValue(Date.now()); h.getRange(f, 9).setValue(true);
+      }
+      return json_({ ok: true });
+    }
+    if (d.accion === 'ajuste') { if (d.k === 'autoPublicar') ponerAjuste_('autoPublicar', d.v ? 'si' : 'no'); return json_({ ok: true }); }
+    if (d.accion === 'diccionario') { ponerAjuste_('diccionario', JSON.stringify((d.lista || []).slice(0, 20000))); return json_({ ok: true }); }
 
     if (d.accion === 'publicarLote') {
       const hp = hoja_(HOJA_PUB, CAB_PUB), hr = hoja_(HOJA_REC, CAB_REC);
