@@ -12,6 +12,16 @@ NOVEDADES DE LA 2.0
     el fondo, el tamaño y la alineación, y corregir faltas de ortografía (le llega al
     encargado). Si se cambia la letra, se crea una VERSIÓN NUEVA con el nombre de la
     congregación, que aparece debajo de la original (▸ versiones). El encargado las revisa.
+  - MANDA EL ENCARGADO: lo que él publica le llega a todos igual (aunque alguien la haya
+    guardado distinta); lo que rechaza se quita también de la computadora de quien lo mandó
+    (ahí se usa la canción de la central). Sin internet, cada uno sigue con lo suyo hasta que
+    se conecta y le llega la decisión. Las copias exactas con otro nombre se cambian solas por
+    la de la central.
+  - Panel del encargado: cada canción que llega se compara con TODAS las de la central (aunque
+    tenga otro nombre): "Se parece a X en un 85%" → es la misma (descartar), publicarla como
+    versión (de una congregación ⑂ o de otro cantante 🎤) o es otra canción.
+  - Los fondos, avisos y Biblias que agrega cada iglesia también le llegan al encargado
+    (Fondos, avisos y Biblias › Enviados por las iglesias). Si los publica, los tienen todas.
   - Buscar por nombre y congregación: "levanto mis manos ensenada" encuentra esa versión.
   - Escrituras: botón "🖼 Fondo" para poner una imagen o un video detrás de los versículos.
   - EasyWorship: además de las canciones, trae los fondos (imágenes y videos) y cada canción

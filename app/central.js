@@ -223,7 +223,7 @@ async function sincronizarCentral(manual) {
       if (r.borrado) { if (ver[r.id]) { await quitarLocal(r); delete ver[r.id]; save(); } continue; }
       if (ver[r.id] === r.fecha && existeLocal(r)) continue;
       if (existeLocal(r) && r.tipo !== 'aviso') { actualizarDatosLocal(r); ver[r.id] = r.fecha; save(); continue; } // solo cambió el nombre o la categoría
-      try { const k = await instalarRecurso(r); if (k) cuenta[k]++; ver[r.id] = r.fecha; save(); }
+      try { const k = await instalarRecurso(r); if (k) cuenta[k]++; ver[r.id] = r.fecha; if (r.extra && r.extra.origenId && typeof reemplazarLocalPorCentral === 'function') await reemplazarLocalPorCentral(r); save(); }
       catch (e) { console.warn('recurso', r.nombre, e); }
     }
     if (cuenta.biblias) { renderBibleSelectors?.(); }

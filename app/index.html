@@ -1107,6 +1107,10 @@ body.resizing.h{cursor:col-resize}
 .modal.flot>.dialog>footer{flex-wrap:wrap;row-gap:8px}
 .modal.flot>.dialog.angosto .flothint{display:none}
 #mEng header h3{white-space:nowrap}
+.dupbox{background:#fff6e0;border:1px solid #f3d48a;border-left:5px solid #e3a008;border-radius:12px;padding:12px 14px;margin-bottom:12px;font-size:14px}
+.dupver{margin-top:12px;padding-top:12px;border-top:1px dashed #f3d48a}
+.admlist .aitem.sub{margin-left:18px;border-left:3px solid #bfe7d1}
+.admlist .aitem .rama{color:#16794a;margin-right:5px;font-weight:800}
 .modal.flot>.dialog.min{height:auto!important;min-height:0;width:380px!important;resize:none}
 .modal.flot>.dialog.min>.body,.modal.flot>.dialog.min>footer,.modal.flot>.dialog.min .flothint{display:none}
 .modal.flot>.dialog.angosto .edgrid{grid-template-columns:1fr}
@@ -1833,7 +1837,7 @@ const versionesDe = id => activeSongs().filter(x => x.versionDe === id).sort((a,
 function filaResultado(r, i, q, nivel, nv) {
   const so = r.song, n = songIssues(so).length;
   const tags = (so.cat === 'Enganches' ? '<span class="tagc eng" title="Canción de enganche">⛓ enganche</span>' : '') +
-    (so.versionDe ? `<span class="tagc ver" title="${miZona(so) ? 'Versión de tu congregación' : 'Versión de otra congregación'}">${miZona(so) ? '⭐' : '⑂'} ${esc(so.zona || 'versión')}</span>` : '') +
+    (so.versionDe ? `<span class="tagc ver" title="${so.vtipo === 'cantante' ? 'Versión de otro cantante' : miZona(so) ? 'Versión de tu congregación' : 'Versión de otra congregación'}">${so.vtipo === 'cantante' ? '🎤' : miZona(so) ? '⭐' : '⑂'} ${esc(so.zona || 'versión')}</span>` : '') +
     (so.oficial && isServer() ? '' : '');
   return `<div class="result${so.id === live.selSong ? ' sel' : ''}${n ? ' mal' : ''}${nivel ? ' sub' : ''}" draggable="true" data-i="${i}" data-id="${so.id}">
       <div class="info">
@@ -2223,7 +2227,10 @@ function edPintarLock() {
   }
   if (!box.querySelector('#edZona')) box.innerHTML = `<div>🔒 Esta canción es de la central: la tienen todas las iglesias y la original no se cambia.
       Podés cambiar el fondo, el tamaño y la alineación, y <b>corregir faltas de ortografía</b> (la corrección le llega al encargado). Si cambiás <b>la letra</b> (otras palabras, otro orden), al guardar se crea <b>una versión nueva</b> que aparece debajo de la original.</div>
-    <div class="edzona"><label for="edZona">Congregación que la canta así</label><input id="edZona" placeholder="Ej.: Pueblo Nuevo Centro, Zona Sur" value="${esc(state.settings.zona || state.settings.senderName || '')}"></div>`;
+    <div class="edzona"><label for="edVtipo">Es la forma en que la canta</label><select id="edVtipo" style="width:auto"><option value="congregacion">⑂ mi congregación</option><option value="cantante">🎤 otro cantante</option></select>
+      <input id="edZona" placeholder="Ej.: Pueblo Nuevo Centro, Zona Sur" value="${esc(state.settings.zona || state.settings.senderName || '')}"></div>`;
+  const vt = box.querySelector('#edVtipo');
+  if (vt && !vt.onchange) vt.onchange = () => { const z = $('#edZona'); if (vt.value === 'cantante') { z.dataset.cong = z.value; z.value = ''; z.placeholder = 'Nombre del cantante, ej.: Danilo Montero'; } else { z.value = z.dataset.cong || state.settings.zona || state.settings.senderName || ''; z.placeholder = 'Ej.: Pueblo Nuevo Centro, Zona Sur'; } z.focus(); };
   $('#edSave').textContent = cambiaTexto ? '⑂ Guardar como versión nueva' : cambio === 'ortografia' ? '✓ Guardar la corrección' : 'Guardar';
   box.querySelector('.edzona').style.display = cambiaTexto ? '' : 'none';
 }
@@ -2341,14 +2348,14 @@ function edDespues(s) {
 }
 // canción de la central con la letra o el nombre cambiados: queda la original y se crea una versión nueva
 function edGuardarVersion(orig) {
-  const zona = ($('#edZona') ? $('#edZona').value : '').trim();
-  if (!zona) { toast('Escribí el nombre de tu congregación: así se sabe de quién es la versión', 'err'); $('#edZona') && $('#edZona').focus(); return; }
-  state.settings.zona = zona;
+  const zona = ($('#edZona') ? $('#edZona').value : '').trim(), vtipo = $('#edVtipo') ? $('#edVtipo').value : 'congregacion';
+  if (!zona) { toast(vtipo === 'cantante' ? 'Escribí el nombre del cantante' : 'Escribí el nombre de tu congregación: así se sabe de quién es la versión', 'err'); $('#edZona') && $('#edZona').focus(); return; }
+  if (vtipo !== 'cantante') state.settings.zona = zona;
   const base = orig.versionDe && songById(orig.versionDe) ? songById(orig.versionDe) : orig;
   let title = $('#edTitle').value.trim() || base.title;
-  if (title === base.title || title === orig.title) title = base.title + ' (versión ' + zona + ')';
+  if (title === base.title || title === orig.title) title = base.title + (vtipo === 'cantante' ? ' (' + zona + ')' : ' (versión ' + zona + ')');
   const now = Date.now();
-  const v = { id: newId(), title, artist: $('#edArtist').value.trim(), text: upperLyrics($('#edText').value), created: now, updated: now, versionDe: base.id, zona };
+  const v = { id: newId(), title, artist: vtipo === 'cantante' ? zona : $('#edArtist').value.trim(), text: upperLyrics($('#edText').value), created: now, updated: now, versionDe: base.id, zona, vtipo };
   if (base.cat) v.cat = base.cat;
   edFormatoEn(v);
   state.songs.push(v);
@@ -2361,7 +2368,7 @@ function edGuardarVersion(orig) {
   if (isServer()) { const who = $('#edSender').value.trim(); if (who) state.settings.senderName = who; queueSong(v); }
   versionesAbiertas.add(base.id);
   edDespues(v);
-  toast('⑂ Versión “' + zona + '” creada' + (cambiadas ? ' y puesta en la lista del culto' : '') + '. Está debajo de la original.', 'ok');
+  toast((vtipo === 'cantante' ? '🎤' : '⑂') + ' Versión “' + zona + '” creada' + (cambiadas ? ' y puesta en la lista del culto' : '') + '. Está debajo de la original.', 'ok');
 }
 $('#edSave').onclick = () => {
   const title = $('#edTitle').value.trim();
@@ -2578,6 +2585,7 @@ function mergeSongs(incoming, oficial) {
     if (raw.cat || oficial) s.cat = raw.cat ? String(raw.cat) : undefined;
     if (raw.versionDe || oficial) s.versionDe = raw.versionDe ? String(raw.versionDe) : undefined;
     if (raw.zona || oficial) s.zona = raw.zona ? String(raw.zona) : undefined;
+    if (raw.vtipo || oficial) s.vtipo = raw.vtipo ? String(raw.vtipo) : undefined;
     const ex = state.songs.find(x => x.id === s.id);
     if (oficial && !s.deleted) { s.oficial = true; if (ex && !ex.oficial && !ex.deleted) { ex.oficial = true; added += 0; } }
     if (!ex) { if (!s.deleted) { state.songs.push(s); added++; } else state.songs.push(s); continue; }
@@ -2595,6 +2603,43 @@ function mergeSongs(incoming, oficial) {
     save(); renderAll(); refreshOutput(false);
   }
   return { added, changed, removed };
+}
+// la central manda: una canción local se cambia por la oficial (en la biblioteca, la lista del culto y lo que se proyecta)
+function reemplazarPorOficial(localId, oficialId) {
+  const ex = state.songs.find(x => x.id === localId && !x.deleted); if (!ex || ex.id === oficialId) return false;
+  const of = oficialId && songById(oficialId);
+  state.setlist.forEach(it => { if (it.songId === localId || it.baseId === localId) { if (of) { it.songId = oficialId; delete it.baseId; } else it._quitar = true; } });
+  state.setlist = state.setlist.filter(it => !it._quitar);
+  if (live.song === localId) { if (of) { live.song = oficialId; live.slide = Math.min(live.slide, parseSong(of).length - 1); } else { live.song = null; live.slide = -1; } }
+  if (live.selSong === localId) { live.selSong = of ? oficialId : null; live.cued = 0; }
+  if (editingId === localId && $('#mEditor.open')) cerrarFlot($('#mEditor'), true);
+  Object.assign(ex, { deleted: true, text: '', updated: Date.now() });
+  rememberUids(); fixIndices();
+  return true;
+}
+// decisiones del encargado: lo rechazado se saca (y se usa la de la central); una corrección rechazada vuelve a la oficial
+function aplicarDecisiones(decs, publicadas) {
+  if (isAdmin()) return;
+  const pub = new Map((publicadas || []).filter(p => !p.deleted).map(p => [String(p.id), p]));
+  const enCola = new Set((state.outbox || []).map(x => x.song.id));
+  const avisos = [];
+  for (const d of decs || []) {
+    const ex = state.songs.find(x => x.id === d.id && !x.deleted);
+    if (!ex || enCola.has(ex.id) || (ex.updated || 0) > (+d.f || 0)) continue; // la cambió después de la decisión: espera la próxima
+    const p = pub.get(ex.id);
+    if (p) { // corrección rechazada: vuelve la letra oficial
+      if (upperLyrics(ex.text) !== upperLyrics(p.text) || ex.title !== p.title) { Object.assign(ex, { title: p.title, artist: p.artist || '', text: p.text, updated: +p.updated || 0 }); avisos.push('“' + p.title + '” volvió a la letra de la central'); }
+      continue;
+    }
+    if (ex.oficial) continue;
+    const reemp = d.reemplazo || ex.versionDe || '';
+    const titulo = ex.title;
+    if (reemplazarPorOficial(ex.id, reemp && songById(reemp) ? reemp : '')) avisos.push('“' + titulo + '”' + (reemp && songById(reemp) ? ' se cambió por “' + songById(reemp).title + '” de la central' : ' no fue aprobada por el encargado y se quitó'));
+  }
+  if (avisos.length) {
+    save(); renderAll(); refreshOutput(false);
+    toast('El encargado revisó las canciones: ' + (avisos.length > 2 ? avisos.length + ' cambios para que todas las iglesias tengan las mismas' : avisos.join(' · ')), 'ok');
+  }
 }
 function mergeMsg(r) {
   const p = [];
@@ -2616,8 +2661,10 @@ async function checkUpdates(manual) {
     if (data && data.estilo) applyEstilo(data.estilo);
     const r = mergeSongs(Array.isArray(data) ? data : data.songs, true);
     state.settings.lastUpdate = Date.now(); save(); updateStatus();
+    if (data && Array.isArray(data.decisiones)) aplicarDecisiones(data.decisiones, data.songs || []);
     if (typeof respaldoCanciones === 'function') respaldoCanciones(Array.isArray(data) ? data : data.songs || []);
     if (typeof sincronizarCentral === 'function') sincronizarCentral(manual);
+    if (typeof enviarRecursosPropios === 'function') setTimeout(enviarRecursosPropios, 4000);
     if (manual || r.added || r.changed || r.removed) toast(mergeMsg(r), 'ok');
   } catch (e) {
     console.warn(e);
@@ -3382,7 +3429,7 @@ async function srvPost(body) {
   const d = await r.json(); if (d.error) throw new Error(d.error);
   return d;
 }
-function songPayload(s) { const o = { id: s.id, title: s.title, artist: s.artist || '', text: upperLyrics(s.text || '') }; if (s.cat) o.cat = s.cat; if (s.versionDe) o.versionDe = s.versionDe; if (s.zona) o.zona = s.zona; return o; }
+function songPayload(s) { const o = { id: s.id, title: s.title, artist: s.artist || '', text: upperLyrics(s.text || '') }; if (s.cat) o.cat = s.cat; if (s.versionDe) o.versionDe = s.versionDe; if (s.zona) o.zona = s.zona; if (s.vtipo) o.vtipo = s.vtipo; return o; }
 function queueSongs(list) {
   const ids = new Set(list.map(s => s.id));
   state.outbox = (state.outbox || []).filter(x => !ids.has(x.song.id));
@@ -3397,7 +3444,7 @@ async function publishSongs(list, onProgress) { // el encargado publica muchas j
     const d = await srvPost({ accion: 'publicarLote', clave: state.settings.adminKey, items: grupo.map(x => ({ pid: x.pid || '', song: songPayload(x.song || x) })) });
     for (const ps of d.songs || []) {
       const loc = state.songs.find(x => x.id === ps.id);
-      if (loc) Object.assign(loc, { title: ps.title, artist: ps.artist, text: ps.text, updated: Math.max(loc.updated || 0, ps.updated), deleted: false, oficial: true, cat: ps.cat, versionDe: ps.versionDe, zona: ps.zona });
+      if (loc) Object.assign(loc, { title: ps.title, artist: ps.artist, text: ps.text, updated: Math.max(loc.updated || 0, ps.updated), deleted: false, oficial: true, cat: ps.cat, versionDe: ps.versionDe, zona: ps.zona, vtipo: ps.vtipo });
       else mergeSongs([ps], true);
     }
     done += grupo.length; if (onProgress) onProgress(done, list.length);
@@ -3415,7 +3462,7 @@ function queueSong(s) {
 let flushing = false;
 async function flushOutbox(announce) {
   if (flushing || !isServer() || !navigator.onLine || !(state.outbox || []).length) return;
-  flushing = true; let sent = 0, repetidas = 0;
+  flushing = true; let sent = 0, repetidas = 0; const iguales = [];
   try {
     // de a 25 por vez (si la central es vieja y no entiende "enviarLote", va de a una)
     let lote = state.outbox.length > 1 && state.settings.loteOk !== false;
@@ -3426,6 +3473,7 @@ async function flushOutbox(announce) {
         if (lote) d = await srvPost({ accion: 'enviarLote', items: grupo.map(it => ({ pid: it.pid, song: it.song, sender: it.sender || state.settings.senderName || '' })) });
         else d = await srvPost({ accion: 'enviar', pid: grupo[0].pid, song: grupo[0].song, sender: grupo[0].sender || state.settings.senderName || '' });
         if (d && d.repetidas) repetidas += d.repetidas;
+        if (d && Array.isArray(d.iguales) && !isAdmin()) for (const g of d.iguales) { const ex = state.songs.find(x => x.id === g.id && !x.deleted); const t = ex && ex.title; if (songById(g.igualA) && reemplazarPorOficial(g.id, g.igualA)) { iguales.push('“' + t + '” ya estaba en la central como “' + songById(g.igualA).title + '”: se usa esa'); } }
         const ids = new Set(grupo.map(g => g.pid));
         state.outbox = state.outbox.filter(x => !ids.has(x.pid)); sent += grupo.length; save(); updateStatus();
       } catch (e) {
@@ -3435,13 +3483,14 @@ async function flushOutbox(announce) {
     }
   } finally { flushing = false; updateStatus(); }
   if (sent) toast(sent === 1 ? 'Canción enviada al encargado para que la publique' : sent + ' canciones enviadas al encargado', 'ok');
-  if (repetidas) toast(repetidas + (repetidas === 1 ? ' canción ya estaba' : ' canciones ya estaban') + ' en la central con la misma letra: no se repiten', 'ok');
+  if (iguales.length) { save(); renderAll(); refreshOutput(false); toast(iguales.length > 2 ? iguales.length + ' canciones ya estaban en la central con otro nombre: se usan las de la central' : iguales.join(' · '), 'ok'); }
+  else if (repetidas) toast(repetidas + (repetidas === 1 ? ' canción ya estaba' : ' canciones ya estaban') + ' en la central con la misma letra: no se repiten', 'ok');
 }
 async function publishSong(s, pid) {
   try {
     const d = await srvPost({ accion: 'publicar', clave: state.settings.adminKey, pid: pid || '', song: songPayload(s) });
     const loc = state.songs.find(x => x.id === s.id);
-    if (loc && d.song) { Object.assign(loc, { title: d.song.title, artist: d.song.artist, text: d.song.text, updated: Math.max(loc.updated || 0, d.song.updated), deleted: false, oficial: true, cat: d.song.cat, versionDe: d.song.versionDe, zona: d.song.zona }); renderResults(); }
+    if (loc && d.song) { Object.assign(loc, { title: d.song.title, artist: d.song.artist, text: d.song.text, updated: Math.max(loc.updated || 0, d.song.updated), deleted: false, oficial: true, cat: d.song.cat, versionDe: d.song.versionDe, zona: d.song.zona, vtipo: d.song.vtipo }); renderResults(); }
     else if (d.song) mergeSongs([d.song], true);
     save(); toast('“' + d.song.title + '” publicada para todos', 'ok');
     return true;
@@ -3683,6 +3732,7 @@ function applyEstilo(est) {
 /* ---------------- Panel de administrador ---------------- */
 const adm = { tab: 'songs', data: null, filter: 'pendiente', q: '', sel: null, aSel: null, loading: false };
 const ESTADOS = { pendiente: 'Recibidas', guardada: 'Guardadas', publicada: 'Publicadas', rechazada: 'Rechazadas' };
+const CHIP_NOMBRE = { publicada: '📚 Canciones de la central' };
 const FILTROS_EXTRA = { version: 'Versiones para revisar', copia: 'Copias idénticas', local: 'Solo en mi programa' };
 async function loadAdmin() {
   if (!isAdmin()) return;
@@ -3719,12 +3769,26 @@ async function loadAdmin() {
     for (const it of items) { it._t = norm(it.title).replace(/ /g, ''); it._l = new Set(String(it.text).split('\n').map(l => norm(l)).filter(l => l.length > 6)); it.identicas ||= []; }
     const central = items.filter(i => i.state !== 'local');
     for (const it of items) it.similar = (it.state === 'local' ? central : items).filter(o => o !== it && !it.identicas.includes(o.key) && o._h !== it._h && o.key !== it.corrige && o.key !== it.versionKey && parecidas(it, o)).map(o => o.key);
+    // ¿lo que llegó ya está en la central con otro nombre? se compara con TODAS las canciones de la central
+    const pubs = items.filter(i => i.state === 'publicada' && !i.versionDe);
+    for (const it of items) {
+      if (it.state === 'publicada' || it.state === 'rechazada' || it.corrige || it.versionKey || it.copiaDe) continue;
+      let best = null;
+      for (const o of pubs) { const pc = similitud(it, o); if (pc >= 0.45 && (!best || pc > best.pct)) best = { key: o.key, pct: pc }; }
+      if (best) it.dup = best;
+    }
     adm.data = { items, avisos: d.avisos || [], estilo: d.estilo, autoPublicar: !!d.autoPublicar, dict: d.dict || [] };
     const pend = items.filter(i => i.state === 'pendiente').length;
     const c = $('#admCnt'); c.textContent = pend; c.style.display = pend ? '' : 'none';
   } catch (e) { toast('No se pudo cargar el panel: ' + e.message, 'err'); }
   adm.loading = false;
   if ($('#mAdmin.open')) renderAdmin();
+}
+// qué parte de la letra tienen en común (0 a 1); el mismo nombre también cuenta
+function similitud(a, b) {
+  let inter = 0; for (const l of a._l) if (b._l.has(l)) inter++;
+  const pl = a._l.size && b._l.size ? inter / Math.min(a._l.size, b._l.size) : 0;
+  return a._t && a._t === b._t ? Math.max(pl, 0.6) : pl;
 }
 function parecidas(a, b) {
   if (a._t && b._t && (a._t === b._t || (Math.min(a._t.length, b._t.length) >= 6 && (a._t.includes(b._t) || b._t.includes(a._t))))) return true;
@@ -3763,12 +3827,12 @@ function renderAdmSongs() {
   const todos = Object.assign({}, ESTADOS, FILTROS_EXTRA);
   $('#admBody').innerHTML = `<div class="admgrid">
     <div class="admleft">
-      <div class="chips">${Object.entries(todos).map(([k, v]) => `<button data-f="${k}" class="${adm.filter === k ? 'on' : ''}" ${k === 'copia' ? 'title="Canciones que llegaron con exactamente la misma letra que otra"' : k === 'local' ? 'title="Canciones que tenés en tu programa y no están publicadas"' : ''}>${v}<span class="n">${cnt(k)}</span></button>`).join('')}</div>
+      <div class="chips">${Object.entries(todos).map(([k, v]) => `<button data-f="${k}" class="${adm.filter === k ? 'on' : ''}" ${k === 'publicada' ? 'title="Todas las canciones que tienen las iglesias, con sus versiones"' : ''} ${k === 'copia' ? 'title="Canciones que llegaron con exactamente la misma letra que otra"' : k === 'local' ? 'title="Canciones que tenés en tu programa y no están publicadas"' : ''}>${v}<span class="n">${cnt(k)}</span></button>`).join('').replace(/>Publicadas<span/, '>' + CHIP_NOMBRE.publicada + '<span')}</div>
       <input type="search" id="admQ" placeholder="Buscar por nombre, cantante o quién la envió…" value="${esc(adm.q)}">
-      ${(adm.filter === 'pendiente' || adm.filter === 'guardada' || adm.filter === 'local') && vis.length > 1 ? `<button id="admBulk" title="Publica todas las que se ven en la lista (usá el buscador para elegir, por ejemplo, las de una persona)">✓ Publicar las ${vis.length} de la lista</button>` : ''}
+      ${(adm.filter === 'pendiente' || adm.filter === 'guardada' || adm.filter === 'local') && vis.length > 1 ? `<button id="admBulk" title="Publica las que se ven en la lista (usá el buscador para elegir, por ejemplo, las de una persona). Las que se parecen a una de la central se revisan de a una.">✓ Publicar las ${(n => n === vis.length ? n + ' de la lista' : n + ' nuevas de la lista')(vis.filter(i => !i.dup && !i.copiaDe && !i.versionDe && !i.corrige).length)}</button>` : ''}
       ${adm.filter === 'copia' && vis.length ? `<button id="admBulkCopias" class="danger" title="Las pasa a Rechazadas: la original queda como está">🗑 Descartar las ${vis.length} copias idénticas</button>` : ''}
-      <div class="admlist" id="admList">${vis.length ? vis.map(i => `<div class="aitem${i.key === adm.sel ? ' sel' : ''}" data-key="${esc(i.key)}">
-        <div class="t">${esc(i.title)}${i.corrige ? '<span class="tagp par" title="Corrección de ortografía de una canción publicada">corrección</span>' : ''}${i.versionDe ? `<span class="tagc ver">⑂ ${esc(i.zona || 'versión')}</span>` : ''}${i.cat === 'Enganches' ? '<span class="tagc eng">⛓ enganche</span>' : ''}${i.copiaDe ? '<span class="tagp copia" title="Tiene exactamente la misma letra que otra">copia idéntica</span>' : ''}${i.similar.length ? '<span class="tagp par" title="Hay canciones parecidas">parecida</span>' : ''}</div>
+      <div class="admlist" id="admList">${vis.length ? vis.map(i => `<div class="aitem${i.key === adm.sel ? ' sel' : ''}${i.versionKey && vis.some(o => o.key === i.versionKey) ? ' sub' : ''}" data-key="${esc(i.key)}">
+        <div class="t">${i.versionKey && vis.some(o => o.key === i.versionKey) ? '<span class="rama">↳</span>' : ''}${esc(i.title)}${(n => n && i.state === 'publicada' ? `<span class="tagc ver" title="Versiones publicadas">${n} ${n === 1 ? 'versión' : 'versiones'}</span>` : '')(items.filter(o => o.versionKey === i.key && o.state === 'publicada').length)}${i.dup ? `<span class="tagp copia" title="Se parece a una canción de la central">ya existe ${Math.round(i.dup.pct * 100)}%</span>` : ''}${i.corrige ? '<span class="tagp par" title="Corrección de ortografía de una canción publicada">corrección</span>' : ''}${i.versionDe ? `<span class="tagc ver">${i.vtipo === 'cantante' ? '🎤' : '⑂'} ${esc(i.zona || 'versión')}</span>` : ''}${i.cat === 'Enganches' ? '<span class="tagc eng">⛓ enganche</span>' : ''}${i.copiaDe ? '<span class="tagp copia" title="Tiene exactamente la misma letra que otra">copia idéntica</span>' : ''}${i.similar.length && !i.dup ? '<span class="tagp par" title="Hay canciones parecidas">parecida</span>' : ''}</div>
         <div class="a">${[i.artist, i.sender ? 'de ' + i.sender : '', fmtFecha(i.date)].filter(Boolean).map(esc).join(' · ')}</div></div>`).join('')
         : '<div class="empty">No hay canciones acá.</div>'}</div>
     </div>
@@ -3794,6 +3858,11 @@ function renderAdmDetail() {
       ${it.state === 'publicada' ? ' · La tienen todos los programas.' : ''}${it.state === 'local' ? (it.enviada ? ' · Ya está en Recibidas o Guardadas.' : ' · Está en tu programa pero no en la central.') : ''}</div>
     ${orig ? `<div class="ibnote" style="border-left:4px solid #a855f7"><b>📑 Copia idéntica</b> de “${esc(orig.title)}” (${esc(ests[orig.state].replace(/s$/, '').toLowerCase())}). Tiene exactamente la misma letra: no hace falta publicarla de nuevo.
       <div class="inline" style="margin-top:8px"><button class="danger" data-act="rechazar">Descartar esta copia</button><button data-goto="${esc(orig.key)}">Ver la original</button></div></div>` : ''}
+    ${(o => o ? `<div class="dupbox"><div><b>⚠ Se parece a “${esc(o.title)}”</b>, que ya está en la central: <b>${Math.round(it.dup.pct * 100)}% de la letra igual</b>. Fijate si es la misma canción con otro nombre.</div>
+      <div class="inline" style="margin-top:8px"><button data-cmp="${esc(o.key)}">⇆ Comparar</button><button class="danger" data-dup="misma">Es la misma: descartar</button><button class="primary" data-dup="version">⑂ Publicar como versión de esta</button><button data-dup="otra">Es otra canción distinta</button></div>
+      <div class="dupver" id="dupVer" style="display:none"><div class="edrow"><div class="field"><label>Es la forma en que la canta…</label><select id="dupTipo"><option value="congregacion">Una congregación</option><option value="cantante" ${it.artist && norm(it.artist) !== norm(o.artist || '') ? 'selected' : ''}>Otro cantante o artista</option></select></div>
+        <div class="field"><label>Nombre (congregación o cantante)</label><input id="dupNombre" value="${esc(it.artist && norm(it.artist) !== norm(o.artist || '') ? it.artist : it.sender || '')}"></div></div>
+        <button class="primary" data-dup="ok" data-orig="${esc(o.key)}">✓ Publicar como versión de “${esc(o.title)}”</button></div></div>` : '')(it.dup && !it.dupOk && adm.data.items.find(i => i.key === it.dup.key))}
     ${(o => o ? `<div class="ibnote" style="border-left:4px solid #e3a008"><b>✓ Corrección de ortografía</b> de “${esc(o.title)}” (publicada). Abajo ves las diferencias en amarillo. Si la publicás, se corrige para todas las iglesias.</div>` : '')(it.corrige && adm.data.items.find(i => i.key === it.corrige))}
     ${(o => it.versionDe ? `<div class="ibnote" style="border-left:4px solid #16794a"><b>⑂ Versión ${it.zona ? 'de ' + esc(it.zona) : ''}</b>${o ? ' de “' + esc(o.title) + '”' : ''}. La original no cambia: si la publicás, aparece debajo de la original para todas las iglesias.${o ? ` <button data-cmp="${esc(o.key)}">Comparar con la original</button>` : ''}</div>` : '')(it.versionKey && adm.data.items.find(i => i.key === it.versionKey))}
     <div class="edrow"><div class="field"><label>Nombre de la canción</label><input id="admTitle" value="${esc(it.title)}"></div>
@@ -3801,7 +3870,7 @@ function renderAdmDetail() {
     <div class="inline" style="margin:-6px 0 10px"><button id="admAddArtist" class="ghost" title="Pone el cantante entre paréntesis en el nombre">+ Poner el cantante en el nombre</button>
       <span class="muted" style="font-size:12px">Si hay dos versiones de la misma canción, el cantante en el nombre ayuda a encontrarla.</span></div>
     <div class="edrow"><div class="field"><label>Categoría</label><select id="admCat"><option value="">Canción</option><option value="Enganches" ${it.cat === 'Enganches' ? 'selected' : ''}>⛓ Enganche</option></select></div>
-      <div class="field"><label>Versión de (zona o iglesia)</label><input id="admZona" value="${esc(it.zona || '')}" ${it.versionDe ? '' : 'disabled placeholder="No es una versión"'}></div></div>
+      <div class="field"><label>Versión de</label><div class="inline" style="flex-wrap:nowrap"><select id="admVtipo" ${it.versionDe ? '' : 'disabled'} style="width:auto"><option value="congregacion">⑂ Congregación</option><option value="cantante" ${it.vtipo === 'cantante' ? 'selected' : ''}>🎤 Cantante</option></select><input id="admZona" value="${esc(it.zona || '')}" ${it.versionDe ? '' : 'disabled placeholder="No es una versión"'}></div></div></div>
     <div class="field"><label>Letra</label><textarea id="admText" spellcheck="false">${esc(it.text)}</textarea></div>
     <div class="inline"><button id="admAuto">✨ Ordenar automáticamente</button><span class="muted" style="font-size:12px">${parseSong({ id: '__adm', text: it.text }).length} pantallas</span></div>
     <div class="admacts">${acts}</div>
@@ -3828,7 +3897,7 @@ function admComparar(a, b, quieto) {
 function admSong(it) {
   const o = { id: it.id || newId(), title: $('#admTitle').value.trim() || it.title, artist: $('#admArtist').value.trim(), text: $('#admText').value };
   const cat = $('#admCat') ? $('#admCat').value : it.cat; if (cat) o.cat = cat;
-  if (it.versionDe) { o.versionDe = it.versionDe; o.zona = ($('#admZona') ? $('#admZona').value.trim() : '') || it.zona || ''; }
+  if (it.versionDe) { o.versionDe = it.versionDe; o.zona = ($('#admZona') ? $('#admZona').value.trim() : '') || it.zona || ''; o.vtipo = ($('#admVtipo') && !$('#admVtipo').disabled ? $('#admVtipo').value : it.vtipo) || 'congregacion'; }
   return o;
 }
 async function admAction(act) {
@@ -3838,7 +3907,12 @@ async function admAction(act) {
   try {
     if (act === 'publicar' || act === 'republicar') { if (!await publishSong(song, pid)) return; adm.filter = 'publicada'; adm.sel = 'pub:' + song.id; }
     if (act === 'guardar') { await srvPost({ accion: 'guardar', clave, pid: pid || ('g-' + song.id), song }); toast('Guardada para publicar otro día', 'ok'); adm.filter = 'guardada'; adm.sel = pid || ('g-' + song.id); }
-    if (act === 'rechazar') { if (!it.copiaDe && !confirmBox('¿Rechazar “' + song.title + '”? Queda en Rechazadas por si cambiás de idea.')) return; await srvPost({ accion: 'rechazar', clave, pid }); toast(it.copiaDe ? 'Copia descartada' : 'Rechazada'); }
+    if (act === 'rechazar') {
+      const orig = it.copiaDe && adm.data.items.find(i => i.key === it.copiaDe);
+      const reemplazo = orig && orig.state === 'publicada' ? orig.id : it.versionDe || '';
+      if (!it.copiaDe && !confirmBox('¿Rechazar “' + song.title + '”?\n\nTambién se quita de la computadora de quien la envió' + (reemplazo ? ' (ahí se usa la canción de la central)' : '') + '. Queda en Rechazadas por si cambiás de idea.')) return;
+      await srvPost({ accion: 'rechazar', clave, pid, reemplazo }); toast(it.copiaDe ? 'Copia descartada: se usa la de la central' : 'Rechazada');
+    }
     if (act === 'eliminar') { if (!confirmBox('¿Eliminar “' + song.title + '” de la central? No se puede deshacer.')) return; await srvPost({ accion: 'eliminar', clave, pid }); toast('Eliminada'); }
     if (act === 'despublicar') {
       if (!confirmBox('¿Eliminar “' + song.title + '” para todas las iglesias? Se borra de todos los programas. Queda en Guardadas por si la querés publicar otro día.')) return;
@@ -3903,17 +3977,34 @@ $('#admBody').addEventListener('click', async e => {
     const vis = admVisible().filter(i => i.pid);
     if (!confirmBox('¿Descartar las ' + vis.length + ' copias idénticas? Pasan a Rechazadas; las originales no se tocan.')) return;
     t.disabled = true; let n = 0;
-    for (const i of vis) { try { await srvPost({ accion: 'rechazar', clave: state.settings.adminKey, pid: i.pid }); n++; t.textContent = 'Descartando ' + n + ' de ' + vis.length + '…'; } catch (err) { console.warn(err); } }
+    for (const i of vis) { try { const o = adm.data.items.find(x => x.key === i.copiaDe); await srvPost({ accion: 'rechazar', clave: state.settings.adminKey, pid: i.pid, reemplazo: o && o.state === 'publicada' ? o.id : '' }); n++; t.textContent = 'Descartando ' + n + ' de ' + vis.length + '…'; } catch (err) { console.warn(err); } }
     toast(n + ' copias descartadas', 'ok'); await loadAdmin(); return;
+  }
+  const dp = t.closest('[data-dup]');
+  if (dp) {
+    const it = adm.data.items.find(i => i.key === adm.sel); if (!it) return;
+    if (dp.dataset.dup === 'misma') { it.copiaDe = it.dup.key; await admAction('rechazar'); return; }
+    if (dp.dataset.dup === 'otra') { it.dupOk = true; renderAdmDetail(); toast('Listo: revisala y tocá Publicar para todos'); return; }
+    if (dp.dataset.dup === 'version') { $('#dupVer').style.display = ''; $('#dupNombre').focus(); return; }
+    if (dp.dataset.dup === 'ok') {
+      const o = adm.data.items.find(i => i.key === dp.dataset.orig); const nom = $('#dupNombre').value.trim();
+      if (!nom) { toast('Escribí el nombre de la congregación o del cantante', 'err'); $('#dupNombre').focus(); return; }
+      const tipo = $('#dupTipo').value;
+      Object.assign(it, { versionDe: o.id, versionKey: o.key, zona: nom, vtipo: tipo });
+      $('#admTitle').value = o.title + (tipo === 'cantante' ? ' (' + nom + ')' : ' (versión ' + nom + ')');
+      if (it.state === 'local' || !it.id || it.id === o.id) it.id = newId();
+      dp.disabled = true; await admAction('publicar'); return;
+    }
   }
   const act = t.closest('[data-act]'); if (act) { act.disabled = true; await admAction(act.dataset.act); return; }
   if (t.id === 'admBulk') {
-    const vis = admVisible();
-    if (!confirmBox('¿Publicar para todos las ' + vis.length + ' canciones de la lista?')) return;
+    const todas = admVisible(), vis = todas.filter(i => !i.dup && !i.copiaDe && !i.versionDe && !i.corrige), saltadas = todas.length - vis.length;
+    if (!vis.length) { toast('Todas las de la lista se parecen a canciones de la central o son versiones: revisalas de a una'); return; }
+    if (!confirmBox('¿Publicar para todos las ' + vis.length + ' canciones de la lista?' + (saltadas ? '\n\n' + saltadas + ' no se publican porque se parecen a canciones que ya están en la central (o son versiones o correcciones): revisalas de a una.' : ''))) return;
     t.disabled = true;
     try {
-      const n = await publishSongs(vis.map(i => ({ pid: i.pid, song: { id: i.id || newId(), title: i.title, artist: i.artist, text: i.text } })), (d, tot) => { t.textContent = 'Publicando ' + d + ' de ' + tot + '…'; });
-      toast(n + ' canciones publicadas para todos', 'ok');
+      const n = await publishSongs(vis.map(i => ({ pid: i.pid, song: Object.assign({ id: i.id || newId(), title: i.title, artist: i.artist, text: i.text }, i.cat ? { cat: i.cat } : {}) })), (d, tot) => { t.textContent = 'Publicando ' + d + ' de ' + tot + '…'; });
+      toast(n + ' canciones publicadas para todos' + (saltadas ? ' · ' + saltadas + ' quedan para revisar' : ''), 'ok');
     } catch (err) { toast('No se pudo publicar todo: ' + err.message, 'err'); }
     await loadAdmin(); return;
   }
@@ -4547,7 +4638,10 @@ const TUTORIALES = [
       <li>Las <b>faltas de ortografía</b> se corrigen en la misma canción, y la corrección le llega al encargado para todas las iglesias.</li>
       <li>Si en tu iglesia la cantan <b>distinto</b> (otra letra u otro orden), al guardar se crea una <b>versión nueva</b> con el nombre de tu congregación. La usás enseguida.</li></ul>
     <p>Cuando hay internet, la versión le llega al encargado. Si la aprueba, todas las iglesias la ven <b>debajo de la original</b>: tocá <b>▸ versiones</b> en la biblioteca para desplegarlas.</p>
-    <div class="tip">Si escribís una canción nueva que se parece a una de la central, el programa te ofrece guardarla como versión de esa, para que no haya canciones repetidas.</div>`],
+    <div class="tip">Si escribís una canción nueva que se parece a una de la central, el programa te ofrece guardarla como versión de esa, para que no haya canciones repetidas.</div>
+    <h3>Manda el encargado</h3>
+    <p>Lo que el encargado decide le llega a todas las iglesias: si publica una canción, todos la tienen igual; si la rechaza, se quita también de la computadora de quien la mandó y queda la de la central. Las versiones pueden ser de una <b>congregación</b> (⑂) o de otro <b>cantante</b> (🎤).</p>
+    <p>Los <b>fondos, avisos y Biblias</b> que agregues también le llegan al encargado: si los aprueba, los reciben todas las iglesias.</p>`],
   ['ew', '⇪ Traer de EasyWorship', () => `<h2>Traer canciones de EasyWorship</h2>
     <p>Si en tu computadora tenés EasyWorship (2009, 6 o 7), podés pasar todas sus canciones sin perder nada.</p>
     <p>También trae los <b>fondos</b> (imágenes y videos) que usás en EasyWorship: quedan en <b>Media</b> y en la galería de fondos, en “EasyWorship”, y cada canción con su fondo.</p>

@@ -308,3 +308,123 @@ $('#admBody').addEventListener('click', async e => {
     } catch (err) { toast('No se pudo cambiar: ' + err.message, 'err'); }
   };
 }, true);
+
+/* ======================================================================
+   Fondos, avisos y Biblias de cada iglesia: se mandan a la central y el encargado decide
+   (si los aprueba, los reciben todas las iglesias; así todos tienen lo mismo)
+   ====================================================================== */
+const SUG_MAX = 60 * 1024 * 1024;
+let enviandoRc = false;
+async function subirSugerencia(blob, recurso) {
+  const ids = [];
+  if (blob) {
+    if (blob.size > SUG_MAX) throw new Error('grande');
+    const upId = 's' + newId(), n = Math.max(1, Math.ceil(blob.size / PARTE_BYTES));
+    for (let i = 0; i < n; i++) {
+      const datos = await blobABase64(blob.slice(i * PARTE_BYTES, (i + 1) * PARTE_BYTES));
+      const d = await srvPost({ accion: 'sugerirParte', upId, n: i, datos }); ids.push(d.id);
+    }
+  }
+  return await srvPost({ accion: 'sugerirRecurso', sender: state.settings.senderName || state.settings.zona || '', recurso: Object.assign({}, recurso, blob ? { partes: ids, mime: blob.type, tam: blob.size } : {}) });
+}
+function propiosSinEnviar() {
+  const usadosEnAvisos = new Set((state.carteles || []).map(c => c.imagen).filter(Boolean));
+  const out = [];
+  for (const m of state.media || []) if (!m.origen && !m.central && !m.enviado && !/^(fab|c)-/.test(m.id) && !usadosEnAvisos.has(m.id)) out.push({ tipo: 'fondo', x: m });
+  for (const c of state.carteles || []) if (!c.origen && !c.central && !c.enviado && !c.deleted && !/^c-av-/.test(c.id)) out.push({ tipo: 'aviso', x: c });
+  for (const b of state.bibles || []) if (!b.builtin && !b.origen && !b.central && !b.enviado) out.push({ tipo: 'biblia', x: b });
+  return out;
+}
+async function enviarUnoPropio(it) {
+  const x = it.x;
+  if (it.tipo === 'fondo') {
+    let blob = await blobDeMedia(x.id); if (!blob) return;
+    if (/^image\//.test(blob.type) && blob.size > 2.5e6) blob = await achicarImagen(blob, 1920);
+    await subirSugerencia(blob, { tipo: 'fondo', nombre: x.name || 'Fondo', cat: x.cat && x.cat !== 'De la iglesia' ? x.cat : '', extra: { origenId: x.id, thumb: x.thumb && x.thumb.length < 60000 ? x.thumb : '' } });
+  } else if (it.tipo === 'aviso') {
+    const extra = { origenId: x.id, texto: x.texto || '', modo: x.modo || 'completo', color: x.color || '#ffffff' };
+    let blob = null;
+    if (x.imagen && !x.texto) { blob = await blobDeMedia(x.imagen); extra.uso = 'imagen'; }
+    else if (x.fondo && /^fab-/.test(x.fondo)) extra.fondoFab = x.fondo;
+    else if (x.fondo && /^c-/.test(x.fondo)) extra.fondoCentral = x.fondo.slice(2);
+    else if (x.fondo) { blob = await blobDeMedia(x.fondo); extra.uso = 'fondo'; }
+    if (blob && /^image\//.test(blob.type) && blob.size > 1.5e6) blob = await achicarImagen(blob, 1920);
+    const m = (x.imagen || x.fondo) && mediaMeta(x.imagen || x.fondo); if (m && m.thumb && m.thumb.length < 60000) extra.thumb = m.thumb;
+    await subirSugerencia(blob, { tipo: 'aviso', nombre: x.nombre || 'Aviso', extra });
+  } else if (it.tipo === 'biblia') {
+    const rec = await idbGet(x.id); if (!rec || !rec.books) return;
+    const json = JSON.stringify({ name: x.name, books: rec.books.map((bk, i) => bk ? { number: i, chapters: bk.chapters } : null).filter(Boolean) });
+    await subirSugerencia(new Blob([json], { type: 'application/json' }), { tipo: 'biblia', nombre: (x.name || 'Biblia') + '.json', extra: { origenId: x.id, abbr: x.abbr || '' } });
+  }
+}
+async function enviarRecursosPropios() {
+  if (enviandoRc || !isServer() || isAdmin() || !navigator.onLine) return;
+  enviandoRc = true; let n = 0;
+  try {
+    for (const it of propiosSinEnviar()) {
+      try { await enviarUnoPropio(it); it.x.enviado = Date.now(); n++; save(); }
+      catch (e) { if (e.message === 'grande') { it.x.enviado = 'grande'; save(); continue; } console.warn('no se pudo enviar', e); break; }
+    }
+  } finally { enviandoRc = false; }
+  if (n) toast(n === 1 ? 'Se mandó 1 fondo, aviso o Biblia al encargado para que lo comparta con todas las iglesias' : 'Se mandaron ' + n + ' fondos, avisos o Biblias al encargado para que los comparta con todas las iglesias', 'ok');
+}
+// el encargado aprobó algo que mandó esta computadora: se usa el de la central y se quita la copia local
+async function reemplazarLocalPorCentral(r) {
+  const o = r.extra && r.extra.origenId; if (!o || isAdmin()) return;
+  if (r.tipo === 'fondo' && mediaMeta(o) && mediaMeta('c-' + r.id)) {
+    const nuevo = 'c-' + r.id;
+    state.songs.forEach(s => { if (s.bg === o) s.bg = nuevo; });
+    (state.carteles || []).forEach(c => { if (c.fondo === o) c.fondo = nuevo; if (c.imagen === o) c.imagen = nuevo; });
+    if (state.settings.bibliaBg === o) state.settings.bibliaBg = nuevo;
+    state.media = state.media.filter(m => m.id !== o);
+    try { await idbDo('readwrite', st => st.delete(o), 'media'); } catch (e) { /* nada */ }
+  }
+  if (r.tipo === 'aviso' && (state.carteles || []).some(c => c.id === o)) {
+    if (state.settings.carteActivo === o) state.settings.carteActivo = 'c-av-' + r.id;
+    state.carteles = state.carteles.filter(c => c.id !== o);
+  }
+  if (r.tipo === 'biblia' && bibleMeta(o) && bibleMeta('c-b-' + r.id)) {
+    if (state.settings.bibleVer === o) state.settings.bibleVer = 'c-b-' + r.id;
+    if (state.settings.bibleCmp === o) state.settings.bibleCmp = 'c-b-' + r.id;
+    state.bibles = state.bibles.filter(b => b.id !== o);
+    try { await idbDel(o); } catch (e) { /* nada */ }
+  }
+  renderCenter(); refreshOutput(false);
+}
+
+/* ---------- Panel del encargado: lo que mandaron las iglesias ---------- */
+adm.rrc = null;
+async function cargarRecibidosRc() {
+  try { const d = await srvGet({ accion: 'recursosRecibidos', clave: state.settings.adminKey }); adm.rrc = d.recibidos || []; }
+  catch (e) { adm.rrc = []; adm.rrcError = e.message; }
+  if ($('#mAdmin.open') && adm.tab === 'recursos') renderAdmRecursos();
+}
+const renderAdmRecursosBase = renderAdmRecursos;
+renderAdmRecursos = function () {
+  renderAdmRecursosBase();
+  if (adm.rcs == null) return;
+  if (adm.rrc == null) { cargarRecibidosRc(); return; }
+  const kb = n => n > 1048576 ? (n / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(n / 1024)) + ' KB';
+  const tipos = { fondo: '🖼 Fondo', aviso: '📢 Aviso', biblia: '📖 Biblia' };
+  const card = document.createElement('div'); card.className = 'card'; card.id = 'rrcCard';
+  card.innerHTML = `<h4>Enviados por las iglesias ${adm.rrc.length ? `<span class="tagp copia">${adm.rrc.length} para revisar</span>` : ''}</h4>
+    <div class="muted" style="font-size:13px;margin-bottom:10px">Los fondos, avisos y Biblias que agregan las iglesias llegan acá. Si los publicás, <b>les llegan a todas</b> (y en la iglesia que lo mandó se cambia su copia por la de la central).</div>
+    ${adm.rrc.length ? `<div class="rcsgrid">${adm.rrc.map(r => `<div class="rcs" data-rrid="${esc(r.id)}">
+      <div class="th" ${r.extra && r.extra.thumb ? `style="background-image:url('${r.extra.thumb}')"` : ''}>${r.extra && r.extra.thumb ? '' : esc(r.tipo === 'aviso' ? (r.extra && r.extra.texto || r.nombre).slice(0, 70) : (tipos[r.tipo] || '') + ' ' + r.nombre)}</div>
+      <div class="nm" title="${esc(r.nombre)}">${esc(r.nombre)}</div>
+      <div class="sub">${esc(tipos[r.tipo] || r.tipo)} · de ${esc(r.sender || 'sin nombre')}${r.tam ? ' · ' + kb(r.tam) : ''}</div>
+      <div class="inline" style="gap:6px;padding:0 9px 9px"><button class="primary" data-rrok="${esc(r.id)}">✓ Publicar para todas</button><button class="danger" data-rrno="${esc(r.id)}">Rechazar</button></div></div>`).join('')}</div>`
+      : '<div class="empty">No hay nada para revisar.</div>'}`;
+  const cont = $('#admBody > div'); if (cont) cont.insertBefore(card, cont.children[1] || null);
+  const tb = $('#mAdmin [data-atab="recursos"]'); if (tb) tb.textContent = 'Fondos, avisos y Biblias' + (adm.rrc.length ? ' (' + adm.rrc.length + ')' : '');
+};
+$('#admBody').addEventListener('click', async e => {
+  const ok = e.target.closest('[data-rrok]'), no = e.target.closest('[data-rrno]'); if (!ok && !no) return;
+  e.stopPropagation();
+  const b = ok || no; b.disabled = true;
+  try {
+    if (ok) { await srvPost({ accion: 'aprobarRecurso', clave: state.settings.adminKey, id: ok.dataset.rrok }); toast('Publicado: les llega a todas las iglesias', 'ok'); }
+    else { if (!confirmBox('¿Rechazar esto? No se comparte con las otras iglesias.')) { b.disabled = false; return; } await srvPost({ accion: 'rechazarRecurso', clave: state.settings.adminKey, id: no.dataset.rrno }); toast('Rechazado'); }
+  } catch (err) { toast('No se pudo: ' + err.message, 'err'); b.disabled = false; return; }
+  adm.rrc = null; adm.rcs = null; renderAdmRecursos(); if (ok) sincronizarCentral(false);
+}, true);
