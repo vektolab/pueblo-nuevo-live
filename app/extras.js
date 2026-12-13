@@ -371,7 +371,7 @@ async function asegurarFondosFabrica() {
 const fg = { modo: 'cancion', filtro: 'todos', alElegir: null, actual: '' };
 function abrirFondos(modo, actual, alElegir) {
   fg.modo = modo; fg.alElegir = alElegir || null; fg.actual = actual || '';
-  $('#fgTitulo').textContent = modo === 'cancion' ? '🖼 Elegí el fondo de esta canción' : modo === 'general' ? '🖼 Elegí el fondo general' : '🖼 Elegí el fondo del aviso';
+  $('#fgTitulo').textContent = modo === 'biblia' ? '🖼 Elegí el fondo para la Biblia' : modo === 'cancion' ? '🖼 Elegí el fondo de esta canción' : modo === 'general' ? '🖼 Elegí el fondo general' : '🖼 Elegí el fondo del aviso';
   $('#mFondos').classList.add('open');
   pintarFondos();
   asegurarFondosFabrica().then(() => { if ($('#mFondos.open')) pintarFondos(); });
@@ -379,7 +379,7 @@ function abrirFondos(modo, actual, alElegir) {
 function pintarFondos() {
   const ms = state.media;
   const cats = new Map([['todos', 'Todos'], ['fabrica', 'De fábrica'], ['iglesia', 'De la iglesia'], ['mios', 'Míos']]);
-  ms.filter(m => m.origen === 'iglesia' && m.cat && m.cat !== 'De la iglesia').forEach(m => cats.set('c:' + m.cat, m.cat));
+  ms.filter(m => m.cat && m.cat !== 'De la iglesia' && m.origen !== 'fabrica').forEach(m => cats.set('c:' + m.cat, m.cat));
   const vis = ms.filter(m => fg.filtro === 'todos' || (fg.filtro === 'fabrica' && m.origen === 'fabrica') || (fg.filtro === 'iglesia' && m.origen === 'iglesia') || (fg.filtro === 'mios' && !m.origen) || (fg.filtro === 'c:' + m.cat))
     .sort((a, b) => (a.origen === 'fabrica') - (b.origen === 'fabrica') || (b.added || 0) - (a.added || 0));
   const n = k => k === 'todos' ? ms.length : k === 'fabrica' ? ms.filter(m => m.origen === 'fabrica').length : k === 'iglesia' ? ms.filter(m => m.origen === 'iglesia').length : k === 'mios' ? ms.filter(m => !m.origen).length : ms.filter(m => 'c:' + m.cat === k).length;

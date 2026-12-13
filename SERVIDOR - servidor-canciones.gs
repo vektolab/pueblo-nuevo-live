@@ -15,6 +15,9 @@
  * Versión 1.9: guarda en Google Drive (carpeta "Pueblo Nuevo Live - Recursos") los fondos, avisos y
  * Biblias que sube el encargado. La primera vez Google pide permiso para usar Drive: aceptalo.
  *
+ * Versión 2.0: cada canción guarda su "extra" (categoría Enganches, versión de otra canción y zona).
+ * Las correcciones de una canción publicada llegan a Recibidas aunque la letra se parezca.
+ *
  * Si ya lo tenías instalado: pegá este código nuevo encima, guardá, y en
  * Implementar > Gestionar implementaciones > lápiz > Versión: "Nueva versión" > Implementar.
  * (Así la dirección /exec no cambia.)
@@ -28,8 +31,8 @@ const PLANILLA_ID = '';
 
 const HOJA_PUB = 'Publicadas';
 const HOJA_REC = 'Recibidas';
-const CAB_PUB = ['id', 'titulo', 'cantante', 'letra', 'actualizada', 'borrada'];
-const CAB_REC = ['pid', 'id', 'titulo', 'cantante', 'letra', 'enviadaPor', 'fecha', 'estado'];
+const CAB_PUB = ['id', 'titulo', 'cantante', 'letra', 'actualizada', 'borrada', 'extra'];
+const CAB_REC = ['pid', 'id', 'titulo', 'cantante', 'letra', 'enviadaPor', 'fecha', 'estado', 'extra'];
 const HOJA_AVI = 'Avisos';
 const CAB_AVI = ['id', 'titulo', 'texto', 'fecha', 'importante', 'borrado'];
 const HOJA_AJU = 'Ajustes';
@@ -42,6 +45,7 @@ function hoja_(nombre, cab) {
   const ss = PLANILLA_ID ? SpreadsheetApp.openById(PLANILLA_ID) : SpreadsheetApp.getActiveSpreadsheet();
   let h = ss.getSheetByName(nombre);
   if (!h) { h = ss.insertSheet(nombre); h.appendRow(cab); h.setFrozenRows(1); }
+  else if (h.getLastColumn() < cab.length && h.getLastRow() >= 1) h.getRange(1, 1, 1, cab.length).setValues([cab]); // columnas nuevas
   return h;
 }
 function filas_(h) { const v = h.getDataRange().getValues(); v.shift(); return v; }
@@ -86,6 +90,14 @@ function huellasCentral_() {
   set.delete('');
   return set;
 }
+// datos de más de una canción: categoría (Enganches), de qué canción es versión y de qué zona
+function extraDe_(c) {
+  const e = {}; if (c && c.cat) e.cat = String(c.cat).slice(0, 60); if (c && c.versionDe) e.versionDe = String(c.versionDe).slice(0, 80); if (c && c.zona) e.zona = String(c.zona).slice(0, 80);
+  return Object.keys(e).length ? JSON.stringify(e) : '';
+}
+function leerExtra_(v) { try { const e = JSON.parse(v || '{}'); return e && typeof e === 'object' ? e : {}; } catch (x) { return {}; } }
+function conExtra_(o, v) { const e = leerExtra_(v); if (e.cat) o.cat = e.cat; if (e.versionDe) o.versionDe = e.versionDe; if (e.zona) o.zona = e.zona; return o; }
+function filaPub_(c, ahora) { return [txt_(c.id, 80), txt_(c.title, 200), txt_(c.artist, 200), txt_(c.text, 20000), ahora, false, extraDe_(c)]; }
 // ---------- ajustes guardados en la hoja "Ajustes" ----------
 function ajuste_(k) { const h = hoja_(HOJA_AJU, CAB_AJU); const f = buscar_(h, 1, k); return f > 0 ? h.getRange(f, 2).getValue() : ''; }
 function ponerAjuste_(k, v) { const h = hoja_(HOJA_AJU, CAB_AJU); const f = buscar_(h, 1, k); if (f > 0) h.getRange(f, 2).setValue(v); else h.appendRow([k, v]); }
@@ -94,9 +106,9 @@ function leerDict_() { try { const v = JSON.parse(ajuste_('diccionario') || '[]'
 // publica directo (cuando el encargado activó "Publicar solas las canciones que llegan")
 function publicarDirecto_(c) {
   const h = hoja_(HOJA_PUB, CAB_PUB); const id = String(c.id || Utilities.getUuid());
-  const fila = [txt_(id, 80), txt_(c.title, 200), txt_(c.artist, 200), txt_(c.text, 20000), Date.now(), false];
+  const fila = filaPub_(Object.assign({}, c, { id: id }), Date.now());
   const f = buscar_(h, 1, id);
-  if (f > 0) h.getRange(f, 1, 1, 6).setValues([fila]); else h.appendRow(fila);
+  if (f > 0) h.getRange(f, 1, 1, fila.length).setValues([fila]); else h.appendRow(fila);
 }
 // ---------- archivos en Google Drive ----------
 function carpeta_(sub) {
@@ -130,18 +142,18 @@ function leerEstilo_() {
 }
 function leerRecibidas_() {
   return filas_(hoja_(HOJA_REC, CAB_REC)).filter(r => r[0] !== '' && r[7] !== 'eliminada')
-    .map(r => ({ pid: String(r[0]), id: String(r[1]), title: String(r[2]), artist: String(r[3]), text: String(r[4]), sender: String(r[5]), date: +r[6], state: String(r[7]) }));
+    .map(r => conExtra_({ pid: String(r[0]), id: String(r[1]), title: String(r[2]), artist: String(r[3]), text: String(r[4]), sender: String(r[5]), date: +r[6], state: String(r[7]) }, r[8]));
 }
 function leerPublicadas_() {
   return filas_(hoja_(HOJA_PUB, CAB_PUB)).filter(r => r[0] !== '')
-    .map(r => ({ id: String(r[0]), title: String(r[1]), artist: String(r[2]), text: String(r[3]), updated: +r[4] || 0, deleted: r[5] === true || r[5] === 'si' }));
+    .map(r => conExtra_({ id: String(r[0]), title: String(r[1]), artist: String(r[2]), text: String(r[3]), updated: +r[4] || 0, deleted: r[5] === true || r[5] === 'si' }, r[6]));
 }
 function guardarRecibida_(pid, s, estado, sender) {
   const h = hoja_(HOJA_REC, CAB_REC); const f = buscar_(h, 1, pid);
   if (f > 0) {
     h.getRange(f, 2, 1, 4).setValues([[txt_(s.id, 80), txt_(s.title, 200), txt_(s.artist, 200), txt_(s.text, 20000)]]);
-    h.getRange(f, 8).setValue(estado);
-  } else h.appendRow([txt_(pid, 80), txt_(s.id, 80), txt_(s.title, 200), txt_(s.artist, 200), txt_(s.text, 20000), txt_(sender || 'Encargado', 100), Date.now(), estado]);
+    h.getRange(f, 8, 1, 2).setValues([[estado, extraDe_(s)]]);
+  } else h.appendRow([txt_(pid, 80), txt_(s.id, 80), txt_(s.title, 200), txt_(s.artist, 200), txt_(s.text, 20000), txt_(sender || 'Encargado', 100), Date.now(), estado, extraDe_(s)]);
 }
 
 function doGet(e) {
@@ -178,11 +190,12 @@ function doPost(e) {
       if (!String(s.title || '').trim() || !String(s.text || '').trim()) return json_({ error: 'Falta el título o la letra' });
       const h = hoja_(HOJA_REC, CAB_REC);
       if (d.pid && buscar_(h, 1, d.pid) > 0) return json_({ ok: true, repetida: true });
+      const corrige = buscar_(hoja_(HOJA_PUB, CAB_PUB), 1, s.id) > 0; // corrección de una publicada: siempre la revisa el encargado
       const hu = huella_(s.text);
-      if (hu.length >= 12 && huellasCentral_().has(hu)) return json_({ ok: true, repetidas: 1 }); // ya está con la misma letra
-      const auto = autoPublicar_();
+      if (!corrige && hu.length >= 12 && huellasCentral_().has(hu)) return json_({ ok: true, repetidas: 1 }); // ya está con la misma letra
+      const auto = autoPublicar_() && !corrige && !s.versionDe;
       h.appendRow([txt_(d.pid || Utilities.getUuid(), 80), txt_(s.id, 80), txt_(s.title, 200), txt_(s.artist, 200),
-        txt_(s.text, 20000), txt_(d.sender || 'Sin nombre', 100), Date.now(), auto ? 'publicada' : 'pendiente']);
+        txt_(s.text, 20000), txt_(d.sender || 'Sin nombre', 100), Date.now(), auto ? 'publicada' : 'pendiente', extraDe_(s)]);
       if (auto) publicarDirecto_(s);
       return json_({ ok: true, publicada: auto });
     }
@@ -191,18 +204,21 @@ function doPost(e) {
       const h = hoja_(HOJA_REC, CAB_REC);
       const ya = new Set(h.getRange(1, 1, Math.max(1, h.getLastRow()), 1).getValues().map(r => String(r[0])));
       const huellas = huellasCentral_(), auto = autoPublicar_();
+      const hp = hoja_(HOJA_PUB, CAB_PUB); const pubIds = new Set(hp.getRange(1, 1, Math.max(1, hp.getLastRow()), 1).getValues().map(r => String(r[0])));
       const nuevas = []; let repetidas = 0;
       for (const it of (d.items || []).slice(0, 200)) {
         const c = it.song || {};
         if (!String(c.title || '').trim() || !String(c.text || '').trim() || ya.has(String(it.pid))) continue;
+        const corrige = pubIds.has(String(c.id));
         const hu = huella_(c.text);
-        if (hu.length >= 12 && huellas.has(hu)) { repetidas++; continue; } // copia idéntica: no se repite
+        if (!corrige && hu.length >= 12 && huellas.has(hu)) { repetidas++; continue; } // copia idéntica: no se repite
         huellas.add(hu);
         ya.add(String(it.pid));
-        nuevas.push([txt_(it.pid, 80), txt_(c.id, 80), txt_(c.title, 200), txt_(c.artist, 200), txt_(c.text, 20000), txt_(it.sender || d.sender || 'Sin nombre', 100), Date.now(), auto ? 'publicada' : 'pendiente']);
-        if (auto) publicarDirecto_(c);
+        const pub = auto && !corrige && !c.versionDe;
+        nuevas.push([txt_(it.pid, 80), txt_(c.id, 80), txt_(c.title, 200), txt_(c.artist, 200), txt_(c.text, 20000), txt_(it.sender || d.sender || 'Sin nombre', 100), Date.now(), pub ? 'publicada' : 'pendiente', extraDe_(c)]);
+        if (pub) publicarDirecto_(c);
       }
-      if (nuevas.length) h.getRange(h.getLastRow() + 1, 1, nuevas.length, 8).setValues(nuevas);
+      if (nuevas.length) h.getRange(h.getLastRow() + 1, 1, nuevas.length, 9).setValues(nuevas);
       return json_({ ok: true, n: nuevas.length, repetidas: repetidas });
     }
 
@@ -238,13 +254,13 @@ function doPost(e) {
       const ahora = Date.now(), nuevas = [], hechas = [];
       for (const it of (d.items || []).slice(0, 200)) {
         const c = it.song || {}; if (!c.id || !String(c.title || '').trim()) continue;
-        const fila = [txt_(c.id, 80), txt_(c.title, 200), txt_(c.artist, 200), txt_(c.text, 20000), ahora, false];
+        const fila = filaPub_(c, ahora);
         const f = idsP.indexOf(String(c.id));
-        if (f > 0) hp.getRange(f + 1, 1, 1, 6).setValues([fila]); else { nuevas.push(fila); idsP.push(String(c.id)); }
+        if (f > 0) hp.getRange(f + 1, 1, 1, 7).setValues([fila]); else { nuevas.push(fila); idsP.push(String(c.id)); }
         if (it.pid) { const fr = idsR.indexOf(String(it.pid)); if (fr > 0) hr.getRange(fr + 1, 8).setValue('publicada'); }
-        hechas.push({ id: String(c.id), title: String(c.title), artist: String(c.artist || ''), text: String(c.text || ''), updated: ahora });
+        hechas.push(conExtra_({ id: String(c.id), title: String(c.title), artist: String(c.artist || ''), text: String(c.text || ''), updated: ahora }, extraDe_(c)));
       }
-      if (nuevas.length) hp.getRange(hp.getLastRow() + 1, 1, nuevas.length, 6).setValues(nuevas);
+      if (nuevas.length) hp.getRange(hp.getLastRow() + 1, 1, nuevas.length, 7).setValues(nuevas);
       return json_({ ok: true, songs: hechas });
     }
 
@@ -252,11 +268,11 @@ function doPost(e) {
       if (!s.id || !String(s.title || '').trim()) return json_({ error: 'Canción incompleta' });
       const h = hoja_(HOJA_PUB, CAB_PUB);
       const ahora = Date.now();
-      const fila = [txt_(s.id, 80), txt_(s.title, 200), txt_(s.artist, 200), txt_(s.text, 20000), ahora, false];
+      const fila = filaPub_(s, ahora);
       const f = buscar_(h, 1, s.id);
       if (f > 0) h.getRange(f, 1, 1, fila.length).setValues([fila]); else h.appendRow(fila);
       if (d.pid) estado_(d.pid, 'publicada');
-      return json_({ ok: true, song: { id: String(s.id), title: String(s.title), artist: String(s.artist || ''), text: String(s.text || ''), updated: ahora } });
+      return json_({ ok: true, song: conExtra_({ id: String(s.id), title: String(s.title), artist: String(s.artist || ''), text: String(s.text || ''), updated: ahora }, extraDe_(s)) });
     }
     if (d.accion === 'rechazar' || d.accion === 'archivar' || d.accion === 'eliminar') {
       estado_(d.pid, d.accion === 'rechazar' ? 'rechazada' : d.accion === 'eliminar' ? 'eliminada' : 'guardada');
@@ -270,8 +286,8 @@ function doPost(e) {
     if (d.accion === 'despublicar') { // la quita para todos y la deja en "Guardadas"
       const h = hoja_(HOJA_PUB, CAB_PUB); const f = buscar_(h, 1, s.id);
       if (f > 0) {
-        const r = h.getRange(f, 1, 1, 6).getValues()[0];
-        guardarRecibida_('pub-' + s.id, { id: s.id, title: r[1], artist: r[2], text: r[3] }, 'guardada');
+        const r = h.getRange(f, 1, 1, 7).getValues()[0];
+        guardarRecibida_('pub-' + s.id, conExtra_({ id: s.id, title: r[1], artist: r[2], text: r[3] }, r[6]), 'guardada');
         h.getRange(f, 4, 1, 3).setValues([['', Date.now(), true]]);
       }
       return json_({ ok: true });

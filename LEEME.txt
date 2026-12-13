@@ -1,5 +1,25 @@
-PUEBLO NUEVO LIVE  -  versión 1.9
+PUEBLO NUEVO LIVE  -  versión 2.0
 ==================================
+
+NOVEDADES DE LA 2.0
+  - El editor ya no frena la proyección: con el editor abierto se siguen eligiendo y pasando
+    canciones con el mouse y las flechas. Se mueve arrastrando el título y se achica con ▁.
+  - ENGANCHAR UNA PARTE: clic derecho en una canción › "Enganchar una parte en otra canción".
+    Se elige la parte (por ejemplo el Coro), la canción de la lista del culto y el lugar.
+    La proyección no se corta. No se guarda al cerrar el programa, salvo que se guarde como
+    "canción de enganche" (queda en la biblioteca, en ⛓ Enganches).
+  - ORDEN: las canciones de la central son las mismas en todas las iglesias. Se puede cambiar
+    el fondo, el tamaño y la alineación, y corregir faltas de ortografía (le llega al
+    encargado). Si se cambia la letra, se crea una VERSIÓN NUEVA con el nombre de la
+    congregación, que aparece debajo de la original (▸ versiones). El encargado las revisa.
+  - Buscar por nombre y congregación: "levanto mis manos ensenada" encuentra esa versión.
+  - Escrituras: botón "🖼 Fondo" para poner una imagen o un video detrás de los versículos.
+  - EasyWorship: además de las canciones, trae los fondos (imágenes y videos) y cada canción
+    queda con su fondo.
+  - Panel del encargado: correcciones con las diferencias marcadas, "Versiones para revisar",
+    categoría Enganches, "Eliminar para todos", y cambiar el nombre o la categoría de los
+    fondos, avisos y Biblias.
+  - Se sacó "Editar esta pantalla" del clic derecho.
 
 NOVEDADES DE LA 1.9
   - Administrador › "Fondos, avisos y Biblias": el encargado sube fondos (imágenes o videos),

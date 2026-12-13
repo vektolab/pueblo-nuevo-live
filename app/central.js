@@ -189,7 +189,7 @@ async function instalarRecurso(r) {
   if (r.tipo === 'fondo') { await guardarMediaCentral('c-' + r.id, await bajarDeCentral(r), r.nombre, r.cat); return 'fondos'; }
   if (r.tipo === 'aviso') {
     let mid = null;
-    if (r.partes) { mid = 'c-' + r.id; await guardarMediaCentral(mid, await bajarDeCentral(r), r.nombre, 'Avisos'); }
+    if (r.partes) { mid = 'c-' + r.id; if (!mediaMeta(mid)) await guardarMediaCentral(mid, await bajarDeCentral(r), r.nombre, 'Avisos'); }
     const c = { id: 'c-av-' + r.id, nombre: r.nombre, texto: ex.texto || '', modo: ex.modo || 'completo', color: ex.color || '#ffffff', origen: 'iglesia', central: true,
       fondo: ex.uso === 'fondo' ? mid : (ex.fondoFab || (ex.fondoCentral ? 'c-' + ex.fondoCentral : null)), imagen: ex.uso === 'imagen' ? mid : null };
     const old = state.carteles.find(x => x.id === c.id); if (old) Object.assign(old, c); else state.carteles.push(c);
@@ -206,6 +206,11 @@ async function instalarRecurso(r) {
   }
   return null;
 }
+// el encargado cambió el nombre o la categoría: no hace falta bajar el archivo otra vez
+function actualizarDatosLocal(r) {
+  const m = mediaMeta('c-' + r.id); if (m) { m.name = r.nombre; if (r.tipo === 'fondo') m.cat = r.cat || 'De la iglesia'; }
+  const b = bibleMeta('c-b-' + r.id); if (b && r.extra && r.extra.renombrada) b.name = r.nombre;
+}
 let sincCentral = false;
 async function sincronizarCentral(manual) {
   if (sincCentral || !isServer() || !navigator.onLine) return;
@@ -217,6 +222,7 @@ async function sincronizarCentral(manual) {
     for (const r of d.recursos || []) {
       if (r.borrado) { if (ver[r.id]) { await quitarLocal(r); delete ver[r.id]; save(); } continue; }
       if (ver[r.id] === r.fecha && existeLocal(r)) continue;
+      if (existeLocal(r) && r.tipo !== 'aviso') { actualizarDatosLocal(r); ver[r.id] = r.fecha; save(); continue; } // solo cambió el nombre o la categoría
       try { const k = await instalarRecurso(r); if (k) cuenta[k]++; ver[r.id] = r.fecha; save(); }
       catch (e) { console.warn('recurso', r.nombre, e); }
     }
@@ -316,7 +322,7 @@ function renderAdmRecursos() {
       ${adm.rcsError ? `<div class="ibnote" style="border-left:4px solid #d63a40">La central todavía no tiene esta función (${esc(adm.rcsError)}). Hay que actualizar el código de la central en Apps Script.</div>` : ''}
       ${lista.length ? `<div class="rcsgrid">${lista.map(r => `<div class="rcs"><div class="th" ${th(r)}>${th(r) ? '' : (r.tipo === 'biblia' ? '📖 ' : r.tipo === 'aviso' ? '📢 ' : '🖼 ') + esc(r.extra && r.extra.texto ? r.extra.texto.slice(0, 60) : r.nombre)}</div>
         <div class="nm" title="${esc(r.nombre)}">${esc(r.nombre)}</div><div class="sub">${esc(tipos[r.tipo] ? tipos[r.tipo].replace(/s$/, '') : r.tipo)}${r.cat ? ' · ' + esc(r.cat) : ''}${r.tam ? ' · ' + kb(r.tam) : ''} · ${esc(fmtFecha(r.fecha))}</div>
-        <button class="del" data-rdel="${esc(r.id)}" title="Quitar para todas las iglesias">✕</button></div>`).join('')}</div>` : '<div class="empty">Todavía no subiste nada.</div>'}
+        <button class="del" data-rdel="${esc(r.id)}" title="Quitar para todas las iglesias">✕</button><button class="del" style="right:40px" data-redit="${esc(r.id)}" title="Cambiar el nombre o la categoría">✎</button></div>`).join('')}</div>` : '<div class="empty">Todavía no subiste nada.</div>'}
     </div></div>`;
 }
 function progresoRc(txt, frac) {
