@@ -1,5 +1,24 @@
-PUEBLO NUEVO LIVE  -  versión 1.8
+PUEBLO NUEVO LIVE  -  versión 1.9
 ==================================
+
+NOVEDADES DE LA 1.9
+  - Administrador › "Fondos, avisos y Biblias": el encargado sube fondos (imágenes o videos),
+    avisos, Biblias y canciones desde el programa y les llegan solos a todas las iglesias
+    cuando tienen internet (quedan guardados en Google Drive de la central).
+  - Cada programa manda a la central las canciones que tiene y recibe las nuevas: no se pierde
+    nada. Las copias con la misma letra no se repiten. El encargado elige si se publican solas.
+  - Pantallas con palabras para revisar: recuadro ROJO (y la canción en rojo) hasta que se
+    corrija o se agregue la palabra al diccionario.
+  - Configuración › "📖 Ver el diccionario": agregar o quitar palabras. El diccionario ya trae
+    las palabras de la iglesia (libros y nombres de la Biblia, aleluya, hosanna, Yahweh…).
+  - Vista previa: las flechas (arriba, abajo y a los costados) solo mueven la selección.
+    Se proyecta solo con doble clic (o el botón Al aire).
+  - Tamaño de la letra para todas las canciones (A− / A+) y para cada canción en el editor.
+  - Alinear la letra a la izquierda, al centro o a la derecha (y arriba, medio o abajo).
+  - Forma de la pantalla: Cuadrada (por defecto), 4:3, 16:10, 16:9 o una medida propia.
+  - Logo de Pueblo Nuevo e ícono nuevo del programa.
+  - Avisos: clic derecho para editarlos, ponerles una imagen o cambiarles el fondo.
+  - La Biblia también en MAYÚSCULAS (Configuración, viene activado).
 
 NOVEDADES DE LA 1.8
   - Lo que está EN VIVO se marca en AZUL. El rojo queda solo para palabras mal escritas.

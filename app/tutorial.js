@@ -14,8 +14,8 @@ const Tour = (() => {
     { id: 'proyectar', icono: '▶', titulo: 'Pasar una canción al proyector', desc: 'Buscar una canción, verla y mostrarla a la iglesia.', pasos: () => [
       { el: '#search', titulo: 'Buscá la canción', texto: 'Escribí acá el <b>nombre</b> de la canción o <b>una frase</b> de la letra.', antes: () => { closeModals(); setTab('songs'); } },
       { el: '#results .result', titulo: 'Elegí la canción', texto: 'Hacé <b>un clic</b> en la canción. Aparece arriba, en <b>Vista previa</b>.', hace: 'Probá: hacé clic en una canción.', clic: true },
-      { el: '#center', titulo: 'Vista previa', texto: 'Acá ves todas las pantallas de la canción. Lo que está acá <b>todavía no lo ve la iglesia</b>.', antes: primeraCancion },
-      { el: '#pvGo', titulo: 'Pasala al proyector', texto: 'Tocá <b>Al aire</b> (o hacé doble clic en una pantalla). Ahora <b>sí</b> la ve la iglesia.', hace: 'Tocá Al aire.', clic: true },
+      { el: '#center', titulo: 'Vista previa', texto: 'Acá ves todas las pantallas de la canción. Lo que está acá <b>todavía no lo ve la iglesia</b>.<br>Con las <b>flechas</b> te movés entre las pantallas (arriba, abajo y a los costados): <b>nunca</b> se proyecta sin querer.', antes: primeraCancion },
+      { el: '#pvGo', titulo: 'Pasala al proyector', texto: 'Hacé <b>doble clic</b> en una pantalla (o tocá <b>Al aire</b>). Ahora <b>sí</b> la ve la iglesia. La que está en vivo se marca en <b style="color:#2563eb">azul</b> y la que elegiste, con borde punteado.', hace: 'Tocá Al aire.', clic: true },
       { el: '#rightCol', titulo: 'En vivo', texto: 'Lo que está pasando en el proyector se marca en <b style="color:#2563eb">AZUL</b>. Abajo ves exactamente lo que ve la iglesia.' },
       { el: '#lvNext', titulo: 'Pasar de pantalla', texto: 'Para la siguiente: flecha <kbd>→</kbd> o la <b>barra espaciadora</b>. Para volver: <kbd>←</kbd>. El control remoto también funciona.' }
     ] },
@@ -46,7 +46,8 @@ const Tour = (() => {
       { el: '#edSplit', titulo: 'Dividir (es opcional)', texto: 'Si una parte quedó muy larga, tocá <b>Dividir cada 4 líneas</b>. Si no, no hace falta tocarlo.' },
       { el: '#edFile', titulo: 'Desde fotos o un video', texto: '¿Tenés la letra en <b>fotos</b> (una o varias) o en un <b>video con la letra</b>? Tocá acá y el programa la escribe sola, en orden.' },
       { el: '#edBgMore', titulo: 'El fondo', texto: 'Elegí una imagen o un video para que se vea <b>detrás de la letra</b>. Hay fondos de fábrica y de la iglesia.' },
-      { el: '#edSave', titulo: 'Guardar', texto: 'Tocá <b>Guardar</b>. Las palabras en <span class="sp">rojo</span> pueden estar mal escritas: hacé clic en ellas para corregirlas.', despues: closeModals }
+      { el: '#edEscMas', titulo: 'Tamaño y lugar de la letra', texto: '<b>A+</b> y <b>A−</b> agrandan o achican la letra de esta canción. Las flechas la ponen a la izquierda, al centro o a la derecha. (Para todas las canciones juntas: Configuración.)' },
+      { el: '#edSave', titulo: 'Guardar', texto: 'Tocá <b>Guardar</b>. Las palabras en <span class="sp">rojo</span> pueden estar mal escritas: hacé clic en ellas para corregirlas o agregarlas al diccionario. Las pantallas con errores tienen un <b>recuadro rojo</b> hasta que se arreglen.', despues: closeModals }
     ] },
     { id: 'media', icono: '🖼', titulo: 'Imágenes, videos y fondos', desc: 'Subir fotos o videos y pasarlos en el proyector.', pasos: () => [
       { el: '[data-tab="media"]', titulo: 'Media', texto: 'Tocá <b>Media</b> para ver las imágenes y los videos.', antes: () => { closeModals(); setTab('media'); } },
@@ -57,7 +58,7 @@ const Tour = (() => {
       { el: '[data-split="L"]', titulo: 'Las barras', texto: 'Poné el mouse sobre una barra, <b>apretá y arrastrá</b>. Se agarra en <b>cualquier parte</b> de la barra y no tiene límite.', antes: closeModals },
       { el: '#ewMain > .hsplit', titulo: 'Arriba y abajo', texto: 'Esta barra agranda o achica la parte de abajo (canciones, Biblia y media).' },
       { el: '[data-split="PV"]', titulo: 'Tamaño de la salida', texto: 'Esta agranda o achica la <b>Salida de vista previa</b>. En En vivo hay otra igual.' },
-      { el: '#center', titulo: 'Las flechas ↑ ↓', texto: 'Las flechas <kbd>↑</kbd> <kbd>↓</kbd> funcionan en el panel donde hiciste <b>clic</b> (tiene un borde azul y dice <b>“↑↓ acá”</b>).<br><kbd>←</kbd> <kbd>→</kbd> y la barra espaciadora siempre pasan las pantallas del proyector.' },
+      { el: '#center', titulo: 'Las flechas', texto: 'Las flechas funcionan en el panel donde hiciste <b>clic</b> (tiene un borde azul y dice <b>“↑↓ acá”</b>).<br>En <b>Vista previa</b> las cuatro flechas solo mueven la selección: se proyecta con <b>doble clic</b>. En los demás paneles, <kbd>←</kbd> <kbd>→</kbd> y la barra espaciadora pasan las pantallas del proyector.' },
       { el: '[data-split="R"]', titulo: 'Volver al tamaño original', texto: '<b>Doble clic</b> en una barra y ese panel vuelve a su tamaño original.' }
     ] },
     { id: 'proyector', icono: '🖥', titulo: 'Conectar el proyector', desc: 'Que la letra salga en el proyector y no en la computadora.', pasos: () => [
@@ -71,6 +72,12 @@ const Tour = (() => {
       { el: '#sReset', titulo: 'Restablecer', texto: 'Si algo quedó raro, en Configuración está <b>Restablecer el programa</b>: lo deja como recién instalado.', antes: abrirConfig },
       { el: null, titulo: 'Tranquilo', texto: 'Siempre <b>pregunta antes</b> de restablecer. Las <b>canciones nunca se borran</b>.', despues: closeModals }
     ] },
+    { id: 'pantalla', icono: '⬜', titulo: 'Forma de la pantalla, tamaño y diccionario', desc: 'Cuadrada o ancha, letra más grande y palabras del diccionario.', pasos: () => [
+      { el: '#sFormato', titulo: 'Forma de la pantalla', texto: 'Elegí <b>Cuadrada</b> (como venía), 4:3, 16:9 o una <b>medida personalizada</b>. Todas las pantallas del programa se ven igual que el proyector.', antes: abrirConfig },
+      { el: '#sEscMas', titulo: 'Tamaño de la letra', texto: '<b>A+</b> agranda la letra de <b>todas</b> las canciones; <b>A−</b> la achica. Si una canción tiene mucho texto, la letra se ajusta sola para que entre.' },
+      { el: '#sAlin', titulo: 'Dónde va la letra', texto: 'A la izquierda, al centro o a la derecha; y arriba, en el medio o abajo.' },
+      { el: '#sDicc', titulo: 'El diccionario', texto: 'Acá ves las palabras que agregaste. Podés <b>agregar</b> las que están bien escritas y <b>quitar</b> las que agregaste por error.', despues: closeModals }
+    ] },
     { id: 'ew', icono: '⇪', titulo: 'Traer canciones de EasyWorship', desc: 'Pasar las canciones de EasyWorship 2009 (o anteriores, 6 o 7).', pasos: () => [
       { el: '#btnEW', titulo: 'EasyWorship', texto: 'Cerrá EasyWorship y tocá <b>⇪ EasyWorship</b>.', antes: () => { closeModals(); setTab('songs'); } },
       { el: '#ewPickDir', titulo: 'Elegí la carpeta', texto: 'Tocá acá y elegí la carpeta <b>Softouch</b> (normalmente en Documentos públicos). EasyWorship no se toca.', antes: () => { if (!$('#mEW.open')) abrirEW(); } },
@@ -80,7 +87,7 @@ const Tour = (() => {
   const ADMIN = { id: 'admin', icono: '🛡', titulo: 'Para el encargado', desc: 'Publicar canciones y evitar copias repetidas.', pasos: () => [
     { el: '#btnAdmin', titulo: 'Administrador', texto: 'Acá ves las canciones que mandan las iglesias: <b>Recibidas</b>, Guardadas, Publicadas y Rechazadas.', antes: closeModals },
     { el: null, titulo: 'Copias idénticas', texto: 'En <b>Copias idénticas</b> están las que llegaron con la misma letra que otra: <b>Descartar las copias</b> las saca de un toque. <b>Comparar</b> muestra dos canciones lado a lado.' },
-    { el: null, titulo: 'Fondos y avisos para todos', texto: 'Los fondos, avisos y Biblias se suben a GitHub, en la carpeta <b>recursos</b>. Les llegan solos a todos, como las canciones.' }
+    { el: null, titulo: 'Fondos, avisos y Biblias para todos', texto: 'En el Administrador, pestaña <b>Fondos, avisos y Biblias</b>: subí imágenes, videos, avisos o Biblias y les llegan solos a todas las iglesias cuando tienen internet, igual que las canciones. Ahí también podés escribir canciones nuevas para todos.' }
   ] };
 
   // ---------------- motor del recorrido ----------------
